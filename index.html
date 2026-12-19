@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>季風霸權：東南亞殖民 RTS（手機與桌面雙棲完整版）</title>
+  <title>季風霸權：東南亞殖民 RTS（雙棲完整版）</title>
   <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -99,8 +99,16 @@
     }
     .btn-unique:active:not(:disabled) { transform: scale(0.95); }
 
-    .safe-top { padding-top: calc(0.35rem + var(--sat)); padding-left: calc(0.4rem + var(--sal)); padding-right: calc(0.4rem + var(--sar)); }
-    .safe-bottom { padding-bottom: calc(0.35rem + var(--sab)); padding-left: calc(0.4rem + var(--sal)); padding-right: calc(0.4rem + var(--sar)); }
+    .safe-top {
+      padding-top: calc(0.35rem + var(--sat));
+      padding-left: calc(0.4rem + var(--sal));
+      padding-right: calc(0.4rem + var(--sar));
+    }
+    .safe-bottom {
+      padding-bottom: calc(0.35rem + var(--sab));
+      padding-left: calc(0.4rem + var(--sal));
+      padding-right: calc(0.4rem + var(--sar));
+    }
 
     #game-canvas {
       display: block;
@@ -142,21 +150,21 @@
     <!-- 1. 主遊戲畫布 -->
     <canvas id="game-canvas"></canvas>
 
-    <!-- 2. 開始畫面 Overlay -->
-    <div id="title-overlay" class="fixed inset-0 z-40 flex items-center justify-center p-2 sm:p-4 bg-[#0b1c2a]/76 backdrop-blur-[3px] safe-top safe-bottom">
-      <div class="nautical-card w-full max-w-5xl rounded-2xl flex flex-col max-h-[94dvh] overflow-hidden pop-in">
-        <div class="overflow-y-auto p-3.5 sm:p-5 space-y-3.5 flex-1">
+    <!-- 2. 開始畫面 Overlay（4欄響應式 8 大勢力選擇） -->
+    <div id="title-overlay" class="fixed inset-0 z-40 flex items-center justify-center p-2 sm:p-4 bg-[#0b1c2a]/78 backdrop-blur-[3px] safe-top safe-bottom">
+      <div class="nautical-card w-full max-w-6xl rounded-2xl flex flex-col max-h-[94dvh] overflow-hidden pop-in">
+        <div class="overflow-y-auto p-3.5 sm:p-5 space-y-3 flex-1">
           <!-- 標題列 -->
           <div class="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--edge)] pb-2.5">
             <div>
-              <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-[#183b56] text-[#f0ca6b] mb-1">
-                <span>🇹🇼 臺灣航道與野營・♻ 穩定重生・🇹🇭 暹羅強軍・📱 雙棲觸控</span>
+              <div class="inline-flex flex-wrap items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-[#183b56] text-[#f0ca6b] mb-1">
+                <span>🇹🇼 鄭成功(鐵人軍)・🇮🇳 印度(錫克禁衛)・🛡 開場防重疊・♻ 延長重生時間</span>
               </div>
               <h1 class="font-serif-tc text-xl sm:text-3xl font-black text-[#183b56] tracking-wide">
-                季風霸權：東南亞殖民 RTS
+                季風霸權：東南亞殖民 RTS（雙棲完整版）
               </h1>
-              <p class="text-[11px] sm:text-sm text-[var(--ink-muted)] mt-0.5">
-                39 處穩定重生資源點、19 座重生野生兵營地（含臺灣荷西與黑水溝海商），以及坐鎮曼谷的暹羅強權！
+              <p class="text-[11px] sm:text-xs text-[var(--ink-muted)] mt-0.5">
+                完整收錄 8 大勢力（新增明鄭東寧王國與英屬印緬總督府），39 處資源點與 19 座野營採延長重生：<b class="text-[#8a5700]">資源重生 95–130s｜野營重生 140–170s</b>。
               </p>
             </div>
             <div class="flex gap-1.5">
@@ -165,13 +173,13 @@
             </div>
           </div>
 
-          <!-- 勢力選擇 -->
+          <!-- 8 大勢力選擇（4 欄響應式網格） -->
           <div>
             <div class="text-xs font-bold text-[#183b56] mb-1.5 flex flex-wrap items-center justify-between gap-1">
-              <span>① 選擇殖民勢力（含專屬特色兵種）：</span>
-              <span class="text-[10.5px] font-normal text-[var(--ink-muted)]">🇹🇭 暹羅為中立強權（勿輕易宣戰）</span>
+              <span>① 選擇勢力（8 選 1，含專屬特色兵種與開場防重疊安全部署）：</span>
+              <span class="text-[10.5px] font-normal text-[var(--ink-muted)]">🇹🇭 暹羅為中立強權（和平貿易 +1.6金/秒）</span>
             </div>
-            <div id="faction-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+            <div id="faction-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2"></div>
           </div>
 
           <!-- 對戰規模 & 4階AI難度 -->
@@ -192,12 +200,12 @@
                 <button data-diff="normal" class="diff-btn btn-cmd active py-2 rounded-lg font-bold text-[11px] min-h-[42px]">標準</button>
                 <button data-diff="hard" class="diff-btn btn-cmd py-2 rounded-lg font-bold text-[11px] min-h-[42px]">霸權</button>
               </div>
-              <div id="diff-desc" class="text-[10.5px] text-[var(--ink-muted)] leading-snug">均衡對手(1.0x)，適度派兵與搶占資源點。</div>
+              <div id="diff-desc" class="text-[10.5px] text-[var(--ink-muted)] leading-snug">均衡對手(1.0×)，人口上限 16，適度派兵與搶占資源點。</div>
             </div>
           </div>
 
           <div class="p-2.5 rounded-xl bg-[#eef4f8] border border-[#9ab3c7] text-[11px] text-[#183b56] leading-relaxed">
-            <b>⚡ 操作速覽：</b>桌面 <b>WASD/方向鍵</b> 移鏡、<b>T</b> 臺灣、<b>S</b> 暹羅、<b>H</b> 主堡、<b>1–7</b> 產兵｜手機 <b>雙指縮放/平移</b>、<b>長按 350ms</b> 蓄力下令！
+            <b>⚡ 操作速覽：</b>桌面 <b>WASD/方向鍵</b> 移鏡、<b>T</b> 臺灣、<b>S</b> 暹羅、<b>H</b> 主堡、<b>滾輪</b> 縮放、<b>1–7</b> 產兵｜手機 <b>雙指縮放/平移</b>、<b>長按 350ms</b> 蓄力下令！
           </div>
         </div>
 
@@ -249,7 +257,7 @@
     </header>
 
     <!-- 3b. 「☰ 工具」抽屜面板 -->
-    <div id="tool-drawer" class="hidden fixed right-2 top-[54px] z-30 w-68 max-w-[92vw] nautical-card rounded-2xl p-3 space-y-2.5 text-xs pop-in" style="margin-top: var(--sat);">
+    <div id="tool-drawer" class="hidden fixed right-2 top-[54px] z-30 w-72 max-w-[92vw] nautical-card rounded-2xl p-3 space-y-2.5 text-xs pop-in" style="margin-top: var(--sat);">
       <div class="flex items-center justify-between border-b border-[var(--edge)] pb-1.5">
         <b class="text-[#183b56]">☰ 戰場工具與快速跳轉</b>
         <button id="close-drawer-btn" class="font-bold px-2 py-0.5 rounded hover:bg-black/10">✕</button>
@@ -288,22 +296,29 @@
 
     <!-- 4. 兵種相剋圖表 Modal -->
     <div id="counter-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 bg-black/68 backdrop-blur-sm">
-      <div class="nautical-card w-full max-w-lg rounded-2xl p-4 sm:p-5 space-y-3 pop-in max-h-[88dvh] overflow-y-auto">
+      <div class="nautical-card w-full max-w-2xl rounded-2xl p-4 sm:p-5 space-y-3 pop-in max-h-[88dvh] overflow-y-auto">
         <div class="flex items-center justify-between border-b border-[var(--edge)] pb-2">
-          <b class="font-serif-tc text-base sm:text-lg text-[#183b56]">⚔️ 兵種相剋屬性圖表</b>
+          <b class="font-serif-tc text-base sm:text-lg text-[#183b56]">⚔️ 兵種相剋屬性與 8 國特色兵圖表</b>
           <button id="close-counter-btn" class="font-bold px-2.5 py-1 rounded-lg hover:bg-black/10 min-h-[36px]">✕</button>
         </div>
         <div class="space-y-1.5 text-xs leading-snug">
-          <div class="p-2 rounded-xl bg-white/85 flex justify-between items-center"><span><b>💂 步兵系</b>（步兵／紅衫／獵兵／加特林）</span><span class="text-[#266041] font-bold">剋 輕騎兵 +40%</span></div>
-          <div class="p-2 rounded-xl bg-white/85 flex justify-between items-center"><span><b>🐎 騎兵系</b>（輕騎兵／征服者鐵騎／戰象）</span><span class="text-[#9e2a2b] font-bold">剋 火砲 +55% / 宗教 +35%</span></div>
-          <div class="p-2 rounded-xl bg-white/85 flex justify-between items-center"><span><b>💣 火砲系</b>（火砲／VOC砲艇／卡拉維爾）</span><span class="text-[#a76e0d] font-bold">剋 建築 +110% / 步兵 +35%</span></div>
-          <div class="p-2 rounded-xl bg-white/85 flex justify-between items-center"><span><b>⛪ 宗教系</b>（牧師／宣教士／學者／高僧）</span><span class="text-[#2b59c3] font-bold">光環+15%攻 &amp; 信仰感化敵/野</span></div>
+          <div class="p-2 rounded-xl bg-white/85 flex justify-between items-center gap-2"><span><b>💂 步兵系</b>（步兵／紅衫／外籍兵團／加特林）</span><span class="text-[#266041] font-bold whitespace-nowrap">剋 騎兵/戰象 +35%｜宗教 +25%</span></div>
+          <div class="p-2 rounded-xl bg-white/85 flex justify-between items-center gap-2"><span><b>🐎 騎兵系</b>（輕騎兵／暹羅戰象）</span><span class="text-[#9e2a2b] font-bold whitespace-nowrap">剋 火砲 +65%｜宗教 +40%</span></div>
+          <div class="p-2 rounded-xl bg-white/85 flex justify-between items-center gap-2"><span><b>💣 火砲系</b>（火砲／VOC臼砲／卡拉維爾）</span><span class="text-[#a76e0d] font-bold whitespace-nowrap">剋 建築 +120%｜步兵 +30%</span></div>
+          <div class="p-2 rounded-xl bg-white/85 flex justify-between items-center gap-2"><span><b>🧘 宗教僧侶／傳教士</b>（光環 + 信仰感化）</span><span class="text-[#2b59c3] font-bold whitespace-nowrap">光環護甲+10% &amp; 感化敵/野 (+25🪙+20🌾)</span></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]">
+          <div class="p-2 rounded-xl bg-[#fff8e6] border border-[#d49617]"><b>🇹🇼 鄭成功・鐵人軍：</b>重甲盾刀，抗遠程 18%，剋步兵 +45%、剋騎/戰象 +35%、攻城 +25%。</div>
+          <div class="p-2 rounded-xl bg-[#fff8e6] border border-[#d49617]"><b>🇮🇳 印度・錫克禁衛：</b>極強反騎/反戰象 +85%、側翼破砲 +35%。</div>
+          <div class="p-2 rounded-xl bg-white/80 border border-[var(--edge)]"><b>🇬🇧 紅衫火槍隊：</b>長射程精銳步兵，海陸全能。</div>
+          <div class="p-2 rounded-xl bg-white/80 border border-[var(--edge)]"><b>🇫🇷 外籍兵團：</b>高生命重裝步兵，抗火砲表現佳。</div>
+          <div class="p-2 rounded-xl bg-white/80 border border-[var(--edge)]"><b>🇳🇱 VOC 臼砲艦隊：</b>超重攻城傷害 ×2.7 vs 建築。</div>
+          <div class="p-2 rounded-xl bg-white/80 border border-[var(--edge)]"><b>🇪🇸 聖戰士方陣：</b>極強反騎兵/戰象 ×1.75。</div>
+          <div class="p-2 rounded-xl bg-white/80 border border-[var(--edge)]"><b>🇺🇸 加特林機槍兵：</b>超高射速連射，剋步兵與野怪群 +45%。</div>
+          <div class="p-2 rounded-xl bg-white/80 border border-[var(--edge)]"><b>🇵🇹 黑帆卡拉維爾：</b>高機動遠程炮兵，建築 ×1.9。</div>
         </div>
         <div class="p-2.5 rounded-xl bg-[var(--parchment)] border border-[var(--edge)] text-[11px] leading-relaxed">
-          <b>♻️ 穩定重生與感化獎勵：</b>地圖上的 <b>39 個資源點</b>與 <b>19 座野生營地（含臺灣 3 座）</b>均會穩定重生！用宗教兵感化野生守兵可立即賺取金幣與香料。
-        </div>
-        <div class="p-2.5 rounded-xl bg-[#fff8e6] border border-[#d49617] text-[11px] leading-relaxed">
-          <b>🇹🇭 暹羅強權警告：</b>曼谷王城由 2800 HP 主堡、2 座邊防砲壘與 9 名皇家禁衛軍（含戰象騎兵 🐘 與高僧）守護。和平時每勢力穩定獲得 +1.6 金幣/秒貿易紅利，主動宣戰將遭到猛烈反擊！
+          <b>♻️ 延長重生時間規則：</b>標準資源點耗盡後 <b>95s</b> 重生、富礦/海沉船 <b>130s</b> 重生；野生營地部分補員 <b>75s</b>，全清後標準營地 <b>140s</b>、菁英/臺灣史實營地 <b>170s</b> 重生。
         </div>
       </div>
     </div>
@@ -332,13 +347,13 @@
             <button data-mode="select" class="mode-btn px-2.5 py-1.5 rounded-lg bg-[#266041] border border-emerald-300 text-white font-bold text-[11px] min-h-[38px]">✋框選</button>
             <button data-mode="command" class="mode-btn px-2.5 py-1.5 rounded-lg bg-white/10 font-bold text-[11px] min-h-[38px]">🎯下令</button>
             <button data-mode="pan" class="mode-btn px-2.5 py-1.5 rounded-lg bg-white/10 font-bold text-[11px] min-h-[38px]">🗺移鏡</button>
-            <button data-mode="build" class="mode-btn px-2.5 py-1.5 rounded-lg bg-white/10 font-bold text-[11px] min-h-[38px]">🏰放點</button>
+            <button data-mode="build" class="mode-btn px-2.5 py-1.5 rounded-lg bg-white/10 font-bold text-[11px] min-h-[38px]">🏰建前哨</button>
           </div>
           <div class="hud-pill rounded-xl p-1 flex items-center gap-1 shrink-0">
             <button id="btn-sel-army" class="px-2.5 py-1.5 rounded-lg bg-white/15 active:bg-white/30 font-bold text-[11px] min-h-[38px]">⚔全軍</button>
             <button id="btn-sel-work" class="px-2.5 py-1.5 rounded-lg bg-white/15 active:bg-white/30 font-bold text-[11px] min-h-[38px]">⛏勞工</button>
-            <button id="btn-sel-cleric" class="px-2.5 py-1.5 rounded-lg bg-white/15 active:bg-white/30 font-bold text-[11px] min-h-[38px]">⛪宗教</button>
-            <button id="btn-attack-hq" class="px-2.5 py-1.5 rounded-lg bg-[#9e2a2b] border border-rose-300 text-white font-bold text-[11px] min-h-[38px]">🔥攻堡</button>
+            <button id="btn-sel-monk" class="px-2.5 py-1.5 rounded-lg bg-white/15 active:bg-white/30 font-bold text-[11px] min-h-[38px]">🧘宗教</button>
+            <button id="btn-attack-hq" class="px-2.5 py-1.5 rounded-lg bg-[#9e2a2b] border border-rose-300 text-white font-bold text-[11px] min-h-[38px]">🔥攻主堡</button>
             <button id="btn-cam-home" class="px-2.5 py-1.5 rounded-lg bg-white/15 active:bg-white/30 font-bold text-[11px] min-h-[38px]" title="鏡頭回總督府">⌂主堡</button>
           </div>
           <div class="hidden md:flex hud-pill rounded-xl px-2.5 py-1.5 items-center gap-2 text-[11px] shrink-0">
@@ -367,23 +382,23 @@
             <span>✚ 宣教醫</span>
             <span class="text-[9.5px] text-[#183b56]">70🪙50🌾 補血</span>
           </button>
-          <button data-train="cleric" id="btn-train-cleric" class="train-btn btn-cmd px-2.5 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap flex flex-col items-center justify-center min-w-[78px] min-h-[46px] shrink-0">
-            <span id="cleric-btn-label">✟ 宗教兵</span>
-            <span class="text-[9.5px] text-[#2b59c3]">85🪙65🌾 感化</span>
+          <button data-train="monk" id="btn-train-monk" class="train-btn btn-cmd px-2.5 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap flex flex-col items-center justify-center min-w-[78px] min-h-[46px] shrink-0">
+            <span id="monk-btn-label">🧘 宗教僧</span>
+            <span class="text-[9.5px] text-[#2b59c3]">85🪙70🌾 感化</span>
           </button>
-          <button data-train="unique" id="btn-train-unique" class="train-btn btn-unique px-2.5 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap flex flex-col items-center justify-center min-w-[84px] min-h-[46px] shrink-0">
-            <span id="unique-btn-label">★ 特色兵</span>
-            <span id="unique-btn-cost" class="text-[9.5px] text-[#7a4b00]">65🪙35🌾</span>
+          <button data-train="unique" id="btn-train-unique" class="train-btn btn-unique px-2.5 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap flex flex-col items-center justify-center min-w-[88px] min-h-[46px] shrink-0">
+            <span id="unique-btn-label">⭐ 特色兵</span>
+            <span id="unique-btn-cost" class="text-[9.5px] text-[#7a4b00]">80🪙50🌾</span>
           </button>
         </div>
       </div>
     </footer>
 
-    <!-- 8. 關鍵圖冊資料櫃 Modal（6 個分頁，新增「臺灣與東亞航道」） -->
+    <!-- 8. 關鍵圖冊資料櫃 Modal（7 個分頁） -->
     <div id="atlas-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/68 backdrop-blur-sm">
       <div class="nautical-card w-full max-w-4xl max-h-[88dvh] rounded-2xl flex flex-col overflow-hidden pop-in">
         <div class="flex items-center justify-between px-4 py-3 border-b border-[var(--edge)] bg-[var(--parchment-deep)]">
-          <h2 class="font-serif-tc font-black text-sm sm:text-lg text-[#183b56]">📚 東南亞關鍵圖冊資料櫃</h2>
+          <h2 class="font-serif-tc font-black text-sm sm:text-lg text-[#183b56]">📚 東南亞與臺灣關鍵圖冊資料櫃</h2>
           <button id="close-atlas-btn" class="px-3 py-1 rounded-lg hover:bg-black/10 font-bold min-h-[36px]">✕</button>
         </div>
         <div class="flex overflow-x-auto no-scrollbar gap-1 px-3 pt-2 border-b border-[var(--edge)] bg-[var(--parchment)] text-xs shrink-0">
@@ -392,7 +407,8 @@
           <button data-atab="2" class="atab-btn px-3 py-2 rounded-t-lg font-bold text-[var(--ink-muted)] whitespace-nowrap">季風與霾害</button>
           <button data-atab="3" class="atab-btn px-3 py-2 rounded-t-lg font-bold text-[var(--ink-muted)] whitespace-nowrap">宗教與殖民</button>
           <button data-atab="4" class="atab-btn px-3 py-2 rounded-t-lg font-bold text-[var(--ink-muted)] whitespace-nowrap">東協與 RCEP</button>
-          <button data-atab="5" class="atab-btn px-3 py-2 rounded-t-lg font-bold text-[var(--ink-muted)] whitespace-nowrap">🇹🇼 臺灣與東亞航道</button>
+          <button data-atab="5" class="atab-btn px-3 py-2 rounded-t-lg font-bold text-[var(--ink-muted)] whitespace-nowrap">🇹🇼 臺灣與鄭成功</button>
+          <button data-atab="6" class="atab-btn px-3 py-2 rounded-t-lg font-bold text-[var(--ink-muted)] whitespace-nowrap">🇮🇳 印緬與暹羅</button>
         </div>
         <div id="atlas-content" class="p-4 overflow-y-auto text-xs sm:text-sm leading-relaxed space-y-3"></div>
       </div>
@@ -453,20 +469,47 @@
     "use strict";
 
     // =========================================================================
-    // 1. 輕量觸覺回饋 + Web Audio API 音效引擎
+    // 0. 延長重生時間常數與舊版瀏覽器 Fallback Helper
     // =========================================================================
-    function haptic(ms = 12) {
+    const RESOURCE_RESPAWN_STANDARD = 95;   // 標準陸地資源點重生秒數
+    const RESOURCE_RESPAWN_RICH = 130;      // 富礦／香料島／海上沉船寶藏重生秒數
+    const WILD_REINFORCE_SEC = 75;          // 野營未全清時，部分守衛補員間隔秒數
+    const WILD_CAMP_RESPAWN_SEC = 140;      // 標準野營全清後完整重生秒數
+    const WILD_CAMP_RESPAWN_ELITE_SEC = 170;// 菁英／臺灣史實野營全清後重生秒數
+
+    // Fallback helper for older mobile browsers without CanvasRenderingContext2D.prototype.roundRect
+    function drawRoundRect(context, x, y, w, h, r) {
+      if (typeof context.roundRect === "function") {
+        context.roundRect(x, y, w, h, r);
+      } else {
+        const radius = Math.min(r, w / 2, h / 2);
+        context.moveTo(x + radius, y);
+        context.arcTo(x + w, y, x + w, y + h, radius);
+        context.arcTo(x + w, y + h, x, y + h, radius);
+        context.arcTo(x, y + h, x, y, radius);
+        context.arcTo(x, y, x + w, y, radius);
+        context.closePath();
+      }
+    }
+
+    // 輕量觸覺回饋
+    function haptic(ms = 15) {
       try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {}
     }
 
+    // =========================================================================
+    // 1. Web Audio API 音效引擎 (SFX)
+    // =========================================================================
     const SFX = {
       ctx: null,
       enabled: true,
       unlock() {
-        if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) {
-          this.ctx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-        if (this.ctx && this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
+        try {
+          if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) {
+            this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+          }
+          if (this.ctx && this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
+        } catch (e) {}
       },
       tone(freq, dur, type = "sine", vol = 0.055, delay = 0) {
         if (!this.enabled) return;
@@ -512,14 +555,16 @@
     const S = (v) => v * MAP_SCALE;
     const scalePts = (pts) => pts.map(([x, y]) => [x * MAP_SCALE, y * MAP_SCALE]);
 
-    // 臺灣核心座標（1414..1458, 40..162，突出顯示並可登陸互動）
-    const TAIWAN_POLY = [[1415,40],[1446,44],[1464,74],[1458,118],[1438,158],[1412,162],[1392,130],[1388,88],[1398,58]];
-    const TAIWAN_FOCUS = { x: 1418, y: 108 };
+    // 擴大且可登陸的臺灣（福爾摩沙）島嶼 (1390..1470, 50..185)
+    const TAIWAN_POLY = [
+      [1418, 50], [1452, 56], [1470, 90], [1464, 138],
+      [1442, 180], [1414, 185], [1394, 150], [1390, 102], [1400, 68]
+    ];
+    const TAIWAN_FOCUS = { x: 1425, y: 120 };
 
     const LAND_POLYGONS = [
       { name: "中國與印度北部背景", isBg: true, pts: scalePts([[0,0],[1120,0],[1080,60],[950,95],[840,120],[760,155],[620,170],[540,180],[440,180],[360,165],[220,145],[110,160],[0,190]]) },
       { name: "海南島", isBg: true, pts: scalePts([[650,182],[686,184],[684,210],[652,208]]) },
-      // 臺灣（福爾摩沙）— 可登陸互動主力島嶼
       { name: "臺灣（福爾摩沙）", isTaiwan: true, pts: TAIWAN_POLY },
       { name: "中南半島與馬來半島", pts: scalePts([[110,155],[215,142],[350,160],[440,178],[540,178],[618,168],[595,215],[635,245],[658,310],[678,365],[665,420],[632,465],[580,480],[535,442],[508,452],[465,425],[435,388],[385,392],[365,455],[360,515],[385,550],[430,610],[472,668],[505,715],[482,732],[448,705],[405,658],[365,590],[352,580],[330,520],[320,465],[312,415],[285,405],[260,365],[225,355],[195,305],[155,235],[112,202]]) },
       { name: "蘇門答臘", pts: scalePts([[228,580],[272,618],[348,686],[432,742],[468,782],[445,808],[395,786],[322,728],[265,672],[214,606]]) },
@@ -554,22 +599,22 @@
       { name: "河內", x: S(562), y: S(248), cap: true },
       { name: "永珍", x: S(465), y: S(298), cap: true },
       { name: "奈比都", x: S(242), y: S(290), cap: true },
-      { name: "仰光", x: S(228), y: S(356), cap: false },
-      { name: "曼谷", x: S(376), y: S(386), cap: true, buffer: true },
+      { name: "仰光", x: 322, y: 503, cap: true },
+      { name: "曼谷", x: 532, y: 546, cap: true, buffer: true },
       { name: "金邊", x: S(525), y: S(418), cap: true },
       { name: "吉隆坡", x: S(432), y: S(652), cap: true },
       { name: "麻六甲", x: S(454), y: S(682), cap: false },
-      { name: "新加坡", x: S(484), y: S(718), cap: true },
-      { name: "雅加達", x: S(518), y: S(822), cap: false },
+      { name: "新加坡", x: 684, y: 1015, cap: true },
+      { name: "雅加達", x: 752, y: 1162, cap: false },
       { name: "努山打拉(新都)", x: S(842), y: S(678), cap: true },
       { name: "斯里巴加灣市", x: S(786), y: S(545), cap: true },
-      { name: "馬尼拉", x: S(1002), y: S(318), cap: true },
-      { name: "帝利", x: S(1032), y: S(874), cap: true },
+      { name: "馬尼拉", x: 1417, y: 450, cap: true },
+      { name: "帝利", x: 1462, y: 1236, cap: true },
       { name: "班達亞齊", x: S(238), y: S(598), cap: false },
       // 臺灣歷史地名
-      { name: "雞籠・淡水", x: 1432, y: 60, cap: true, tw: true },
-      { name: "大員(臺南)", x: 1412, y: 132, cap: true, tw: true },
-      { name: "澎湖", x: 1352, y: 112, cap: false, tw: true }
+      { name: "雞籠(基隆)", x: 1440, y: 74, cap: true, tw: true },
+      { name: "大員／承天府(臺南)", x: 1415, y: 138, cap: true, tw: true },
+      { name: "打狗(高雄)", x: 1424, y: 168, cap: false, tw: true }
     ];
 
     const VOLCANOES = scalePts([
@@ -590,17 +635,17 @@
       { label: "伊斯蘭教（馬/印/汶）", color: "rgba(56,176,94,0.38)", pts: scalePts([[210,565],[520,565],[920,515],[1095,620],[1045,860],[500,880],[215,635]]) },
       { label: "天主教／基督教（菲/東帝汶）", color: "rgba(74,163,223,0.42)", pts: scalePts([[962,200],[1145,260],[1145,560],[992,510],[960,320]]) },
       { label: "印度教（峇里島）", color: "rgba(235,115,35,0.58)", pts: scalePts([[762,844],[808,844],[808,874],[762,874]]) },
-      { label: "臺灣多元信仰（民間/原民/基督）", color: "rgba(240,192,70,0.45)", pts: TAIWAN_POLY }
+      { label: "臺灣多元信仰", color: "rgba(240,192,70,0.45)", pts: TAIWAN_POLY }
     ];
 
     const COLONIAL_ZONES = [
-      { label: "英國勢力（緬/馬/新/汶）", color: "rgba(184,59,59,0.28)", x: S(225), y: S(315), r: S(90) },
-      { label: "英國海峽殖民地", color: "rgba(184,59,59,0.28)", x: S(462), y: S(682), r: S(78) },
-      { label: "法國（越/寮/柬）", color: "rgba(43,89,195,0.28)", x: S(560), y: S(350), r: S(105) },
+      { label: "英屬印緬總督府", color: "rgba(217,119,6,0.28)", x: 322, y: 503, r: S(90) },
+      { label: "英國海峽殖民地", color: "rgba(184,59,59,0.28)", x: 684, y: 1015, r: S(78) },
+      { label: "法國（越/寮/柬）", color: "rgba(43,89,195,0.28)", x: 809, y: 631, r: S(105) },
       { label: "荷蘭東印度（印尼）", color: "rgba(227,120,25,0.28)", x: S(755), y: S(745), r: S(210) },
       { label: "西班牙→美國（菲律賓）", color: "rgba(218,165,32,0.28)", x: S(1042), y: S(365), r: S(120) },
-      { label: "葡萄牙（東帝汶）", color: "rgba(38,115,77,0.38)", x: S(1038), y: S(874), r: S(46) },
-      { label: "臺灣（荷蘭/西班牙/明鄭交匯）", color: "rgba(217,107,31,0.30)", x: 1425, y: 102, r: 62 }
+      { label: "葡萄牙（東帝汶）", color: "rgba(38,115,77,0.38)", x: 1462, y: 1236, r: S(46) },
+      { label: "明鄭東寧王國（臺灣）", color: "rgba(176,42,55,0.30)", x: 1425, y: 120, r: 72 }
     ];
 
     function pointInPoly(x, y, poly) {
@@ -623,178 +668,245 @@
     }
 
     // =========================================================================
-    // 3. 六大殖民勢力、6通用+6特色+野生+暹羅強軍兵種
+    // 3. 八大勢力（含 鄭成功/鐵人軍 & 印度/錫克禁衛）與安全查詢 Helper
     // =========================================================================
     const FACTIONS = {
       uk: {
         id: "uk", name: "大英帝國", short: "英國", flag: "🇬🇧",
-        color: "#c0392b", light: "#f5b7b1",
-        hqName: "新加坡海峽總督府", startX: S(484), startY: S(718),
-        perk: "海速 +25%、貿易金幣 +15%",
-        clericLabel: "聖公會牧師", clericIcon: "✟",
-        uniqueType: "uk_redcoat",
-        uniqueSummary: "紅衫陸戰隊（高射程海陸兩棲・剋騎/海盜）",
+        color: "#c0392b", light: "#f5b7b1", isEuro: true,
+        hqName: "新加坡海峽總督府", startX: 684, startY: 1015,
+        perk: "海速 +25%、金幣 +15%",
+        monkLabel: "聖公會牧師", monkIcon: "✟",
+        uniqueType: "redcoat",
+        uniqueSummary: "紅衫火槍隊（長射程精銳步兵）",
         textbook: "殖民緬甸、馬來西亞、新加坡與汶萊，掌控連結印度洋與南海的麻六甲海峽咽喉。",
-        speedSeaMult: 1.25, goldMult: 1.15, spiceMult: 1.0, dmgMult: 1.0, hqHpMult: 1.0, trainMult: 1.0, moveAllMult: 1.0,
-        rivals: ["nl", "fr", "es"]
+        speedSeaMult: 1.25, goldMult: 1.15, spiceMult: 1.0, dmgMult: 1.0, hqHpMult: 1.0, trainMult: 1.0, moveAllMult: 1.0, hpMult: 1.0,
+        rivals: ["nl", "fr", "india"]
       },
       fr: {
         id: "fr", name: "法蘭西帝國", short: "法國", flag: "🇫🇷",
-        color: "#2b59c3", light: "#b3ccf5",
-        hqName: "西貢印度支那總督府", startX: S(572), startY: S(446),
-        perk: "稻米香料 +28%、訓練花費 -10%",
-        clericLabel: "天主教宣教士", clericIcon: "✝",
-        uniqueType: "fr_legion",
-        uniqueSummary: "印度支那獵兵（低耗高機動・剋步/叢林）",
-        textbook: "控制越南、寮國與柬埔寨（法屬印度支那），重視兩大沖積三角洲的稻米輸出與大乘/上座部佛教文化圈。",
-        speedSeaMult: 1.0, goldMult: 1.0, spiceMult: 1.28, dmgMult: 1.0, hqHpMult: 1.0, trainMult: 1.0, moveAllMult: 1.0, costMult: 0.9,
-        rivals: ["uk", "es", "nl"]
+        color: "#2b59c3", light: "#b3ccf5", isEuro: true,
+        hqName: "西貢印度支那總督府", startX: 809, startY: 631,
+        perk: "糧/香料 +28%、成本 -10%",
+        monkLabel: "天主教宣教士", monkIcon: "✝",
+        uniqueType: "legion",
+        uniqueSummary: "外籍兵團（高生命重裝步兵，抗砲佳）",
+        textbook: "控制越南、寮國與柬埔寨（法屬印度支那），重視兩大沖積三角洲的稻米輸出與佛教文化圈。",
+        speedSeaMult: 1.0, goldMult: 1.0, spiceMult: 1.28, dmgMult: 1.0, hqHpMult: 1.0, trainMult: 1.0, moveAllMult: 1.0, costMult: 0.9, hpMult: 1.0,
+        rivals: ["uk", "india", "nl"]
       },
       nl: {
         id: "nl", name: "荷蘭聯合東印度公司", short: "荷蘭", flag: "🇳🇱",
-        color: "#d96b1f", light: "#f8cfa8",
-        hqName: "巴達維亞(雅加達)商館", startX: S(532), startY: S(822),
-        perk: "香料 +30%、火砲攻城 +18%、大員故舊彩蛋",
-        clericLabel: "爪哇學者", clericIcon: "☪",
-        uniqueType: "nl_voc_cannon",
-        uniqueSummary: "VOC 砲艇隊（濺射重砲・提高戰利品）",
-        textbook: "統治印度尼西亞群島（荷屬東印度），並曾以臺灣大員（熱蘭遮城）作為連結中國、日本與巴達維亞的關鍵轉口港。",
-        speedSeaMult: 1.05, goldMult: 1.1, spiceMult: 1.30, dmgMult: 1.0, cannonMult: 1.18, hqHpMult: 1.0, trainMult: 1.0, moveAllMult: 1.0,
-        rivals: ["uk", "pt", "es"]
+        color: "#d96b1f", light: "#f8cfa8", isEuro: true,
+        hqName: "巴達維亞(雅加達)商館", startX: 752, startY: 1162,
+        perk: "香料 +30%、火砲攻城 +18%",
+        monkLabel: "爪哇學者", monkIcon: "☪",
+        uniqueType: "voc_mortar",
+        uniqueSummary: "VOC 臼砲艦隊（超重攻城 ×2.7 vs 建築）",
+        textbook: "統治印度尼西亞群島（荷屬東印度），並曾以臺灣大員（熱蘭遮城）作為東亞轉口港，後為鄭成功所逐。",
+        speedSeaMult: 1.05, goldMult: 1.1, spiceMult: 1.30, dmgMult: 1.0, cannonMult: 1.18, hqHpMult: 1.0, trainMult: 1.0, moveAllMult: 1.0, hpMult: 1.0,
+        rivals: ["koxinga", "uk", "pt"]
       },
       es: {
         id: "es", name: "西班牙帝國", short: "西班牙", flag: "🇪🇸",
-        color: "#c99716", light: "#fae5a0",
-        hqName: "馬尼拉城堡總督府", startX: S(1002), startY: S(318),
-        perk: "主堡耐久 +25%、治療 +35%、雞籠故舊彩蛋",
-        clericLabel: "天主教教士", clericIcon: "✝",
-        uniqueType: "es_conquistador",
-        uniqueSummary: "征服者鐵騎（重甲高衝鋒・抗感化）",
-        textbook: "最早殖民菲律賓，使之成為東南亞少數以天主教為主體的國家；並曾北上雞籠、淡水築聖薩爾瓦多城與荷蘭競逐。",
-        speedSeaMult: 1.0, goldMult: 1.05, spiceMult: 1.0, dmgMult: 1.0, hqHpMult: 1.25, trainMult: 1.0, moveAllMult: 1.0, healMult: 1.35,
-        rivals: ["nl", "us", "uk"]
+        color: "#c99716", light: "#fae5a0", isEuro: true,
+        hqName: "馬尼拉城堡總督府", startX: 1417, startY: 450,
+        perk: "HQ耐久 +25%、治療 +35%",
+        monkLabel: "天主教教士", monkIcon: "✝",
+        uniqueType: "tercio",
+        uniqueSummary: "聖戰士方陣（極強反騎兵 ×1.75）",
+        textbook: "最早殖民菲律賓，使之成為東南亞少數天主教國家；並曾北上雞籠、淡水築城與荷蘭競逐。",
+        speedSeaMult: 1.0, goldMult: 1.05, spiceMult: 1.0, dmgMult: 1.0, hqHpMult: 1.25, trainMult: 1.0, moveAllMult: 1.0, healMult: 1.35, hpMult: 1.0,
+        rivals: ["koxinga", "us", "nl"]
       },
       us: {
         id: "us", name: "美利堅合眾國", short: "美國", flag: "🇺🇸",
-        color: "#1f4e79", light: "#aac7e6",
-        hqName: "呂宋現代化司令部", startX: S(1032), startY: S(422),
-        perk: "全兵種攻擊 +12%、訓練速度 +22%",
-        clericLabel: "摩洛宣教士", clericIcon: "✟",
-        uniqueType: "us_gatling",
-        uniqueSummary: "加特林機槍（極快連射・剋步/野生群）",
+        color: "#1f4e79", light: "#aac7e6", isEuro: true,
+        hqName: "呂宋/維薩亞斯司令部", startX: 1500, startY: 595,
+        perk: "攻擊 +12%、訓練 +22%",
+        monkLabel: "摩洛宣教士", monkIcon: "✟",
+        uniqueType: "gatling",
+        uniqueSummary: "加特林機槍兵（超高射速，剋步兵/野怪）",
         textbook: "1898 年美西戰爭後接管菲律賓，導入現代交通建設與英語教育體系，強化跨太平洋戰略地位。",
-        speedSeaMult: 1.1, goldMult: 1.0, spiceMult: 1.0, dmgMult: 1.12, hqHpMult: 1.05, trainMult: 1.22, moveAllMult: 1.0,
+        speedSeaMult: 1.1, goldMult: 1.0, spiceMult: 1.0, dmgMult: 1.12, hqHpMult: 1.05, trainMult: 1.22, moveAllMult: 1.0, hpMult: 1.0,
         rivals: ["es", "fr", "nl"]
       },
       pt: {
         id: "pt", name: "葡萄牙王國", short: "葡萄牙", flag: "🇵🇹",
-        color: "#227447", light: "#a8dbc0",
-        hqName: "帝利貿易要塞", startX: S(1034), startY: S(874),
-        perk: "全單位移速 +18%、開局贈先遣步兵",
-        clericLabel: "天主教修士", clericIcon: "✝",
-        uniqueType: "pt_arquebus",
-        uniqueSummary: "卡拉維爾砲手（遠洋順風閃擊砲兵）",
+        color: "#227447", light: "#a8dbc0", isEuro: true,
+        hqName: "帝利貿易要塞", startX: 1462, startY: 1236,
+        perk: "全移速 +18%、多1先遣步兵",
+        monkLabel: "天主教修士", monkIcon: "✝",
+        uniqueType: "caravel",
+        uniqueSummary: "黑帆卡拉維爾炮隊（高機動遠程炮兵）",
         textbook: "大航海時代最早東來搶占麻六甲與香料群島的歐洲海權，長期殖民東帝汶並留下天主教文化印記。",
-        speedSeaMult: 1.12, goldMult: 1.05, spiceMult: 1.1, dmgMult: 1.0, hqHpMult: 1.0, trainMult: 1.0, moveAllMult: 1.18,
+        speedSeaMult: 1.12, goldMult: 1.05, spiceMult: 1.1, dmgMult: 1.0, hqHpMult: 1.0, trainMult: 1.0, moveAllMult: 1.18, hpMult: 1.0,
         rivals: ["nl", "uk", "es"]
+      },
+      koxinga: {
+        id: "koxinga", name: "東寧王國（鄭成功）", short: "鄭成功", flag: "🇹🇼",
+        color: "#b02a37", light: "#f5c2c7", isEuro: false,
+        hqName: "承天府(安平熱蘭遮城)", startX: 1415, startY: 138,
+        perk: "反清復明・渡海開臺（海速+22% 採集+15% 對歐傷+10%）",
+        monkLabel: "儒士軍師", monkIcon: "📜",
+        uniqueType: "ironman",
+        uniqueSummary: "鐵人軍（重甲盾刀，剋步+45%/剋騎+35%）",
+        textbook: "1661年鄭成功（延平郡王）率師渡過黑水溝，逐出荷蘭人建立臺灣第一個漢人政權「東寧王國」，推行屯墾並活躍於東亞與南洋貿易。",
+        speedSeaMult: 1.22, goldMult: 1.15, spiceMult: 1.15, dmgMult: 1.0, vsEuroMult: 1.10, hqHpMult: 1.05, trainMult: 1.0, moveAllMult: 1.0, hpMult: 1.0,
+        rivals: ["nl", "es", "uk"]
+      },
+      india: {
+        id: "india", name: "印緬總督府（印度）", short: "印度", flag: "🇮🇳",
+        color: "#d97706", light: "#fde68a", isEuro: false,
+        hqName: "仰光印緬總督府", startX: 322, startY: 503,
+        perk: "伊洛瓦底樞紐（全HP+12% 糧+22% 宗教感化+25%）",
+        monkLabel: "印度教僧侶", monkIcon: "🕉",
+        uniqueType: "sikh",
+        uniqueSummary: "錫克禁衛（極強反騎/戰象 ×1.85，破砲 +35%）",
+        textbook: "十九世紀至1937年間緬甸與印度同屬英屬印度管轄，仰光與孟加拉灣航線緊密連結印度洋貿易、移民與佛教／印度教文化。",
+        speedSeaMult: 1.05, goldMult: 1.05, spiceMult: 1.22, dmgMult: 1.0, hqHpMult: 1.05, trainMult: 1.0, moveAllMult: 1.0, hpMult: 1.12, convertSpeedMult: 1.25,
+        rivals: ["uk", "fr", "nl"]
       }
     };
 
+    // 安全查詢 Helper，防止 'siam' 或 'wild' 造成 undefined 錯誤
+    function getFactionMeta(fid) {
+      if (FACTIONS[fid]) return FACTIONS[fid];
+      if (fid === "siam") return { id: "siam", name: "暹羅王國", short: "暹羅", color: "#c68d1e", light: "#ffe291", flag: "🇹🇭", isEuro: false, speedSeaMult: 1, goldMult: 1, spiceMult: 1, dmgMult: 1, moveAllMult: 1, hpMult: 1 };
+      return { id: "wild", name: "野生守衛", short: "野生", color: "#6b3e2e", light: "#d6b2a6", flag: "⚑", isEuro: false, speedSeaMult: 1, goldMult: 1, spiceMult: 1, dmgMult: 1, moveAllMult: 1, hpMult: 1 };
+    }
+    function getFactionColor(fid) { return getFactionMeta(fid).color; }
+
+    // 6 通用 + 8 特色 + 野生 + 暹羅兵種規格
     const UNIT_SPECS = {
       // 6 通用兵種
-      worker:   { name: "勞工", costG: 0,   costS: 50, hp: 65,  speed: 88,  range: 26,  dmg: 4,  cd: 1.1,  radius: 9,  carry: 20, icon: "⛏", tag: "worker" },
-      infantry: { name: "步兵", costG: 50,  costS: 30, hp: 112, speed: 94,  range: 96,  dmg: 14, cd: 0.9,  radius: 10, icon: "⚔", tag: "infantry" },
-      cavalry:  { name: "輕騎兵", costG: 75, costS: 45, hp: 132, speed: 138, range: 44, dmg: 22, cd: 0.78, radius: 11, icon: "🐎", tag: "cavalry" },
-      cannon:   { name: "火砲", costG: 110, costS: 60, hp: 145, speed: 66,  range: 185, dmg: 38, cd: 2.05, radius: 13, icon: "●", siegeMult: 2.1, tag: "cannon" },
-      medic:    { name: "宣教醫", costG: 70, costS: 50, hp: 85,  speed: 90,  range: 105, dmg: 0,  cd: 1.0,  radius: 10, icon: "✚", heal: 16, tag: "medic" },
-      cleric:   { name: "宗教兵", costG: 85, costS: 65, hp: 105, speed: 92,  range: 140, dmg: 12, cd: 1.2,  radius: 11, icon: "✟", tag: "cleric", convertCd: 8.5, auraR: 130, auraAtk: 0.15, auraHeal: 2 },
+      worker:   { name: "勞工", costG: 0,   costS: 50, hp: 65,  speed: 88,  range: 26,  dmg: 4,  cd: 1.1,  radius: 9,  carry: 20, icon: "⛏", role: "worker" },
+      infantry: { name: "步兵", costG: 50,  costS: 30, hp: 112, speed: 94,  range: 96,  dmg: 14, cd: 0.9,  radius: 10, icon: "⚔", role: "infantry" },
+      cavalry:  { name: "輕騎兵", costG: 75, costS: 45, hp: 125, speed: 138, range: 44, dmg: 22, cd: 0.78, radius: 11, icon: "🐎", role: "cavalry" },
+      cannon:   { name: "火砲", costG: 110, costS: 60, hp: 145, speed: 66,  range: 185, dmg: 38, cd: 2.05, radius: 13, icon: "●", siegeMult: 2.2, role: "cannon" },
+      medic:    { name: "宣教醫", costG: 70, costS: 50, hp: 85,  speed: 90,  range: 105, dmg: 0,  cd: 1.0,  radius: 10, icon: "✚", heal: 16, role: "medic" },
+      monk:     { name: "宗教僧", costG: 85, costS: 70, hp: 108, speed: 92,  range: 145, dmg: 8,  cd: 1.2,  radius: 11, icon: "🧘", role: "monk", auraR: 135, auraDef: 0.10, auraHeal: 2.2, convertTime: 3.4 },
 
-      // 6 國專屬特色兵種
-      uk_redcoat:      { name: "紅衫陸戰隊",   costG: 65,  costS: 35, hp: 138, speed: 98,  range: 128, dmg: 18, cd: 0.72, radius: 11, icon: "🎯", tag: "infantry", unique: true, vsWild: 1.25 },
-      fr_legion:       { name: "印度支那獵兵", costG: 65,  costS: 35, hp: 175, speed: 108, range: 94,  dmg: 17, cd: 0.80, radius: 11, icon: "🛡", tag: "infantry", unique: true, armor: 0.18, vsInf: 1.25, vsWild: 1.25 },
-      nl_voc_cannon:   { name: "VOC 砲艇隊",   costG: 120, costS: 60, hp: 170, speed: 68,  range: 215, dmg: 46, cd: 1.98, radius: 14, icon: "💥", tag: "cannon",   unique: true, siegeMult: 2.5, splashR: 40, pillageGold: 24 },
-      es_conquistador: { name: "征服者鐵騎",   costG: 88,  costS: 55, hp: 192, speed: 142, range: 48,  dmg: 28, cd: 0.80, radius: 12, icon: "🏇", tag: "cavalry",  unique: true, armor: 0.22 },
-      us_gatling:      { name: "加特林機槍",   costG: 80,  costS: 45, hp: 125, speed: 84,  range: 140, dmg: 12, cd: 0.35, radius: 11, icon: "🦅", tag: "infantry", unique: true, vsInf: 1.25, vsWild: 1.38 },
-      pt_arquebus:     { name: "卡拉維爾砲手", costG: 72,  costS: 38, hp: 138, speed: 126, range: 145, dmg: 24, cd: 1.05, radius: 12, icon: "🧭", tag: "cannon",   unique: true, extraSeaSpeed: 1.38 },
+      // 8 國專屬特色兵種
+      redcoat:    { name: "紅衫火槍隊",   costG: 65,  costS: 35, hp: 138, speed: 98,  range: 136, dmg: 18, cd: 0.72, radius: 11, icon: "🎯", role: "redcoat",    baseRole: "infantry", unique: true },
+      legion:     { name: "外籍兵團",     costG: 68,  costS: 38, hp: 185, speed: 102, range: 94,  dmg: 17, cd: 0.80, radius: 11, icon: "🛡", role: "legion",     baseRole: "infantry", unique: true, cannonArmor: 0.25 },
+      voc_mortar: { name: "VOC 臼砲艦隊", costG: 120, costS: 60, hp: 170, speed: 68,  range: 215, dmg: 48, cd: 1.98, radius: 14, icon: "💥", role: "voc_mortar", baseRole: "cannon",   unique: true, siegeMult: 2.7, splashR: 40 },
+      tercio:     { name: "聖戰士方陣",   costG: 82,  costS: 48, hp: 165, speed: 92,  range: 52,  dmg: 22, cd: 0.82, radius: 12, icon: "⚜", role: "tercio",     baseRole: "infantry", unique: true, armor: 0.14 },
+      gatling:    { name: "加特林機槍兵", costG: 80,  costS: 45, hp: 125, speed: 84,  range: 140, dmg: 12, cd: 0.34, radius: 11, icon: "🦅", role: "gatling",    baseRole: "infantry", unique: true },
+      caravel:    { name: "黑帆卡拉維爾", costG: 72,  costS: 38, hp: 138, speed: 126, range: 150, dmg: 24, cd: 1.05, radius: 12, icon: "🧭", role: "caravel",    baseRole: "cannon",   unique: true, siegeMult: 1.9, extraSeaSpeed: 1.38 },
+      ironman:    { name: "鐵人軍",       costG: 85,  costS: 55, hp: 200, speed: 86,  range: 40,  dmg: 24, cd: 0.85, radius: 12, icon: "🪖", role: "ironman",    baseRole: "infantry", unique: true, rangedArmor: 0.18, siegeMult: 1.25 },
+      sikh:       { name: "錫克禁衛",     costG: 80,  costS: 50, hp: 165, speed: 104, range: 44,  dmg: 22, cd: 0.82, radius: 12, icon: "🗡", role: "sikh",       baseRole: "infantry", unique: true },
 
-      // 野生兵（含臺灣專屬）
-      wild_pirate:    { name: "海盜艇",     hp: 95,  speed: 84, range: 86,  dmg: 11, cd: 1.1,  radius: 11, icon: "🏴‍☠️", tag: "wild", bountyG: 48, bountyS: 25 },
-      wild_guerrilla: { name: "叢林游擊隊", hp: 110, speed: 86, range: 64,  dmg: 12, cd: 1.05, radius: 11, icon: "🗡",  tag: "wild", bountyG: 35, bountyS: 42 },
-      wild_guard:     { name: "土著守衛",   hp: 140, speed: 92, range: 46,  dmg: 15, cd: 0.95, radius: 12, icon: "🛡",  tag: "wild", bountyG: 45, bountyS: 55 },
-      tw_voc_guard:   { name: "熱蘭遮護衛", hp: 145, speed: 90, range: 108, dmg: 16, cd: 0.9,  radius: 11, icon: "🇳🇱", tag: "infantry", isWildType: true, bountyG: 50, bountyS: 35 },
-      tw_voc_cannon:  { name: "商館火砲兵", hp: 155, speed: 68, range: 175, dmg: 28, cd: 1.85, radius: 12, icon: "💣", tag: "cannon",   isWildType: true, bountyG: 60, bountyS: 40 },
-      tw_es_pike:     { name: "雞籠槍兵",   hp: 138, speed: 92, range: 96,  dmg: 15, cd: 0.88, radius: 11, icon: "🇪🇸", tag: "infantry", isWildType: true, bountyG: 48, bountyS: 32 },
-      tw_es_cav:      { name: "鐵甲騎兵",   hp: 175, speed: 128,range: 46,  dmg: 22, cd: 0.82, radius: 12, icon: "🏇", tag: "cavalry",  isWildType: true, bountyG: 58, bountyS: 38 },
-      tw_zheng_ship:  { name: "海商戰船",   hp: 195, speed: 96, range: 155, dmg: 22, cd: 1.15, radius: 13, icon: "⛵", tag: "wild",     isWildType: true, bountyG: 70, bountyS: 45 },
+      // 野生兵
+      wild_pirate:    { name: "海盜艇",     hp: 95,  speed: 84, range: 86,  dmg: 11, cd: 1.1,  radius: 11, icon: "🏴‍☠️", role: "wild", bountyG: 48, bountyS: 25 },
+      wild_guerrilla: { name: "叢林游擊隊", hp: 110, speed: 86, range: 64,  dmg: 12, cd: 1.05, radius: 11, icon: "🗡",  role: "wild", bountyG: 35, bountyS: 42 },
+      wild_guard:     { name: "土著守衛",   hp: 140, speed: 92, range: 46,  dmg: 15, cd: 0.95, radius: 12, icon: "🛡",  role: "wild", bountyG: 45, bountyS: 55 },
+      tw_voc_guard:   { name: "熱蘭遮護衛", hp: 145, speed: 90, range: 108, dmg: 16, cd: 0.9,  radius: 11, icon: "🇳🇱", role: "infantry", isWildType: true, bountyG: 50, bountyS: 35 },
+      tw_voc_cannon:  { name: "商館火砲兵", hp: 155, speed: 68, range: 175, dmg: 28, cd: 1.85, radius: 12, icon: "💣", role: "cannon",   isWildType: true, bountyG: 60, bountyS: 40 },
+      tw_es_pike:     { name: "雞籠槍兵",   hp: 138, speed: 92, range: 96,  dmg: 15, cd: 0.88, radius: 11, icon: "🇪🇸", role: "infantry", isWildType: true, bountyG: 48, bountyS: 32 },
+      tw_es_cav:      { name: "鐵甲騎兵",   hp: 175, speed: 128,range: 46,  dmg: 22, cd: 0.82, radius: 12, icon: "🏇", role: "cavalry",  isWildType: true, bountyG: 58, bountyS: 38 },
+      tw_zheng_ship:  { name: "海商戰船",   hp: 195, speed: 96, range: 155, dmg: 22, cd: 1.15, radius: 13, icon: "⛵", role: "wild",     isWildType: true, bountyG: 70, bountyS: 45 },
 
       // 泰國（暹羅）皇家禁衛軍精銳
-      siam_guard:    { name: "暹羅皇家衛兵", hp: 280, speed: 98,  range: 135, dmg: 26, cd: 0.8,  radius: 12, icon: "⚔", tag: "infantry", armor: 0.15 },
-      siam_elephant: { name: "暹羅戰象騎兵", hp: 420, speed: 124, range: 54,  dmg: 36, cd: 0.82, radius: 14, icon: "🐘", tag: "cavalry",  armor: 0.25 },
-      siam_cannon:   { name: "暹羅皇家火砲", hp: 250, speed: 74,  range: 245, dmg: 54, cd: 1.75, radius: 14, icon: "💣", tag: "cannon",   siegeMult: 2.0 },
-      siam_monk:     { name: "上座部高僧",   hp: 210, speed: 92,  range: 145, dmg: 14, cd: 1.1,  radius: 12, icon: "🧘", tag: "cleric",   heal: 24, auraR: 170, auraAtk: 0.2, auraDef: 0.22 },
-      siam_ship:     { name: "暹羅灣皇家哨艦", hp: 310, speed: 105, range: 175, dmg: 28, cd: 1.0, radius: 14, icon: "⛵", tag: "cannon" }
+      siam_guard:    { name: "暹羅禁衛步兵", hp: 165, speed: 98,  range: 128, dmg: 20, cd: 0.82, radius: 12, icon: "⚔", role: "infantry", armor: 0.12 },
+      siam_elephant: { name: "暹羅戰象騎兵", hp: 320, speed: 118, range: 52,  dmg: 26, cd: 0.85, radius: 14, icon: "🐘", role: "elephant", baseRole: "cavalry", armor: 0.20 },
+      siam_monk:     { name: "上座部高僧",   hp: 195, speed: 92,  range: 145, dmg: 10, cd: 1.1,  radius: 12, icon: "🧘", role: "monk",     auraR: 165, auraDef: 0.18, auraHeal: 4.5, convertTime: 3.6 }
     };
 
-    function getCounterMultiplier(attTag, defTag, isBuilding) {
-      if (isBuilding) return 1.0;
-      if (attTag === "infantry" && defTag === "cavalry") return 1.40;
-      if (attTag === "cavalry" && defTag === "cannon") return 1.55;
-      if (attTag === "cavalry" && defTag === "cleric") return 1.35;
-      if (attTag === "cannon" && defTag === "infantry") return 1.35;
-      if (attTag === "cleric" && defTag === "wild") return 1.40;
+    // 完整相剋矩陣 getCounterMult(attacker, target, isBuilding)
+    function getCounterMult(attSpec, defSpec, isBuilding, defFaction) {
+      if (!attSpec) return 1.0;
+      const attRole = attSpec.role;
+      if (isBuilding) {
+        if (attSpec.siegeMult) return attSpec.siegeMult;
+        if (attRole === "ironman") return 1.25;
+        return 1.0;
+      }
+      if (!defSpec) return 1.0;
+      const defRole = defSpec.role;
+      const isCav = defRole === "cavalry" || defRole === "elephant";
+      const isInf = defRole === "infantry" || defRole === "redcoat" || defRole === "legion" || defRole === "gatling";
+      const isCan = defRole === "cannon" || defRole === "voc_mortar" || defRole === "caravel";
+      const isSup = defRole === "monk" || defRole === "medic";
+
+      if (attRole === "ironman") {
+        if (isInf) return 1.45;
+        if (isCav) return 1.35;
+        return 1.0;
+      }
+      if (attRole === "sikh") {
+        if (isCav) return 1.85;
+        if (isCan) return 1.35;
+        return 1.0;
+      }
+      if (attRole === "tercio" && isCav) return 1.75;
+      if (attRole === "gatling" && (isInf || defFaction === "wild")) return 1.45;
+
+      if (attSpec.baseRole === "infantry" || attRole === "infantry") {
+        if (isCav) return 1.35;
+        if (isSup) return 1.25;
+      }
+      if (attRole === "cavalry" || attRole === "elephant") {
+        if (isCan) return 1.65;
+        if (isSup) return 1.40;
+      }
+      if (attSpec.baseRole === "cannon" || attRole === "cannon") {
+        if (isInf) return 1.30;
+      }
       return 1.0;
     }
 
     const DIFF_CONFIG = {
       novice: {
         label: "新手",
-        desc: "極簡休閒：AI 資源 0.4×、人口上限 7、幾乎純守家極少進攻（攻擊間隔 120s）。",
-        startG: 80, startS: 70, incomeMult: 0.40, aiInterval: 6.5, popLimit: 7,
-        dmgMult: 0.72, waveStart: 120, waveGap: 120, minWaveArmy: 5, allowUnique: false, allowCleric: false
+        desc: "最輕鬆：AI 資源 0.40×、人口上限 7，主要守家極少進攻（間隔 95s）。",
+        startG: 80, startS: 60, incomeMult: 0.40, aiInterval: 6.5, popLimit: 7,
+        dmgMult: 0.72, waveStart: 95, waveGap: 95, minWaveArmy: 2, allowUnique: false, allowMonk: false
       },
       easy: {
         label: "教學",
-        desc: "溫和對手(0.65×)，人口上限 11，適合練習臺灣探索與兵種相剋。",
-        startG: 130, startS: 120, incomeMult: 0.65, aiInterval: 4.5, popLimit: 11,
-        dmgMult: 0.88, waveStart: 64, waveGap: 58, minWaveArmy: 4, allowUnique: true, allowCleric: false
+        desc: "溫和對手(0.62×)，人口上限 11，適合練習臺灣/印緬開局與兵種相剋。",
+        startG: 130, startS: 110, incomeMult: 0.62, aiInterval: 4.5, popLimit: 11,
+        dmgMult: 0.88, waveStart: 55, waveGap: 55, minWaveArmy: 3, allowUnique: true, allowMonk: false
       },
       normal: {
         label: "標準",
-        desc: "均衡對手(1.0×)，人口上限 16，適度派兵與搶占資源點。",
+        desc: "均衡對手(1.00×)，人口上限 16，適度派兵與搶占資源點。",
         startG: 200, startS: 160, incomeMult: 1.0, aiInterval: 3.4, popLimit: 16,
-        dmgMult: 1.0, waveStart: 42, waveGap: 40, minWaveArmy: 3, allowUnique: true, allowCleric: true
+        dmgMult: 1.0, waveStart: 38, waveGap: 38, minWaveArmy: 3, allowUnique: true, allowMonk: true
       },
       hard: {
         label: "霸權",
-        desc: "高強度 AI(1.38×)，人口上限 22，積極混編特色兵與輕騎／宗教兵搶資源！",
+        desc: "高強度 AI(1.38×)，人口上限 22，積極混編特色兵與僧侶搶資源！",
         startG: 280, startS: 220, incomeMult: 1.38, aiInterval: 2.2, popLimit: 22,
-        dmgMult: 1.12, waveStart: 28, waveGap: 28, minWaveArmy: 3, allowUnique: true, allowCleric: true
+        dmgMult: 1.12, waveStart: 26, waveGap: 26, minWaveArmy: 3, allowUnique: true, allowMonk: true
       }
     };
 
     // =========================================================================
-    // 4. 圖冊資料櫃（6 分頁，含「臺灣與東亞航道」）與 10 題問答題庫
+    // 4. 圖冊資料櫃（7 分頁）與 10 題問答題庫
     // =========================================================================
     const ATLAS_TABS = [
       `<div class="space-y-3"><div class="p-3 rounded-xl bg-[var(--parchment)] border border-[var(--edge)]"><b class="text-[#183b56]">📍 東南亞 11 國與首都總覽：</b><div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-2 text-xs"><div class="p-2 rounded bg-white/80"><b>越南</b> — 河內</div><div class="p-2 rounded bg-white/80"><b>寮國</b> — 永珍</div><div class="p-2 rounded bg-white/80"><b>柬埔寨</b> — 金邊</div><div class="p-2 rounded bg-white/80"><b>泰國</b> — 曼谷（暹羅強權）</div><div class="p-2 rounded bg-white/80"><b>緬甸</b> — 奈比都（仰光）</div><div class="p-2 rounded bg-white/80"><b>馬來西亞</b> — 吉隆坡</div><div class="p-2 rounded bg-white/80"><b>新加坡</b> — 新加坡</div><div class="p-2 rounded bg-white/80"><b>印尼</b> — 雅加達→<b>努山打拉</b></div><div class="p-2 rounded bg-white/80"><b>汶萊</b> — 斯里巴加灣市</div><div class="p-2 rounded bg-white/80"><b>菲律賓</b> — 馬尼拉</div><div class="p-2 rounded bg-white/80"><b>東帝汶</b> — 帝利</div></div></div><div class="p-3 rounded-xl bg-[#fff6e5] border border-[#c68d1e] text-xs"><b>⚓ 為什麼重要都市多位於「沿海一帶」？</b><br/>受殖民時期海權輸出資源與貿易據點影響，多位於河口三角洲或港灣！</div></div>`,
-      `<div class="space-y-3"><div class="p-3 rounded-xl bg-[var(--parchment)] border border-[var(--edge)] text-xs space-y-1.5"><b class="text-[#183b56]">⛰️ 中南半島縱向山脈與五大河川：</b><br/>• <b>三大山脈：</b>甲－安南、乙－他念他翁、丙－阿拉干<br/>• <b>五大河川：</b>①紅河、②湄公河、③昭披耶河、④薩爾溫江、⑤伊洛瓦底江<br/>• <b>海峽：</b>麻六甲海峽、巽他海峽、臺灣海峽</div><div class="p-3 rounded-xl bg-[#fdf2f0] border border-[#9e2a2b] text-xs space-y-1.5"><b class="text-[#9e2a2b]">🌋 四大板塊結構與 2004 南亞海嘯：</b><br/>• <b>A</b>菲律賓海、<b>B</b>歐亞、<b>C</b>太平洋、<b>D</b>印澳板塊。<br/>• 2004 印尼亞齊強震發生於 <b>B（歐亞）× D（印澳）</b>板塊交界！</div></div>`,
+      `<div class="space-y-3"><div class="p-3 rounded-xl bg-[var(--parchment)] border border-[var(--edge)] text-xs space-y-1.5"><b class="text-[#183b56]">⛰️ 中南半島縱向山脈與五大河川：</b><br/>• <b>三大山脈：</b>甲－安南、乙－他念他翁、丙－阿拉干<br/>• <b>五大河川：</b>①紅河、②湄公河、③昭披耶河、④薩爾溫江、⑤伊洛瓦底江<br/>• <b>海峽：</b>麻六甲海峽、巽他海峽、臺灣海峽（黑水溝）</div><div class="p-3 rounded-xl bg-[#fdf2f0] border border-[#9e2a2b] text-xs space-y-1.5"><b class="text-[#9e2a2b]">🌋 四大板塊結構與 2004 南亞海嘯：</b><br/>• <b>A</b>菲律賓海、<b>B</b>歐亞、<b>C</b>太平洋、<b>D</b>印澳板塊。<br/>• 2004 印尼亞齊強震發生於 <b>B（歐亞）× D（印澳）</b>板塊交界！</div></div>`,
       `<div class="space-y-3"><div class="p-3 rounded-xl bg-[var(--parchment)] border border-[var(--edge)] text-xs space-y-1.5"><b class="text-[#183b56]">🌦️ 氣候分區與季風轉向：</b><br/>• <b>一月季風：</b>東北風越過赤道偏轉西北風（明清商船冬季南下東南亞）。<br/>• <b>七月季風：</b>東南風越過赤道偏轉西南風（明清商船夏季北返臺灣與中國）。<br/>• 呂宋島 8–9 月高降雨為<b>颱風雨</b>。</div><div class="p-3 rounded-xl bg-[#f4efe9] border border-[#5a4b3c] text-xs space-y-1.5"><b class="text-[#5a4b3c]">🌫️ 蘇門答臘焚林霾害：</b><br/>煙塵隨<b>七月西南季風</b>飄向<b>馬來西亞與新加坡</b>，影響能見度與航空。</div></div>`,
-      `<div class="space-y-3"><div class="p-3 rounded-xl bg-[var(--parchment)] border border-[var(--edge)] text-xs space-y-1.5"><b class="text-[#183b56]">🛕 多元宗教分布：</b><br/>• 大乘佛教（越南）、上座部佛教（泰/緬/寮/柬）、天主教／基督教（菲/東帝汶）、伊斯蘭教（馬/印/汶）、印度教（峇里島）、臺灣多元信仰。</div><div class="p-3 rounded-xl bg-[#edf2f8] border border-[#183b56] text-xs space-y-1.5"><b class="text-[#183b56]">🇹🇭 泰國（暹羅）緩衝強國：</b><br/>唯一未被殖民的國家，關鍵在於位於<b>英、法兩強中間的緩衝位置</b>，加上強大的王政改革與上座部佛教凝聚力！</div></div>`,
+      `<div class="space-y-3"><div class="p-3 rounded-xl bg-[var(--parchment)] border border-[var(--edge)] text-xs space-y-1.5"><b class="text-[#183b56]">🛕 多元宗教分布：</b><br/>• 大乘佛教（越南）、上座部佛教（泰/緬/寮/柬）、天主教／基督教（菲/東帝汶）、伊斯蘭教（馬/印/汶）、印度教（峇里島）、臺灣多元信仰。</div><div class="p-3 rounded-xl bg-[#edf2f8] border border-[#183b56] text-xs space-y-1.5"><b class="text-[#183b56]">🇹🇭 泰國（暹羅）緩衝強國：</b><br/>唯一未被殖民的國家，關鍵在於位於<b>英、法兩強中間的緩衝位置</b>，加上王政改革與上座部佛教凝聚力！</div></div>`,
       `<div class="space-y-3"><div class="p-3 rounded-xl bg-[var(--parchment)] border border-[var(--edge)] text-xs space-y-1.5"><b class="text-[#183b56]">🤝 東協（ASEAN）與 RCEP：</b><br/>• 1967 成立創始五國：泰、馬、星、印、菲；2025 東帝汶加入。<br/>• RCEP：東協十國＋中、日、韓、澳、紐，透過<b>規模經濟</b>強化競爭力！</div></div>`,
-      `<div class="space-y-3"><div class="p-3 rounded-xl bg-[#fff8e6] border border-[#d49617] text-xs space-y-2"><b class="text-[#8a5700] text-sm">🇹🇼 臺灣（福爾摩沙）與東亞季風貿易航道</b><p>17 世紀大航海時代，臺灣位於中國、日本與東南亞（巴達維亞、馬尼拉）航線的正交匯點，成為列強必爭的轉口樞紐：</p><ul class="list-disc pl-4 space-y-1.5"><li><b>大員（臺南）・熱蘭遮城：</b>荷蘭東印度公司（VOC）1624 年建城，匯集臺灣鹿皮、蔗糖與中國生絲、日本白銀，再轉運至<b>巴達維亞（雅加達）</b>與歐洲。</li><li><b>雞籠・淡水・聖薩爾瓦多城：</b>西班牙自<b>馬尼拉</b>北上占領臺灣北端，與荷蘭競逐硫磺、樟腦與東亞貿易航路。</li><li><b>黑水溝與明鄭水師：</b>武裝海商與鄭氏東寧王國掌控澎湖與<b>臺灣海峽（黑水溝）</b>，善用<b>冬季東北季風南下、夏季西南季風北返</b>，縱橫東亞與南洋貿易！</li></ul></div></div>`
+      `<div class="space-y-3"><div class="p-3 rounded-xl bg-[#fff8e6] border border-[#d49617] text-xs space-y-2"><b class="text-[#b02a37] text-sm">🇹🇼 臺灣（福爾摩沙）與鄭成功東寧王國</b><p>1661年鄭成功（延平郡王）率師渡過黑水溝，逐出荷蘭東印度公司（VOC），建立臺灣第一個漢人政權「東寧王國」，設承天府於大員／安平。</p><ul class="list-disc pl-4 space-y-1.5"><li><b>鐵人軍：</b>鄭成功麾下重甲精銳，身披鐵甲、手持盾刀，於鹿耳門與熱蘭遮城圍城戰中立下戰功。</li><li><b>三角轉口貿易：</b>臺灣輸出蔗糖與鹿皮，連結日本白銀、中國生絲與南洋香料，善用冬季東北季風南下、夏季西南季風北返。</li><li><b>北臺競逐：</b>西班牙曾自馬尼拉北上占領雞籠（基隆）與淡水築聖薩爾瓦多城。</li></ul></div></div>`,
+      `<div class="space-y-3"><div class="p-3 rounded-xl bg-[#fef3c7] border border-[#d97706] text-xs space-y-2"><b class="text-[#92400e] text-sm">🇮🇳 印緬總督府與 🇹🇭 暹羅王國</b><ul class="list-disc pl-4 space-y-1.5"><li><b>英屬印緬（至1937年）：</b>緬甸曾隸屬英屬印度管轄，仰光與孟加拉灣航線緊密連結印度洋貿易、移民與佛教／印度教文化，錫克禁衛是當時著名的精銳戰力。</li><li><b>暹羅（泰國）緩衝強國：</b>位於英（緬/馬）、法（越/寮/柬）兩大殖民勢力之間，透過外交折衝與王政現代化保持獨立。</li><li><b>上座部佛教與戰象：</b>高僧凝聚王權民心，戰象則是中南半島傳統重裝騎兵的象徵。</li></ul></div></div>`
     ];
 
     const QUIZ_BANK = [
       { q: "2004 年發生於印尼亞齊省強震並引發印度洋海嘯，主要位於哪兩大板塊交界帶？", opts: ["歐亞板塊 × 印澳板塊", "菲律賓海板塊 × 太平洋板塊", "印澳板塊 × 太平洋板塊"], ans: 0, exp: "B（歐亞）與 D（印澳）板塊碰撞隱沒帶造成強震與海嘯！" },
       { q: "泰國（暹羅）成為殖民時期東南亞唯一未被殖民的國家，最主要的原因為何？", opts: ["擁有全東南亞最強海軍艦隊", "位於英、法兩強之間的緩衝位置", "境內完全沒有任何熱帶資源"], ans: 1, exp: "英、法兩強協議保留泰國作為緩衝國，且曼谷王朝積極現代化改革。" },
-      { q: "明清時期中國東南沿海與臺灣船隻利用盛行風貿易，應在什麼季節南下東南亞，什麼季節北返？", opts: ["冬季南下、夏季北返", "夏季南下、冬季北返", "全年皆為東風隨時出發"], ans: 0, exp: "冬季吹東北季風南下；夏季吹西南季風北返中國與臺灣。" },
+      { q: "1661年率師渡過黑水溝、逐出荷蘭人並建立「東寧王國」的歷史人物是？", opts: ["鄭成功（延平郡王）", "鄭和", "施琅"], ans: 0, exp: "鄭成功於1661年建立臺灣第一個漢人政權東寧王國，旗下精銳「鐵人軍」聞名東亞。" },
+      { q: "十九世紀至1937年間，緬甸在殖民行政上曾長期隸屬於哪個政權管轄？", opts: ["英屬印度（印緬總督府）", "法屬印度支那", "荷屬東印度"], ans: 0, exp: "英屬緬甸至1937年才自英屬印度分立，因此仰光與印度洋貿易關係極為密切。" },
+      { q: "明清時期中國東南沿海與臺灣船隻利用盛行風貿易，應在什麼季節南下東南亞、什麼季節北返？", opts: ["冬季南下、夏季北返", "夏季南下、冬季北返", "全年皆為東風隨時出發"], ans: 0, exp: "冬季吹東北季風南下；夏季吹西南季風北返中國與臺灣。" },
       { q: "蘇門答臘焚林引發馬來西亞與新加坡嚴重霾害，最可能出現在哪一個季節與盛行風？", opts: ["一月／東北季風", "七月／西南季風", "十月／無風帶"], ans: 1, exp: "煙霧往東北飄向星馬，正是七月西南季風（夏）所吹送！" },
       { q: "東協與中、日、韓、澳、紐共組 RCEP，擴大結盟強化競爭力最符合哪個地理經濟概念？", opts: ["計畫經濟", "聚集經濟", "規模經濟"], ans: 2, exp: "透過擴大跨國市場與降低關稅壁壘達到「規模經濟」！" },
       { q: "受殖民母國歷史影響，下列哪兩個東南亞國家主要信仰天主教／基督教？", opts: ["菲律賓、東帝汶", "印尼、汶萊", "越南、寮國"], ans: 0, exp: "曾被西班牙與葡萄牙殖民的菲律賓與東帝汶多信仰天主教／基督教。" },
-      { q: "受到殖民輸出經濟影響，東南亞許多重要都市多位於何處？", opts: ["高海拔盆地中心", "沿海一帶與河口港灣", "赤道內陸原始雨林"], ans: 1, exp: "方便海運輸出香料、橡膠、錫礦及稻米，故多集中在沿海地帶。" },
       { q: "17 世紀荷蘭聯合東印度公司（VOC）在臺灣南部興建熱蘭遮城，主要用來連結哪個東南亞總部？", opts: ["馬尼拉", "巴達維亞（雅加達）", "西貢（胡志明市）"], ans: 1, exp: "荷蘭以大員（臺南）作為東亞轉口港，將鹿皮蔗糖與生絲連結巴達維亞香料航線！" },
-      { q: "17 世紀西班牙占領臺灣北部的雞籠（基隆）與淡水興建聖薩爾瓦多城，其殖民基地主要來自何處？", opts: ["馬尼拉（菲律賓）", "帝利（東帝汶）", "新加坡"], ans: 0, exp: "西班牙自菲律賓馬尼拉北上，企圖與荷蘭爭奪臺灣北端貿易航路。" },
-      { q: "泰國（暹羅）除了緩衝位置外，境內哪一種宗教信仰也深度凝聚了王朝軍政文化？", opts: ["上座部佛教", "天主教", "印度教"], ans: 0, exp: "泰、緬、寮、柬皆屬於「上座部佛教」文化圈，高僧在社會與軍政具崇高地位！" }
+      { q: "泰國（暹羅）與緬甸、寮國、柬埔寨共同屬於哪一種佛教文化圈？", opts: ["上座部佛教", "天主教", "印度教"], ans: 0, exp: "泰、緬、寮、柬皆屬於「上座部佛教」文化圈，高僧在社會與軍政具崇高地位！" }
     ];
 
     // =========================================================================
@@ -813,7 +925,7 @@
     const G = {
       phase: "title",
       paused: false,
-      playerFaction: "uk",
+      playerFaction: "koxinga",
       rivalCount: 1,
       diff: "normal",
       time: 0,
@@ -830,7 +942,7 @@
 
       factions: {},
       siamHostileTo: new Set(),
-      siamRespawnTimer: 18,
+      siamRespawnTimer: 65,
       stats: { gatheredG: 0, gatheredS: 0, trained: 0, hqKilled: 0, quizOk: 0, wildDone: 0, campsCleared: 0, twCleared: 0, converted: 0 },
       quizCooldown: 40,
       quizReady: false,
@@ -856,7 +968,7 @@
     };
 
     // =========================================================================
-    // 6. 視窗與攝影機
+    // 6. 視窗、攝影機與開場防重疊安全處理 Helper
     // =========================================================================
     function computeViewport() {
       const rect = canvas.parentElement.getBoundingClientRect();
@@ -916,8 +1028,65 @@
       toastTimer = setTimeout(() => el.classList.add("hidden"), dur);
     }
 
+    /**
+     * 確定性防重疊安全點搜尋：沿同心螺旋環向外搜尋
+     */
+    function findSafePoint(cx, cy, minDistFromHqs = 160, minDistFromBlds = 42, preferLand = false) {
+      const clampX = (v) => Math.max(44, Math.min(WORLD_W - 44, v));
+      const clampY = (v) => Math.max(56, Math.min(WORLD_H - 56, v));
+      const hqs = G.buildings.filter(b => b.type === "hq" || b.type === "siam" || b.type === "siam_fort");
+
+      for (let r = 0; r <= 240; r += 20) {
+        const steps = r === 0 ? 1 : Math.max(8, Math.round(r / 8) * 4);
+        for (let i = 0; i < steps; i++) {
+          const ang = (Math.PI * 2 * i) / steps;
+          const x = clampX(cx + Math.cos(ang) * r);
+          const y = clampY(cy + Math.sin(ang) * r);
+          if (preferLand && !isLand(x, y)) continue;
+          let ok = true;
+          for (const hq of hqs) {
+            if (Math.hypot(x - hq.x, y - hq.y) < minDistFromHqs) { ok = false; break; }
+          }
+          if (!ok) continue;
+          for (const b of G.buildings) {
+            if (b.type === "camp" && b.cleared) continue;
+            if (Math.hypot(x - b.x, y - b.y) < minDistFromBlds + b.radius) { ok = false; break; }
+          }
+          if (ok) return { x, y };
+        }
+      }
+      return { x: clampX(cx), y: clampY(cy) };
+    }
+
+    /**
+     * 在主堡周邊安全放置單位，避免重疊於建築或其他單位內
+     */
+    function placeUnitSafe(hq, angleIndex, total, radiusOffset = 46) {
+      const baseAng = (Math.PI * 2 * angleIndex) / Math.max(1, total);
+      for (let extraR = 0; extraR <= 72; extraR += 16) {
+        const r = radiusOffset + extraR;
+        for (let tryStep = 0; tryStep < 8; tryStep++) {
+          const ang = baseAng + (tryStep * Math.PI) / 4;
+          const x = Math.max(30, Math.min(WORLD_W - 30, hq.x + Math.cos(ang) * r));
+          const y = Math.max(40, Math.min(WORLD_H - 40, hq.y + Math.sin(ang) * r));
+          let hitB = false;
+          for (const b of G.buildings) {
+            if (b.type === "camp" && b.cleared) continue;
+            if (Math.hypot(x - b.x, y - b.y) < b.radius + 14) { hitB = true; break; }
+          }
+          if (hitB) continue;
+          let hitU = false;
+          for (const u of G.entities) {
+            if (Math.hypot(x - u.x, y - u.y) < u.radius + 14) { hitU = true; break; }
+          }
+          if (!hitU) return { x, y };
+        }
+      }
+      return { x: hq.x + Math.cos(baseAng) * radiusOffset, y: hq.y + Math.sin(baseAng) * radiusOffset };
+    }
+
     // =========================================================================
-    // 7. 39 處穩定重生資源點、19 座野生兵營地（含臺灣 3 座）與暹羅強軍
+    // 7. 39 處資源點、19 座野營（含臺灣 3 座）與暹羅強軍
     // =========================================================================
     function initDecorParticles() {
       G.particles = [];
@@ -926,7 +1095,7 @@
         { x: S(760), y: S(120), phase: 0 },
         { x: S(840), y: S(240), phase: 1.8 },
         { x: S(700), y: S(380), phase: 3.1 },
-        { x: 1365, y: 120, phase: 0.9 } // 臺灣海峽商船
+        { x: 1365, y: 120, phase: 0.9 }
       ];
     }
 
@@ -939,47 +1108,48 @@
         { type: "spice", label: "伊洛瓦底稻米", x: 242, y: 342, amt: 650 },
         { type: "spice", label: "蘇門答臘胡椒", x: 358, y: 718, amt: 800 },
         { type: "spice", label: "爪哇火山栽培", x: 642, y: 842, amt: 850 },
-        { type: "spice", label: "摩鹿加丁香", x: 1152, y: 615, amt: 1100 },
-        { type: "spice", label: "班達肉豆蔻", x: 1185, y: 716, amt: 1050 },
+        { type: "spice", label: "摩鹿加丁香", x: 1152, y: 615, amt: 1100, rich: true },
+        { type: "spice", label: "班達肉豆蔻", x: 1185, y: 716, amt: 1050, rich: true },
         { type: "spice", label: "民答那峨香料", x: 1085, y: 515, amt: 750 },
         { type: "gold", label: "馬來錫礦", x: 416, y: 618, amt: 900 },
         { type: "gold", label: "麻六甲商貿", x: 458, y: 696, amt: 850 },
-        { type: "gold", label: "婆羅洲金礦", x: 756, y: 676, amt: 1050 },
+        { type: "gold", label: "婆羅洲金礦", x: 756, y: 676, amt: 1050, rich: true },
         { type: "gold", label: "汶萊港灣貿易", x: 805, y: 552, amt: 850 },
-        { type: "gold", label: "呂宋大帆船金庫", x: 998, y: 268, amt: 950 },
+        { type: "gold", label: "呂宋大帆船金庫", x: 998, y: 268, amt: 950, rich: true },
         { type: "gold", label: "蘇拉威西海貿", x: 970, y: 640, amt: 850 },
         { type: "gold", label: "帝汶檀香金貿", x: 1042, y: 830, amt: 850 },
         { type: "gold", label: "安南山脈礦產", x: 616, y: 345, amt: 750 },
-        { type: "gold", label: "安達曼海沉船銀幣", x: 182, y: 522, amt: 1200, wreck: true },
-        { type: "gold", label: "南海明清沉船寶庫", x: 785, y: 345, amt: 1400, wreck: true },
+        { type: "gold", label: "安達曼海沉船銀幣", x: 182, y: 522, amt: 1200, wreck: true, rich: true },
+        { type: "gold", label: "南海明清沉船寶庫", x: 785, y: 345, amt: 1400, wreck: true, rich: true },
         { type: "gold", label: "廣東沿岸絲綢港", x: 735, y: 170, amt: 950 },
-        { type: "gold", label: "緬北翡翠玉礦", x: 205, y: 222, amt: 1100 },
-        { type: "spice", label: "泰國灣珍珠漁場", x: 448, y: 492, amt: 850, wreck: true },
+        { type: "gold", label: "緬北翡翠玉礦", x: 205, y: 222, amt: 1100, rich: true },
+        { type: "spice", label: "泰國灣珍珠漁場", x: 448, y: 492, amt: 850, wreck: true, rich: true },
         { type: "spice", label: "寮國山地咖啡茶葉", x: 455, y: 245, amt: 800 },
         { type: "gold", label: "馬來東岸鐵礦", x: 465, y: 585, amt: 900 },
-        { type: "gold", label: "蘇門答臘內陸金礦", x: 300, y: 660, amt: 1000 },
-        { type: "gold", label: "邦加島錫礦", x: 492, y: 766, amt: 1100 },
+        { type: "gold", label: "蘇門答臘內陸金礦", x: 300, y: 660, amt: 1000, rich: true },
+        { type: "gold", label: "邦加島錫礦", x: 492, y: 766, amt: 1100, rich: true },
         { type: "spice", label: "西加里曼丹橡膠林", x: 690, y: 650, amt: 950 },
-        { type: "gold", label: "東加里曼丹石油煤礦", x: 862, y: 618, amt: 1250 },
+        { type: "gold", label: "東加里曼丹石油煤礦", x: 862, y: 618, amt: 1250, rich: true },
         { type: "spice", label: "峇里島稻米梯田", x: 788, y: 856, amt: 900 },
         { type: "spice", label: "松巴哇檀香", x: 878, y: 872, amt: 850 },
-        { type: "gold", label: "蘇拉威西鎳礦香料", x: 1005, y: 692, amt: 1050 },
-        { type: "spice", label: "哈馬黑拉丁香", x: 1168, y: 558, amt: 1150 },
+        { type: "gold", label: "蘇拉威西鎳礦香料", x: 1005, y: 692, amt: 1050, rich: true },
+        { type: "spice", label: "哈馬黑拉丁香", x: 1168, y: 558, amt: 1150, rich: true },
         { type: "spice", label: "民答那峨香蕉園", x: 1072, y: 498, amt: 800 },
-        { type: "gold", label: "呂宋東岸金幣沉船", x: 1112, y: 278, amt: 1350, wreck: true },
-        { type: "gold", label: "新幾內亞珍珠貿易", x: 1358, y: 735, amt: 1200, wreck: true },
-        { type: "gold", label: "班達海深海寶藏", x: 1255, y: 762, amt: 1450, wreck: true }
+        { type: "gold", label: "呂宋東岸金幣沉船", x: 1112, y: 278, amt: 1350, wreck: true, rich: true },
+        { type: "gold", label: "新幾內亞珍珠貿易", x: 1358, y: 735, amt: 1200, wreck: true, rich: true },
+        { type: "gold", label: "班達海深海寶藏", x: 1255, y: 762, amt: 1450, wreck: true, rich: true }
       ].map(r => ({
         id: G.nextId++, type: r.type, label: r.label, x: S(r.x), y: S(r.y),
         amount: r.amt, max: r.amt, wreck: !!r.wreck, isTw: false,
-        respawnDur: r.wreck ? 50 : 40, respawnTimer: 0
+        respawnDur: (r.wreck || r.rich) ? RESOURCE_RESPAWN_RICH : RESOURCE_RESPAWN_STANDARD,
+        respawnTimer: 0
       }));
 
-      // 臺灣專屬 3 個穩定重生資源點（絕對座標）
+      // 臺灣專屬 3 個資源點（嘉南稻米蔗糖、北投金礦、澎湖漁場）
       const twRes = [
-        { type: "spice", label: "臺南蔗糖鹿皮", x: 1422, y: 146, amt: 850, wreck: false, respawnDur: 30, isTw: true },
-        { type: "gold",  label: "臺灣樟腦與硫磺", x: 1444, y: 82,  amt: 920, wreck: false, respawnDur: 30, isTw: true },
-        { type: "gold",  label: "黑水溝貿易沉船", x: 1312, y: 128, amt: 1150, wreck: true, respawnDur: 42, isTw: true }
+        { type: "spice", label: "嘉南稻米蔗糖", x: 1432, y: 170, amt: 880, wreck: false, respawnDur: RESOURCE_RESPAWN_STANDARD, isTw: true },
+        { type: "gold",  label: "北投金礦硫磺", x: 1446, y: 92,  amt: 950, wreck: false, respawnDur: RESOURCE_RESPAWN_STANDARD, isTw: true },
+        { type: "spice", label: "澎湖漁場沉船", x: 1335, y: 118, amt: 1150, wreck: true, respawnDur: RESOURCE_RESPAWN_RICH, isTw: true }
       ].map(r => ({ id: G.nextId++, ...r, amount: r.amt, max: r.amt, respawnTimer: 0 }));
 
       G.resources = [...raw, ...twRes];
@@ -987,37 +1157,40 @@
 
     const WILD_CAMPS_DEF = [
       // 東南亞 16 座野營
-      { x: S(185), y: S(525), u: ["wild_pirate", "wild_pirate"], bG: 65, bS: 50, cd: 54 },
-      { x: S(785), y: S(345), u: ["wild_guard", "wild_pirate"], bG: 75, bS: 55, cd: 58 },
-      { x: S(448), y: S(495), u: ["wild_pirate", "wild_pirate"], bG: 65, bS: 50, cd: 54 },
-      { x: S(205), y: S(225), u: ["wild_guerrilla", "wild_guerrilla"], bG: 65, bS: 50, cd: 52 },
-      { x: S(300), y: S(660), u: ["wild_guard", "wild_guerrilla"], bG: 70, bS: 55, cd: 52 },
-      { x: S(360), y: S(720), u: ["wild_guerrilla", "wild_pirate"], bG: 65, bS: 50, cd: 50 },
-      { x: S(690), y: S(650), u: ["wild_guard", "wild_guerrilla"], bG: 70, bS: 55, cd: 52 },
-      { x: S(862), y: S(618), u: ["wild_guerrilla", "wild_guerrilla"], bG: 65, bS: 50, cd: 50 },
-      { x: S(965), y: S(642), u: ["wild_pirate", "wild_pirate"], bG: 70, bS: 50, cd: 54 },
-      { x: S(1152), y: S(615), u: ["wild_guard", "wild_guerrilla"], bG: 75, bS: 60, cd: 54 },
-      { x: S(1185), y: S(716), u: ["wild_guard", "wild_pirate"], bG: 75, bS: 60, cd: 56 },
-      { x: S(1112), y: S(278), u: ["wild_pirate", "wild_pirate"], bG: 70, bS: 50, cd: 54 },
-      { x: S(1255), y: S(762), u: ["wild_guard", "wild_pirate"], bG: 85, bS: 65, cd: 65 },
-      { x: S(616), y: S(345), u: ["wild_guerrilla", "wild_guerrilla"], bG: 65, bS: 50, cd: 50 },
-      { x: S(492), y: S(766), u: ["wild_pirate", "wild_pirate"], bG: 65, bS: 50, cd: 52 },
-      { x: S(1358), y: S(735), u: ["wild_guard", "wild_pirate"], bG: 85, bS: 65, cd: 65 },
+      { key: "andaman",   x: S(185),  y: S(525), u: ["wild_pirate", "wild_pirate"], bG: 65, bS: 50, cd: WILD_CAMP_RESPAWN_SEC },
+      { key: "scs_wreck", x: S(785),  y: S(345), u: ["wild_guard", "wild_pirate"], bG: 75, bS: 55, cd: WILD_CAMP_RESPAWN_SEC },
+      { key: "thailand",  x: S(448),  y: S(495), u: ["wild_pirate", "wild_pirate"], bG: 65, bS: 50, cd: WILD_CAMP_RESPAWN_SEC },
+      { key: "irrawaddy", x: S(205),  y: S(225), u: ["wild_guerrilla", "wild_guerrilla"], bG: 65, bS: 50, cd: WILD_CAMP_RESPAWN_SEC },
+      { key: "sumatra_n", x: S(300),  y: S(660), u: ["wild_guard", "wild_guerrilla"], bG: 70, bS: 55, cd: WILD_CAMP_RESPAWN_SEC },
+      { key: "sumatra_s", x: S(360),  y: S(720), u: ["wild_guerrilla", "wild_pirate"], bG: 65, bS: 50, cd: WILD_CAMP_RESPAWN_SEC },
+      { key: "borneo_w",  x: S(690),  y: S(650), u: ["wild_guard", "wild_guerrilla"], bG: 70, bS: 55, cd: WILD_CAMP_RESPAWN_SEC },
+      { key: "borneo_e",  x: S(862),  y: S(618), u: ["wild_guerrilla", "wild_guerrilla"], bG: 65, bS: 50, cd: WILD_CAMP_RESPAWN_SEC },
+      { key: "sulawesi",  x: S(965),  y: S(642), u: ["wild_pirate", "wild_pirate"], bG: 70, bS: 50, cd: WILD_CAMP_RESPAWN_SEC },
+      { key: "maluku",    x: S(1152), y: S(615), u: ["wild_guard", "wild_guerrilla"], bG: 75, bS: 60, cd: WILD_CAMP_RESPAWN_ELITE_SEC },
+      { key: "banda",     x: S(1185), y: S(716), u: ["wild_guard", "wild_pirate"], bG: 75, bS: 60, cd: WILD_CAMP_RESPAWN_ELITE_SEC },
+      { key: "luzon_e",   x: S(1112), y: S(278), u: ["wild_pirate", "wild_pirate"], bG: 70, bS: 50, cd: WILD_CAMP_RESPAWN_SEC },
+      { key: "banda_sea", x: S(1255), y: S(762), u: ["wild_guard", "wild_pirate"], bG: 85, bS: 65, cd: WILD_CAMP_RESPAWN_ELITE_SEC },
+      { key: "annam",     x: S(616),  y: S(345), u: ["wild_guerrilla", "wild_guerrilla"], bG: 65, bS: 50, cd: WILD_CAMP_RESPAWN_SEC },
+      { key: "bangka",    x: S(492),  y: S(766), u: ["wild_pirate", "wild_pirate"], bG: 65, bS: 50, cd: WILD_CAMP_RESPAWN_SEC },
+      { key: "papua",     x: S(1358), y: S(735), u: ["wild_guard", "wild_pirate"], bG: 85, bS: 65, cd: WILD_CAMP_RESPAWN_ELITE_SEC },
 
       // 臺灣專屬 3 座歷史故事野營
       {
-        x: 1416, y: 128, u: ["tw_voc_guard", "tw_voc_cannon"],
-        name: "大員・熱蘭遮商隊", bG: 110, bS: 85, cd: 46, isTw: true, easterEgg: "nl",
+        key: "tw_zeelandia",
+        x: 1416, y: 138, u: ["tw_voc_guard", "tw_voc_cannon"],
+        name: "大員熱蘭遮商隊", bG: 110, bS: 85, cd: WILD_CAMP_RESPAWN_ELITE_SEC, isTw: true, easterEgg: "nl",
         story: "📜 17世紀荷蘭 VOC 以大員（熱蘭遮城）為東亞轉口港，匯集臺灣鹿皮、蔗糖與中國生絲、日本白銀，直通巴達維亞！"
       },
       {
-        x: 1432, y: 62, u: ["tw_es_pike", "tw_es_cav"],
-        name: "雞籠・聖薩爾瓦多營", bG: 100, bS: 75, cd: 46, isTw: true, easterEgg: "es",
+        key: "tw_keelung",
+        x: 1442, y: 66, u: ["tw_es_pike", "tw_es_cav"],
+        name: "雞籠聖薩爾瓦多營", bG: 100, bS: 75, cd: WILD_CAMP_RESPAWN_ELITE_SEC, isTw: true, easterEgg: "es",
         story: "📜 西班牙自馬尼拉北上占領雞籠、淡水築城，與荷蘭競逐臺灣北端貿易與硫磺、樟腦航路！"
       },
       {
-        x: 1342, y: 112, u: ["tw_zheng_ship", "tw_zheng_ship"],
-        name: "臺灣海峽・海商船隊", bG: 145, bS: 90, cd: 52, isTw: true,
+        key: "tw_blackditch",
+        x: 1315, y: 104, u: ["tw_zheng_ship", "tw_zheng_ship"],
+        name: "黑水溝海商船隊", bG: 145, bS: 90, cd: WILD_CAMP_RESPAWN_ELITE_SEC, isTw: true,
         story: "📜 「黑水溝」季風航線上的武裝海商與鄭氏東寧水師，冬季南下南洋、夏季北返中國，掌握東亞命脈！"
       }
     ];
@@ -1030,48 +1203,28 @@
       });
     }
 
-    function spawnWildCamps() {
-      for (const def of WILD_CAMPS_DEF) {
-        const camp = {
-          id: G.nextId++, type: "camp", faction: "wild",
-          name: def.name || "野生兵營地",
-          x: def.x, y: def.y, hp: def.isTw ? 360 : 300, maxHp: def.isTw ? 360 : 300,
-          radius: def.isTw ? 19 : 17, cd: 0, range: 0, dmg: 0,
-          bountyG: def.bG, bountyS: def.bS, isTw: !!def.isTw,
-          story: def.story || "", easterEgg: def.easterEgg || null,
-          guardTypes: [...def.u], maxGuards: def.u.length,
-          respawnDur: def.cd, respawnTimer: 0, refitTimer: 28,
-          cleared: false
-        };
-        G.buildings.push(camp);
-        spawnCampGuards(camp);
-      }
-    }
-
     function spawnSiamStronghold() {
-      const mx = S(376), my = S(386);
-      // 曼谷王城（2800 HP, 射程 255, 雙發火砲）
+      const mx = 532, my = 546;
+      // 曼谷王城（2800 HP, 射程 215, 傷害 28, 冷卻 0.95）
       G.buildings.push({
         id: G.nextId++, type: "siam", faction: "siam", name: "🇹🇭 曼谷王城（暹羅緩衝強國）",
-        x: mx, y: my, hp: 2800, maxHp: 2800, radius: 32, cd: 0, range: 255, dmg: 36, doubleShot: true
+        x: mx, y: my, hp: 2800, maxHp: 2800, radius: 32, cd: 0, range: 215, dmg: 28, fireCd: 0.95
       });
-      // 2 座暹羅邊防砲壘
+      // 2 座暹羅邊防砲壘（1100 HP each, 射程 175, 傷害 20）
       G.buildings.push({
         id: G.nextId++, type: "siam_fort", faction: "siam", name: "他念他翁邊關堡",
-        x: S(338), y: S(358), hp: 1350, maxHp: 1350, radius: 22, cd: 0, range: 225, dmg: 26
+        x: 465, y: 520, hp: 1100, maxHp: 1100, radius: 22, cd: 0, range: 175, dmg: 20, fireCd: 1.2
       });
       G.buildings.push({
         id: G.nextId++, type: "siam_fort", faction: "siam", name: "昭披耶東境要塞",
-        x: S(418), y: S(372), hp: 1350, maxHp: 1350, radius: 22, cd: 0, range: 225, dmg: 26
+        x: 615, y: 560, hp: 1100, maxHp: 1100, radius: 22, cd: 0, range: 175, dmg: 20, fireCd: 1.2
       });
 
-      // 初始 9 名精銳暹羅皇家禁衛軍
+      // 初始 9 名精銳暹羅皇家禁衛軍（3 戰象 + 4 禁衛步兵 + 2 上座部高僧）
       const roster = [
-        ["siam_guard", -38, 36], ["siam_guard", 0, 44], ["siam_guard", 38, 36],
-        ["siam_elephant", -52, 8], ["siam_elephant", 52, 8],
-        ["siam_cannon", -28, -38], ["siam_cannon", 28, -38],
-        ["siam_monk", 0, 8],
-        ["siam_ship", 18, 92] // 暹羅灣皇家哨艦
+        ["siam_elephant", -48, 12], ["siam_elephant", 48, 12], ["siam_elephant", 0, 50],
+        ["siam_guard", -34, 38], ["siam_guard", 34, 38], ["siam_guard", -24, -36], ["siam_guard", 24, -36],
+        ["siam_monk", -14, 4], ["siam_monk", 14, 4]
       ];
       for (const [t, ox, oy] of roster) {
         const u = createUnit(t, "siam", mx + ox, my + oy);
@@ -1079,13 +1232,84 @@
       }
     }
 
+    /**
+     * 開場防重疊安全處理（確定性清理重疊野營、推離資源點、檢查印緬/東寧安全距離）
+     */
+    function ensureSafeSpawnAndLayout(activeIds) {
+      const hasKoxinga = activeIds.includes("koxinga");
+      const hasIndia = activeIds.includes("india");
+      const hqs = G.buildings.filter(b => b.type === "hq" || b.type === "siam" || b.type === "siam_fort");
+
+      // 1. 確保所有資源點不壓在主堡或要塞腳下 (dist >= hq.radius + 42)
+      for (const r of G.resources) {
+        for (const hq of hqs) {
+          const minD = hq.radius + 42;
+          const d = Math.hypot(r.x - hq.x, r.y - hq.y);
+          if (d < minD) {
+            const ang = d > 1 ? Math.atan2(r.y - hq.y, r.x - hq.x) : Math.PI / 3;
+            r.x = Math.max(44, Math.min(WORLD_W - 44, hq.x + Math.cos(ang) * (minD + 14)));
+            r.y = Math.max(56, Math.min(WORLD_H - 56, hq.y + Math.sin(ang) * (minD + 14)));
+          }
+        }
+      }
+
+      // 2. 生成野生兵營地並套用開場防重疊邏輯
+      for (const def of WILD_CAMPS_DEF) {
+        // 若鄭成功在場，停用重疊的「大員熱蘭遮商隊」
+        if (hasKoxinga && def.key === "tw_zeelandia") continue;
+
+        let cx = def.x, cy = def.y;
+        if (hasKoxinga && def.key === "tw_keelung") {
+          cx = 1446; cy = 62;
+        }
+        if (hasKoxinga && def.key === "tw_blackditch") {
+          cx = 1272; cy = 104;
+        }
+
+        // 若印度在場，避免距離仰光 (322, 503) < 165px
+        if (hasIndia && Math.hypot(cx - 322, cy - 503) < 165) {
+          const safe = findSafePoint(cx, cy, 175, 48, false);
+          cx = safe.x; cy = safe.y;
+        }
+
+        // 對所有活躍主堡檢查最小距離 >= 160px
+        let tooClose = false;
+        for (const hq of hqs) {
+          if (Math.hypot(cx - hq.x, cy - hq.y) < 160) { tooClose = true; break; }
+        }
+        if (tooClose) {
+          const safe = findSafePoint(cx, cy, 165, 46, false);
+          // 確定依然安全才生成，否則停用避免卡死
+          if (hqs.some(hq => Math.hypot(safe.x - hq.x, safe.y - hq.y) < 145)) continue;
+          cx = safe.x; cy = safe.y;
+        }
+
+        const camp = {
+          id: G.nextId++, type: "camp", faction: "wild",
+          key: def.key,
+          name: def.name || "野生兵營地",
+          x: cx, y: cy, hp: def.isTw ? 360 : 300, maxHp: def.isTw ? 360 : 300,
+          radius: def.isTw ? 19 : 17, cd: 0, range: 0, dmg: 0,
+          bountyG: def.bG, bountyS: def.bS, isTw: !!def.isTw,
+          story: def.story || "", easterEgg: def.easterEgg || null,
+          guardTypes: [...def.u], maxGuards: def.u.length,
+          respawnDur: def.cd, respawnTimer: 0, refitTimer: WILD_REINFORCE_SEC,
+          cleared: false
+        };
+        G.buildings.push(camp);
+        spawnCampGuards(camp);
+      }
+    }
+
     function createUnit(type, factionId, x, y) {
       const spec = UNIT_SPECS[type];
+      const fMeta = getFactionMeta(factionId);
+      const maxHp = Math.round(spec.hp * (fMeta.hpMult || 1));
       const u = {
-        id: G.nextId++, type, faction: factionId, x, y, hp: spec.hp, maxHp: spec.hp, radius: spec.radius,
-        cd: 0, convertCd: 0, auraCd: 0, buffTimer: 0, buffAtk: 0, buffDef: 0,
+        id: G.nextId++, type, faction: factionId, x, y, hp: maxHp, maxHp, radius: spec.radius,
+        cd: 0, convertProgress: 0, convertTargetId: null, auraCd: 0, buffTimer: 0, buffDef: 0,
         task: "idle", tx: x, ty: y, targetId: null, resId: null, carryType: null, carryAmt: 0,
-        homeX: x, homeY: y, campId: null
+        homeX: x, homeY: y, campId: null, _deadHandled: false
       };
       G.entities.push(u);
       if (factionId === G.playerFaction && !type.startsWith("wild_") && !spec.isWildType) G.stats.trained++;
@@ -1094,7 +1318,7 @@
 
     function updatePlayerFactionButtons() {
       const meta = FACTIONS[G.playerFaction];
-      document.getElementById("cleric-btn-label").textContent = `${meta.clericIcon} ${meta.clericLabel.slice(0, 4)}`;
+      document.getElementById("monk-btn-label").textContent = `${meta.monkIcon} ${meta.monkLabel.slice(0, 4)}`;
       const us = UNIT_SPECS[meta.uniqueType];
       document.getElementById("unique-btn-label").textContent = `${us.icon} ${us.name.slice(0, 5)}`;
       const g = Math.round(us.costG * (meta.costMult || 1));
@@ -1107,18 +1331,16 @@
       G.phase = "play"; G.paused = false; G.time = 0;
       G.monsoon = "jan"; G.monsoonTimer = 0; G.activeHazard = null; G.hazardCooldown = 26; G.shakeTime = 0;
       G.entities = []; G.buildings = []; G.projectiles = []; G.floatTexts = []; G.orderMarkers = []; G.auraRings = [];
-      G.selectedIds.clear(); G.siamHostileTo = new Set(); G.siamRespawnTimer = 18;
+      G.selectedIds.clear(); G.siamHostileTo = new Set(); G.siamRespawnTimer = 65;
       G.stats = { gatheredG: 0, gatheredS: 0, trained: 0, hqKilled: 0, quizOk: 0, wildDone: 0, campsCleared: 0, twCleared: 0, converted: 0 };
       G.quizCooldown = 36; G.quizReady = false; G.usedQuizIdx = []; G.siamWarned = false; G.touchMode = "select";
-
-      spawnResourceNodes();
-      spawnWildCamps();
-      spawnSiamStronghold();
 
       const pMeta = FACTIONS[G.playerFaction];
       const dc = DIFF_CONFIG[G.diff];
       const activeIds = [G.playerFaction];
-      for (const rId of pMeta.rivals) if (activeIds.length - 1 < G.rivalCount) activeIds.push(rId);
+      for (const rId of pMeta.rivals) {
+        if (activeIds.length - 1 < G.rivalCount && !activeIds.includes(rId)) activeIds.push(rId);
+      }
 
       G.factions = {};
       for (const fid of activeIds) {
@@ -1127,18 +1349,31 @@
         const hqHp = Math.round(1450 * (meta.hqHpMult || 1));
         G.factions[fid] = { id: fid, gold: isP ? 240 : dc.startG, spice: isP ? 190 : dc.startS, popCap: 42, isPlayer: isP, alive: true, aiTimer: 2.0, waveTimer: dc.waveStart };
         G.buildings.push({ id: G.nextId++, type: "hq", faction: fid, name: meta.hqName, x: meta.startX, y: meta.startY, hp: hqHp, maxHp: hqHp, radius: 32, cd: 0, range: 185, dmg: 15 });
+      }
 
+      spawnResourceNodes();
+      spawnSiamStronghold();
+      ensureSafeSpawnAndLayout(activeIds);
+
+      // 使用 placeUnitSafe 在各勢力主堡周圍安全部署初始勞工與部隊
+      for (const fid of activeIds) {
+        const hq = G.buildings.find(b => b.faction === fid && b.type === "hq");
+        if (!hq) continue;
         for (let i = 0; i < 3; i++) {
-          const w = createUnit("worker", fid, meta.startX + (i - 1) * 28, meta.startY + 46);
+          const p = placeUnitSafe(hq, i, 3, 46);
+          const w = createUnit("worker", fid, p.x, p.y);
           const nr = findNearestResource(w.x, w.y, i % 2 === 0 ? "gold" : "spice");
           if (nr) { w.task = "gather"; w.resId = nr.id; }
         }
         const infCount = fid === "pt" ? 4 : 3;
-        for (let i = 0; i < infCount; i++) createUnit("infantry", fid, meta.startX + (i - 1.5) * 26, meta.startY - 44);
+        for (let i = 0; i < infCount; i++) {
+          const p = placeUnitSafe(hq, i + 0.5, infCount, 58);
+          createUnit("infantry", fid, p.x, p.y);
+        }
       }
 
       computeViewport();
-      cam.zoom = Math.min(cam.maxZoom, cam.minZoom * 1.45);
+      cam.zoom = Math.min(cam.maxZoom, cam.minZoom * 1.48);
       cam.x = pMeta.startX; cam.y = pMeta.startY;
       clampCamera();
 
@@ -1156,7 +1391,7 @@
       updatePlayerFactionButtons();
       setTouchMode("select");
       updateHUD();
-      showToast(`🚩 <b>${pMeta.name}</b> 已進駐！資源與野營皆會穩定重生`, 4200);
+      showToast(`🚩 <b>${pMeta.name}</b> 已安全部署！資源重生 95–130s｜野營重生 140–170s`, 4500);
     }
 
     function syncMinimapVisibility() {
@@ -1200,7 +1435,7 @@
     }
 
     // =========================================================================
-    // 8. 穩定重生、暹羅強軍補員與環境模擬 Update
+    // 8. 延長重生系統、暹羅補員、軟分離與環境模擬
     // =========================================================================
     function getWindMultiplier(u, dx, dy) {
       if (isLand(u.x, u.y)) return 1.0;
@@ -1237,7 +1472,7 @@
     }
 
     function updateRespawnSystems(dt) {
-      // 1. 資源點穩定重生
+      // 1. 資源點延長重生
       for (const r of G.resources) {
         if (r.amount <= 0) {
           if (r.respawnTimer <= 0) r.respawnTimer = r.respawnDur;
@@ -1253,13 +1488,13 @@
         }
       }
 
-      // 2. 野生兵營地雙軌穩定重生／補員
+      // 2. 野生兵營地雙軌延長重生／補員
       for (const c of G.buildings) {
         if (c.type !== "camp") continue;
         if (c.cleared) {
           c.respawnTimer -= dt;
           if (c.respawnTimer <= 0) {
-            c.cleared = false; c.hp = c.maxHp; c.respawnTimer = 0; c.refitTimer = 28;
+            c.cleared = false; c.hp = c.maxHp; c.respawnTimer = 0; c.refitTimer = WILD_REINFORCE_SEC;
             spawnCampGuards(c);
             G.auraRings.push({ x: c.x, y: c.y, r: 42, color: "#ff9f80", t: 0 });
             addFloatText(c.x, c.y - 18, "↻ 營地重生", "#ffcf99");
@@ -1271,26 +1506,26 @@
           } else if (aliveGuards.length < c.maxGuards) {
             c.refitTimer -= dt;
             if (c.refitTimer <= 0) {
-              c.refitTimer = 28;
+              c.refitTimer = WILD_REINFORCE_SEC;
               const utype = c.guardTypes[Math.floor(Math.random() * c.guardTypes.length)];
               const u = createUnit(utype, "wild", c.x + (Math.random() - 0.5) * 32, c.y + (Math.random() - 0.5) * 32);
               u.homeX = c.x; u.homeY = c.y; u.campId = c.id;
             }
           } else {
-            c.refitTimer = 28;
+            c.refitTimer = WILD_REINFORCE_SEC;
           }
         }
       }
 
-      // 3. 暹羅皇家禁衛軍戰損自動補員（每 18 秒）
+      // 3. 暹羅皇家禁衛軍戰損自動補員（每 65 秒）
       const bangkok = G.buildings.find(b => b.type === "siam" && b.hp > 0);
       if (bangkok) {
         const siamUnits = G.entities.filter(u => u.faction === "siam" && u.hp > 0);
         if (siamUnits.length < 9) {
           G.siamRespawnTimer -= dt;
           if (G.siamRespawnTimer <= 0) {
-            G.siamRespawnTimer = 18;
-            const pool = ["siam_guard", "siam_elephant", "siam_cannon", "siam_monk"];
+            G.siamRespawnTimer = 65;
+            const pool = ["siam_guard", "siam_elephant", "siam_monk"];
             const pick = pool[Math.floor(Math.random() * pool.length)];
             const nu = createUnit(pick, "siam", bangkok.x + (Math.random() - 0.5) * 56, bangkok.y + (Math.random() - 0.5) * 56);
             nu.homeX = nu.x; nu.homeY = nu.y;
@@ -1359,8 +1594,8 @@
       }
     }
 
-    function applyDamageToUnit(tu, dmg, attackerFaction, pillageGold = 0) {
-      if (!tu || tu.hp <= 0) return;
+    function applyDamageToUnit(tu, dmg, attackerFaction, attackerSpec) {
+      if (!tu || tu.hp <= 0 || tu._deadHandled) return;
       const defSpec = UNIT_SPECS[tu.type];
       if (tu.faction === "siam" && attackerFaction && attackerFaction !== "siam" && attackerFaction !== "wild") {
         if (!G.siamHostileTo.has(attackerFaction)) {
@@ -1371,11 +1606,19 @@
           }
         }
       }
-      let d = dmg * (1 - (tu.buffTimer > 0 ? tu.buffDef : 0) - (defSpec.armor || 0));
-      tu.hp -= Math.max(1, d);
-      if (tu.hp <= 0 && attackerFaction && G.factions[attackerFaction]) {
-        if (pillageGold > 0) G.factions[attackerFaction].gold += pillageGold;
-        if (tu.faction === "wild") {
+      let mult = 1 - (tu.buffTimer > 0 ? tu.buffDef : 0) - (defSpec.armor || 0);
+      // 鐵人軍抗遠程/步兵傷害 18%
+      if (defSpec.rangedArmor && attackerSpec && (attackerSpec.role === "infantry" || attackerSpec.role === "redcoat" || attackerSpec.role === "gatling")) {
+        mult *= (1 - defSpec.rangedArmor);
+      }
+      // 外籍兵團抗火砲傷害 25%
+      if (defSpec.cannonArmor && attackerSpec && (attackerSpec.role === "cannon" || attackerSpec.role === "voc_mortar" || attackerSpec.role === "caravel")) {
+        mult *= (1 - defSpec.cannonArmor);
+      }
+      tu.hp -= Math.max(1, dmg * Math.max(0.25, mult));
+      if (tu.hp <= 0 && !tu._deadHandled) {
+        tu._deadHandled = true; // Single-trigger bounty guard
+        if (tu.faction === "wild" && attackerFaction && G.factions[attackerFaction]) {
           const bG = defSpec.bountyG || 35, bS = defSpec.bountyS || 35;
           G.factions[attackerFaction].gold += bG;
           G.factions[attackerFaction].spice += bS;
@@ -1388,25 +1631,67 @@
       }
     }
 
-    function tryConvertUnit(cleric, target) {
-      if (!target || target.faction === cleric.faction || target.faction === "siam" || target.hp <= 0) return false;
+    function completeConvertUnit(monk, target) {
+      if (!target || target.faction === monk.faction || target.faction === "siam" || target.hp <= 0 || target._deadHandled) return;
       const wasWild = target.faction === "wild";
-      target.faction = cleric.faction;
+      const oldCampId = target.campId;
+      target.faction = monk.faction;
       target.campId = null;
       target.hp = Math.min(target.maxHp, target.hp + target.maxHp * 0.25);
       target.task = "idle"; target.targetId = null;
-      cleric.convertCd = UNIT_SPECS[cleric.type].convertCd || 8.5;
+      monk.convertProgress = 0; monk.convertTargetId = null;
       G.auraRings.push({ x: target.x, y: target.y, r: 46, color: "#ffe291", t: 0 });
-      if (G.factions[cleric.faction]) {
-        const bg = wasWild ? 48 : 25, bs = wasWild ? 35 : 15;
-        G.factions[cleric.faction].gold += bg; G.factions[cleric.faction].spice += bs;
-        if (cleric.faction === G.playerFaction) {
+      if (G.factions[monk.faction]) {
+        const bg = wasWild ? 25 : 20, bs = wasWild ? 20 : 12;
+        G.factions[monk.faction].gold += bg; G.factions[monk.faction].spice += bs;
+        if (monk.faction === G.playerFaction) {
           G.stats.converted++; if (wasWild) G.stats.wildDone++;
           SFX.convert(); haptic(24);
-          addFloatText(target.x, target.y - 18, `✨感化! +${bg}🪙`, "#ffe291");
+          addFloatText(target.x, target.y - 18, `✨感化! +${bg}🪙 +${bs}🌾`, "#ffe291");
         }
       }
-      return true;
+      if (wasWild && oldCampId) {
+        const camp = G.buildings.find(b => b.id === oldCampId && b.type === "camp" && !b.cleared);
+        if (camp) {
+          const remain = G.entities.filter(u => u.campId === camp.id && u.faction === "wild" && u.hp > 0);
+          if (remain.length === 0) onCampCleared(camp, monk.faction);
+        }
+      }
+    }
+
+    function applySoftSeparation(dt) {
+      const ents = G.entities;
+      const n = ents.length;
+      for (let i = 0; i < n; i++) {
+        const a = ents[i];
+        if (a.hp <= 0) continue;
+        // 與建築保持分離
+        for (const b of G.buildings) {
+          if (b.type === "camp" && b.cleared) continue;
+          const dx = a.x - b.x, dy = a.y - b.y;
+          const d = Math.hypot(dx, dy);
+          const minD = a.radius + b.radius + 2;
+          if (d < minD && d > 0.01) {
+            const push = (minD - d) * 0.55;
+            a.x = Math.max(18, Math.min(WORLD_W - 18, a.x + (dx / d) * push));
+            a.y = Math.max(32, Math.min(WORLD_H - 32, a.y + (dy / d) * push));
+          }
+        }
+        // 與其他單位軟分離
+        for (let j = i + 1; j < n; j++) {
+          const b = ents[j];
+          if (b.hp <= 0) continue;
+          const dx = b.x - a.x, dy = b.y - a.y;
+          const d = Math.hypot(dx, dy);
+          const minD = a.radius + b.radius + 1;
+          if (d < minD && d > 0.01) {
+            const push = (minD - d) * 0.35 * Math.min(1, dt * 15);
+            const nx = (dx / d) * push, ny = (dy / d) * push;
+            a.x -= nx; a.y -= ny;
+            b.x += nx; b.y += ny;
+          }
+        }
+      }
     }
 
     function updateSimulation(dt) {
@@ -1430,17 +1715,21 @@
         if (d <= pr.speed * dt + 6) {
           if (pr.targetKind === "unit") {
             const tu = G.entities.find(u => u.id === pr.targetId);
-            if (tu) {
-              const cm = getCounterMultiplier(pr.attackerTag, UNIT_SPECS[tu.type].tag, false);
+            if (tu && tu.hp > 0 && !tu._deadHandled) {
+              const defSpec = UNIT_SPECS[tu.type];
+              const cm = getCounterMult(pr.attackerSpec, defSpec, false, tu.faction);
               let dmg = Math.round(pr.dmg * cm);
-              if (pr.vsInf && UNIT_SPECS[tu.type].tag === "infantry") dmg = Math.round(dmg * pr.vsInf);
-              if (pr.vsWild && tu.faction === "wild") dmg = Math.round(dmg * pr.vsWild);
-              applyDamageToUnit(tu, dmg, pr.faction, pr.pillageGold || 0);
-              if (cm > 1.1 && pr.faction === G.playerFaction && Math.random() < 0.45) addFloatText(tu.x, tu.y - 20, `剋! ${dmg}`, "#ffd166");
+              const attMeta = getFactionMeta(pr.faction);
+              const defMeta = getFactionMeta(tu.faction);
+              if (attMeta.vsEuroMult && defMeta.isEuro) dmg = Math.round(dmg * attMeta.vsEuroMult);
+              applyDamageToUnit(tu, dmg, pr.faction, pr.attackerSpec);
+              if (cm > 1.25 && pr.faction === G.playerFaction && Math.random() < 0.38) {
+                addFloatText(tu.x, tu.y - 20, `剋制! ${dmg}`, "#ffd166");
+              }
               if (pr.splashR) {
                 for (const o of G.entities) {
                   if (o.id === tu.id || o.faction === pr.faction || o.faction === "siam" || o.hp <= 0) continue;
-                  if (Math.hypot(o.x - tu.x, o.y - tu.y) <= pr.splashR) applyDamageToUnit(o, Math.round(dmg * 0.45), pr.faction);
+                  if (Math.hypot(o.x - tu.x, o.y - tu.y) <= pr.splashR) applyDamageToUnit(o, Math.round(dmg * 0.45), pr.faction, pr.attackerSpec);
                 }
               }
             }
@@ -1482,15 +1771,12 @@
             if (found) { tgt = found.ref; kind = found.kind; }
           }
           if (tgt) {
-            b.cd = b.type === "siam" ? 0.8 : 1.2;
-            const shots = b.doubleShot ? 2 : 1;
-            for (let s = 0; s < shots; s++) {
-              G.projectiles.push({
-                x: b.x + (shots === 2 ? (s === 0 ? -8 : 8) : 0), y: b.y - 8, tx: tgt.x, ty: tgt.y,
-                speed: 320, dmg: b.dmg, faction: b.faction, attackerTag: "building", targetKind: kind, targetId: tgt.id,
-                color: b.faction === "siam" ? "#ffe291" : "#fff", big: b.faction === "siam"
-              });
-            }
+            b.cd = b.fireCd || 1.2;
+            G.projectiles.push({
+              x: b.x, y: b.y - 8, tx: tgt.x, ty: tgt.y,
+              speed: 320, dmg: b.dmg, faction: b.faction, attackerSpec: null, targetKind: kind, targetId: tgt.id,
+              color: b.faction === "siam" ? "#ffe291" : "#fff", big: b.faction === "siam"
+            });
           }
         }
       }
@@ -1498,10 +1784,9 @@
       for (const u of G.entities) {
         if (u.hp <= 0) continue;
         const spec = UNIT_SPECS[u.type];
-        const fMeta = FACTIONS[u.faction] || { speedSeaMult: 1, dmgMult: 1, moveAllMult: 1, goldMult: 1, spiceMult: 1 };
+        const fMeta = getFactionMeta(u.faction);
         const facState = G.factions[u.faction];
         u.cd = Math.max(0, u.cd - dt);
-        if (u.convertCd > 0) u.convertCd = Math.max(0, u.convertCd - dt);
         if (u.auraCd > 0) u.auraCd = Math.max(0, u.auraCd - dt);
         if (u.buffTimer > 0) u.buffTimer = Math.max(0, u.buffTimer - dt);
 
@@ -1519,15 +1804,16 @@
           return false;
         };
 
-        // 宗教光環（+15% 攻、上座部高僧額外減傷與高速回血）
-        if (spec.tag === "cleric" && u.auraCd <= 0) {
+        // 宗教光環（護甲 +10% & 輕微回血）
+        if (spec.role === "monk" && u.auraCd <= 0) {
           u.auraCd = 1.15;
-          G.auraRings.push({ x: u.x, y: u.y, r: spec.auraR || 130, color: u.faction === "siam" ? "#ffd166" : (fMeta.color || "#f0ca6b"), t: 0 });
+          const auraR = (spec.auraR || 135) * (fMeta.convertSpeedMult ? 1.25 : 1);
+          G.auraRings.push({ x: u.x, y: u.y, r: auraR, color: u.faction === "siam" ? "#ffd166" : fMeta.color, t: 0 });
           for (const ally of G.entities) {
             if (ally.faction !== u.faction || ally.hp <= 0) continue;
-            if (dist(u, ally) <= (spec.auraR || 130)) {
-              ally.buffTimer = 2.1; ally.buffAtk = spec.auraAtk || 0.15; ally.buffDef = spec.auraDef || 0.12;
-              if (ally.hp < ally.maxHp) ally.hp = Math.min(ally.maxHp, ally.hp + (spec.heal || spec.auraHeal || 2));
+            if (dist(u, ally) <= auraR) {
+              ally.buffTimer = 2.1; ally.buffDef = spec.auraDef || 0.10;
+              if (ally.hp < ally.maxHp) ally.hp = Math.min(ally.maxHp, ally.hp + (spec.auraHeal || 2.2));
             }
           }
         }
@@ -1552,28 +1838,29 @@
           const foe = G.entities.find(e => e.faction !== "wild" && e.faction !== "siam" && e.hp > 0 && dist(u, e) < 130);
           if (foe) {
             if (dist(u, foe) > spec.range + foe.radius) moveToward(foe.x, foe.y);
-            else if (u.cd <= 0) { u.cd = spec.cd; G.projectiles.push({ x: u.x, y: u.y - 4, tx: foe.x, ty: foe.y, speed: 295, dmg: spec.dmg, faction: "wild", attackerTag: spec.tag, targetKind: "unit", targetId: foe.id, color: "#ff9f80" }); }
+            else if (u.cd <= 0) { u.cd = spec.cd; G.projectiles.push({ x: u.x, y: u.y - 4, tx: foe.x, ty: foe.y, speed: 295, dmg: spec.dmg, faction: "wild", attackerSpec: spec, targetKind: "unit", targetId: foe.id, color: "#ff9f80" }); }
           } else if (hd > 34) moveToward(u.homeX, u.homeY);
           continue;
         }
 
-        // 暹羅皇家禁衛軍（僅反擊敵對勢力 480px）
+        // 暹羅皇家禁衛軍
         if (u.faction === "siam") {
           const hd = Math.hypot(u.x - u.homeX, u.y - u.homeY);
           const foe = G.siamHostileTo.size > 0
-            ? G.entities.find(e => G.siamHostileTo.has(e.faction) && e.hp > 0 && dist(u, e) < 480)
+            ? G.entities.find(e => G.siamHostileTo.has(e.faction) && e.hp > 0 && dist(u, e) < 460)
             : null;
           if (foe) {
             if (dist(u, foe) > spec.range + foe.radius) moveToward(foe.x, foe.y);
             else if (u.cd <= 0) {
               u.cd = spec.cd;
-              G.projectiles.push({ x: u.x, y: u.y - 4, tx: foe.x, ty: foe.y, speed: 330, dmg: spec.dmg, faction: "siam", attackerTag: spec.tag, targetKind: "unit", targetId: foe.id, color: "#ffe291", big: spec.tag === "cannon" });
+              G.projectiles.push({ x: u.x, y: u.y - 4, tx: foe.x, ty: foe.y, speed: 330, dmg: spec.dmg, faction: "siam", attackerSpec: spec, targetKind: "unit", targetId: foe.id, color: "#ffe291", big: spec.role === "elephant" });
             }
           } else if (hd > 24) moveToward(u.homeX, u.homeY);
           continue;
         }
 
         if (u.type === "worker" && u.task === "gather") {
+          u.convertTargetId = null;
           const res = G.resources.find(r => r.id === u.resId && r.amount > 0);
           if (!res) { const alt = findNearestResource(u.x, u.y, u.carryType); if (alt) u.resId = alt.id; else u.task = "idle"; }
           else if (dist(u, res) > 28) moveToward(res.x, res.y);
@@ -1594,33 +1881,42 @@
             u.carryAmt = 0; u.task = "gather";
           }
         } else if (u.task === "move") {
+          u.convertTargetId = null; u.convertProgress = 0;
           if (moveToward(u.tx, u.ty)) u.task = "idle";
         } else if (u.task === "attack") {
           let tgt = G.entities.find(e => e.id === u.targetId && e.hp > 0);
           let isBld = false;
           if (!tgt) { tgt = G.buildings.find(b => b.id === u.targetId && b.hp > 0 && !(b.type === "camp" && b.cleared)); isBld = !!tgt; }
-          if (!tgt) { u.task = "idle"; u.targetId = null; }
+          if (!tgt) { u.task = "idle"; u.targetId = null; u.convertTargetId = null; u.convertProgress = 0; }
           else {
             const effR = spec.range * rangeMod + tgt.radius;
-            if (dist(u, tgt) > effR) moveToward(tgt.x, tgt.y);
-            else if (spec.tag === "cleric" && !isBld && u.convertCd <= 0 && tgt.faction !== "siam") {
-              tryConvertUnit(u, tgt);
+            if (dist(u, tgt) > effR) {
+              u.convertTargetId = null; u.convertProgress = 0;
+              moveToward(tgt.x, tgt.y);
+            } else if (spec.role === "monk" && !isBld && tgt.faction !== "siam") {
+              // 持續引導信仰感化光束
+              u.convertTargetId = tgt.id;
+              const speedMult = fMeta.convertSpeedMult || 1.0;
+              u.convertProgress += (dt / (spec.convertTime || 3.4)) * speedMult;
+              if (u.convertProgress >= 1) completeConvertUnit(u, tgt);
             } else if (u.cd <= 0 && spec.dmg > 0) {
+              u.convertTargetId = null; u.convertProgress = 0;
               u.cd = spec.cd;
               const aiMod = (u.faction !== G.playerFaction && G.factions[u.faction]) ? DIFF_CONFIG[G.diff].dmgMult : 1.0;
-              let dmg = spec.dmg * (fMeta.dmgMult || 1) * aiMod * (1 + (u.buffTimer > 0 ? u.buffAtk : 0));
-              if (spec.tag === "cannon") dmg *= (fMeta.cannonMult || 1);
-              if (isBld && spec.siegeMult) dmg *= spec.siegeMult;
+              let dmg = spec.dmg * (fMeta.dmgMult || 1) * aiMod;
+              if (spec.role === "cannon" || spec.baseRole === "cannon") dmg *= (fMeta.cannonMult || 1);
+              if (isBld) dmg *= getCounterMult(spec, null, true, tgt.faction);
               G.projectiles.push({
-                x: u.x, y: u.y - 4, tx: tgt.x, ty: tgt.y, speed: spec.tag === "cannon" ? 245 : 350,
-                dmg: Math.round(dmg), faction: u.faction, attackerTag: spec.tag, targetKind: isBld ? "building" : "unit", targetId: tgt.id,
-                color: spec.tag === "cannon" ? "#ff9f43" : "#fff2b2", big: spec.tag === "cannon",
-                splashR: spec.splashR || 0, pillageGold: spec.pillageGold || 0, vsInf: spec.vsInf || 0, vsWild: spec.vsWild || 0
+                x: u.x, y: u.y - 4, tx: tgt.x, ty: tgt.y, speed: (spec.role === "cannon" || spec.baseRole === "cannon") ? 245 : 350,
+                dmg: Math.round(dmg), faction: u.faction, attackerSpec: spec, targetKind: isBld ? "building" : "unit", targetId: tgt.id,
+                color: (spec.role === "cannon" || spec.baseRole === "cannon") ? "#ff9f43" : "#fff2b2", big: (spec.role === "cannon" || spec.baseRole === "cannon"),
+                splashR: spec.splashR || 0
               });
-              if (u.faction === G.playerFaction) spec.tag === "cannon" ? SFX.cannon() : (spec.tag === "cavalry" ? SFX.cavalry() : SFX.shot());
+              if (u.faction === G.playerFaction) (spec.role === "cannon" || spec.baseRole === "cannon") ? SFX.cannon() : (spec.role === "cavalry" ? SFX.cavalry() : SFX.shot());
             }
           }
         } else if (u.task === "idle" || u.task === "attackMove") {
+          u.convertTargetId = null; u.convertProgress = 0;
           if (u.type !== "worker" && u.type !== "medic") {
             const aggro = findNearestEnemyTarget(u.faction, u.x, u.y, 180);
             if (aggro) { u.task = "attack"; u.targetId = aggro.ref.id; }
@@ -1629,12 +1925,14 @@
         }
       }
 
+      applySoftSeparation(dt);
+
       for (let i = G.entities.length - 1; i >= 0; i--) {
         if (G.entities[i].hp <= 0) { G.selectedIds.delete(G.entities[i].id); G.entities.splice(i, 1); }
       }
       for (let i = G.buildings.length - 1; i >= 0; i--) {
         const b = G.buildings[i];
-        if (b.type === "camp") continue; // 野營永不刪除，交由重生系統接管
+        if (b.type === "camp") continue;
         if (b.hp <= 0) {
           if (b.type === "hq" && G.factions[b.faction]) {
             G.factions[b.faction].alive = false;
@@ -1673,11 +1971,20 @@
           for (const w of workers) if (w.task === "idle") { const r = findNearestResource(w.x, w.y); if (r) { w.task = "gather"; w.resId = r.id; } }
           if (myUnits.length < dc.popLimit) {
             const roll = Math.random();
-            if (workers.length < 3 && fac.spice >= 50) { fac.spice -= 50; const nw = createUnit("worker", fac.id, hq.x, hq.y + 42); const nr = findNearestResource(nw.x, nw.y); if (nr) { nw.task = "gather"; nw.resId = nr.id; } }
-            else if (dc.allowUnique && army.length >= 3 && roll < 0.25) { const us = UNIT_SPECS[meta.uniqueType]; if (fac.gold >= us.costG && fac.spice >= us.costS) { fac.gold -= us.costG; fac.spice -= us.costS; createUnit(meta.uniqueType, fac.id, hq.x, hq.y - 42); } }
-            else if (dc.allowCleric && army.length >= 4 && roll < 0.36 && fac.gold >= 85 && fac.spice >= 65) { fac.gold -= 85; fac.spice -= 65; createUnit("cleric", fac.id, hq.x, hq.y - 42); }
-            else if (fac.gold >= 75 && fac.spice >= 45 && roll < 0.65) { fac.gold -= 75; fac.spice -= 45; createUnit("cavalry", fac.id, hq.x, hq.y - 42); }
-            else if (fac.gold >= 50 && fac.spice >= 30) { fac.gold -= 50; fac.spice -= 30; createUnit("infantry", fac.id, hq.x, hq.y - 42); }
+            if (workers.length < 3 && fac.spice >= 50) {
+              fac.spice -= 50; const p = placeUnitSafe(hq, workers.length, 4, 48);
+              const nw = createUnit("worker", fac.id, p.x, p.y);
+              const nr = findNearestResource(nw.x, nw.y); if (nr) { nw.task = "gather"; nw.resId = nr.id; }
+            } else if (dc.allowUnique && army.length >= 3 && roll < 0.25) {
+              const us = UNIT_SPECS[meta.uniqueType];
+              if (fac.gold >= us.costG && fac.spice >= us.costS) { fac.gold -= us.costG; fac.spice -= us.costS; const p = placeUnitSafe(hq, Math.random() * 6, 6, 52); createUnit(meta.uniqueType, fac.id, p.x, p.y); }
+            } else if (dc.allowMonk && army.length >= 4 && roll < 0.36 && fac.gold >= 85 && fac.spice >= 70) {
+              fac.gold -= 85; fac.spice -= 70; const p = placeUnitSafe(hq, Math.random() * 6, 6, 52); createUnit("monk", fac.id, p.x, p.y);
+            } else if (fac.gold >= 75 && fac.spice >= 45 && roll < 0.65) {
+              fac.gold -= 75; fac.spice -= 45; const p = placeUnitSafe(hq, Math.random() * 6, 6, 52); createUnit("cavalry", fac.id, p.x, p.y);
+            } else if (fac.gold >= 50 && fac.spice >= 30) {
+              fac.gold -= 50; fac.spice -= 30; const p = placeUnitSafe(hq, Math.random() * 6, 6, 52); createUnit("infantry", fac.id, p.x, p.y);
+            }
           }
         }
         fac.waveTimer -= dt;
@@ -1686,7 +1993,12 @@
           const army = G.entities.filter(u => u.faction === fac.id && u.type !== "worker");
           const pHq = G.buildings.find(b => b.faction === G.playerFaction && b.type === "hq");
           if (army.length >= dc.minWaveArmy && pHq) {
-            for (const a of army) { a.task = "attackMove"; a.tx = pHq.x + (Math.random() - 0.5) * 60; a.ty = pHq.y + (Math.random() - 0.5) * 60; }
+            const sendCount = G.diff === "novice" ? Math.min(2, army.length) : army.length;
+            for (let i = 0; i < sendCount; i++) {
+              army[i].task = "attackMove";
+              army[i].tx = pHq.x + (Math.random() - 0.5) * 60;
+              army[i].ty = pHq.y + (Math.random() - 0.5) * 60;
+            }
           }
         }
       }
@@ -1708,8 +2020,8 @@
       const s = Math.round(spec.costS * (fMeta.costMult || 1));
       if (fac.gold < g || fac.spice < s) { showToast(`⚠️ 資源不足 (${g}🪙 ${s}🌾)`, 2000); return; }
       fac.gold -= g; fac.spice -= s;
-      const ang = Math.random() * Math.PI * 2;
-      const u = createUnit(type, G.playerFaction, hq.x + Math.cos(ang) * 48, hq.y + Math.sin(ang) * 48);
+      const p = placeUnitSafe(hq, Math.random() * 8, 8, 52);
+      const u = createUnit(type, G.playerFaction, p.x, p.y);
       if (type === "worker") { const nr = findNearestResource(u.x, u.y); if (nr) { u.task = "gather"; u.resId = nr.id; } }
       SFX.build(); haptic(12);
       addFloatText(u.x, u.y - 18, `+${spec.name}`, spec.unique ? "#ffe291" : "#fff2b2");
@@ -1720,7 +2032,7 @@
       const fac = G.factions[G.playerFaction];
       if (!fac || fac.gold < 120 || fac.spice < 60) { showToast("⚠️ 前哨站需要 120🪙 60🌾", 2200); return; }
       fac.gold -= 120; fac.spice -= 60; fac.popCap = Math.min(58, fac.popCap + 4);
-      G.buildings.push({ id: G.nextId++, type: "outpost", faction: G.playerFaction, name: "殖民前哨", x: wx, y: wy, hp: 480, maxHp: 480, radius: 19, cd: 0, range: 165, dmg: 12 });
+      G.buildings.push({ id: G.nextId++, type: "outpost", faction: G.playerFaction, name: "殖民前哨", x: wx, y: wy, hp: 480, maxHp: 480, radius: 19, cd: 0, range: 165, dmg: 12, fireCd: 1.2 });
       setTouchMode("select"); SFX.build(); haptic(20);
       showToast(`🏰 已建立前哨站！人口上限 +4`, 2800);
       updateHUD();
@@ -1772,7 +2084,7 @@
     }
 
     // =========================================================================
-    // 10. 主畫布與小地圖繪製（含圓形重生進度弧線）
+    // 10. 主畫布與小地圖繪製（含圓形重生進度弧線與僧侶感化光束）
     // =========================================================================
     function renderCanvas() {
       const dpr = computeViewport();
@@ -1845,9 +2157,8 @@
         ctx.restore();
       }
 
-      // 臺灣島標題
       ctx.fillStyle = "#7a4b00"; ctx.font = "bold 13px 'Noto Serif TC'"; ctx.textAlign = "center";
-      ctx.fillText("臺灣(福爾摩沙)", 1428, 30);
+      ctx.fillText("臺灣(福爾摩沙)", 1428, 38);
 
       for (const c of CITIES) {
         if (!inView(c.x, c.y)) continue;
@@ -1882,14 +2193,15 @@
         }
       }
 
-      // 資源點（含穩定重生圓形進度條與倒數秒數）
+      // 資源點（含延長重生圓形進度條與倒數秒數）
       for (const r of G.resources) {
         if (!inView(r.x, r.y)) continue;
         if (r.amount <= 0) {
           const pct = Math.max(0, Math.min(1, 1 - r.respawnTimer / r.respawnDur));
           ctx.save();
           ctx.fillStyle = "rgba(30,45,60,0.45)";
-          ctx.beginPath(); ctx.arc(r.x, r.y, 13, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = "rgba(255,255,255,0.28)"; ctx.lineWidth = 1.6; ctx.setLineDash([3, 3]);
+          ctx.beginPath(); ctx.arc(r.x, r.y, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
           ctx.strokeStyle = "#f0ca6b"; ctx.lineWidth = 3;
           ctx.beginPath(); ctx.arc(r.x, r.y, 13, -Math.PI / 2, -Math.PI / 2 + pct * Math.PI * 2); ctx.stroke();
           ctx.fillStyle = "#fff"; ctx.font = "bold 9px 'Noto Sans TC'"; ctx.textAlign = "center";
@@ -1915,7 +2227,7 @@
         ctx.beginPath(); ctx.arc(m.x, m.y, 8 + m.t * 48, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
       }
 
-      // 建築（含野營重生倒數圈與曼谷和平盾徽）
+      // 建築（含野營延長重生倒數圈與曼谷和平盾徽）
       for (const b of G.buildings) {
         if (!inView(b.x, b.y)) continue;
         if (b.type === "camp" && b.cleared) {
@@ -1925,15 +2237,15 @@
           ctx.beginPath(); ctx.arc(b.x, b.y, b.radius + 4, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
           ctx.strokeStyle = "#ffe291"; ctx.lineWidth = 3.2;
           ctx.beginPath(); ctx.arc(b.x, b.y, b.radius + 4, -Math.PI / 2, -Math.PI / 2 + pct * Math.PI * 2); ctx.stroke();
-          ctx.fillStyle = "rgba(255,255,255,0.9)"; ctx.font = "bold 9px 'Noto Sans TC'"; ctx.textAlign = "center";
-          ctx.fillText(`補員${Math.ceil(b.respawnTimer)}s`, b.x, b.y + 3);
+          ctx.fillStyle = "rgba(255,255,255,0.92)"; ctx.font = "bold 9px 'Noto Sans TC'"; ctx.textAlign = "center";
+          ctx.fillText(`${Math.ceil(b.respawnTimer)}s`, b.x, b.y + 3);
           ctx.restore();
           continue;
         }
-        const fCol = b.faction === "wild" ? (b.isTw ? "#8f4e16" : "#6b3e2e") : (b.faction === "siam" ? "#c68d1e" : FACTIONS[b.faction].color);
+        const fCol = getFactionColor(b.faction);
         const pct = Math.max(0, b.hp / b.maxHp);
         ctx.fillStyle = fCol; ctx.strokeStyle = b.isTw ? "#ffe291" : "#fdf7e3"; ctx.lineWidth = 2.8;
-        ctx.beginPath(); ctx.roundRect(b.x - b.radius * 0.8, b.y - b.radius * 0.8, b.radius * 1.6, b.radius * 1.6, 8); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); drawRoundRect(ctx, b.x - b.radius * 0.8, b.y - b.radius * 0.8, b.radius * 1.6, b.radius * 1.6, 8); ctx.fill(); ctx.stroke();
         ctx.font = (b.type === "hq" || b.type === "siam") ? "26px sans-serif" : (b.type === "camp" ? "16px sans-serif" : "19px sans-serif");
         ctx.textAlign = "center";
         ctx.fillText((b.type === "hq") ? "🏰" : b.type === "siam" ? "🏯" : b.type === "siam_fort" ? "🗼" : b.type === "camp" ? (b.isTw ? "🏮" : "⛺") : "🗼", b.x, b.y + 8);
@@ -1949,10 +2261,26 @@
         ctx.fillRect(b.x - bw / 2, b.y - b.radius - 7, bw * pct, 5.5);
       }
 
+      // 僧侶信仰感化光束與進度弧線
+      for (const u of G.entities) {
+        if (u.convertTargetId && u.convertProgress > 0) {
+          const tgt = G.entities.find(e => e.id === u.convertTargetId);
+          if (tgt && tgt.hp > 0) {
+            ctx.save();
+            ctx.strokeStyle = "#ffe291"; ctx.lineWidth = 3; ctx.setLineDash([6, 4]);
+            ctx.beginPath(); ctx.moveTo(u.x, u.y - 4); ctx.lineTo(tgt.x, tgt.y - 4); ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.strokeStyle = "#7df9ff"; ctx.lineWidth = 3.2;
+            ctx.beginPath(); ctx.arc(tgt.x, tgt.y, tgt.radius + 7, -Math.PI / 2, -Math.PI / 2 + Math.min(1, u.convertProgress) * Math.PI * 2); ctx.stroke();
+            ctx.restore();
+          }
+        }
+      }
+
       for (const u of G.entities) {
         if (!inView(u.x, u.y)) continue;
         const spec = UNIT_SPECS[u.type];
-        const fCol = u.faction === "wild" ? "#6b3e2e" : (u.faction === "siam" ? "#c68d1e" : FACTIONS[u.faction].color);
+        const fCol = getFactionColor(u.faction);
         const sel = G.selectedIds.has(u.id);
         const onSea = !isLand(u.x, u.y);
         if (sel) { ctx.strokeStyle = "#7dff9f"; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.arc(u.x, u.y, u.radius + 5, 0, Math.PI * 2); ctx.stroke(); }
@@ -1961,7 +2289,7 @@
         ctx.beginPath(); ctx.arc(u.x, u.y, u.radius, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         ctx.font = u.radius >= 12 ? "12px sans-serif" : "10px sans-serif"; ctx.textAlign = "center"; ctx.fillStyle = "#fff";
         let icon = onSea && !spec.unique && u.faction !== "wild" && u.faction !== "siam" ? "⛵" : spec.icon;
-        if (u.type === "cleric" && FACTIONS[u.faction]) icon = FACTIONS[u.faction].clericIcon;
+        if (u.type === "monk" && FACTIONS[u.faction]) icon = FACTIONS[u.faction].monkIcon;
         ctx.fillText(icon, u.x, u.y + 4);
         if (u.hp < u.maxHp) {
           const w = u.radius * 2;
@@ -2006,7 +2334,6 @@
       if (!mmCtx) return;
       const mw = mmCanvas.width, mh = mmCanvas.height, sx = mw / WORLD_W, sy = mh / WORLD_H;
       mmCtx.fillStyle = "#0f273a"; mmCtx.fillRect(0, 0, mw, mh);
-      mmCtx.fillStyle = "#d9c9a6";
       for (const poly of LAND_POLYGONS) {
         if (poly.isBg) continue;
         mmCtx.fillStyle = poly.isTaiwan ? "#f3e2b3" : "#d9c9a6";
@@ -2017,11 +2344,10 @@
         mmCtx.fillRect(r.x * sx - 1, r.y * sy - 1, 2, 2);
       }
       for (const b of G.buildings) {
-        if (b.type === "camp" && b.cleared) { mmCtx.fillStyle = "rgba(255,150,100,0.45)"; mmCtx.fillRect(b.x * sx - 1.5, b.y * sy - 1.5, 3, 3); continue; }
-        mmCtx.fillStyle = b.faction === "wild" ? (b.isTw ? "#ffae42" : "#ff5f56") : (b.faction === "siam" ? "#ffe291" : FACTIONS[b.faction].color);
+        if (b.type === "camp" && b.cleared) { mmCtx.fillStyle = "rgba(180,180,180,0.45)"; mmCtx.fillRect(b.x * sx - 1.5, b.y * sy - 1.5, 3, 3); continue; }
+        mmCtx.fillStyle = b.faction === "wild" ? (b.isTw ? "#ffae42" : "#ff5f56") : getFactionColor(b.faction);
         mmCtx.fillRect(b.x * sx - 2.5, b.y * sy - 2.5, 5, 5);
       }
-      // 臺灣金色星標
       mmCtx.fillStyle = "#ffe291"; mmCtx.font = "bold 9px sans-serif"; mmCtx.fillText("★", TAIWAN_FOCUS.x * sx - 4, TAIWAN_FOCUS.y * sy + 3);
       const vw = (view.cw / cam.zoom) * sx, vh = (view.ch / cam.zoom) * sy;
       mmCtx.strokeStyle = "#fff"; mmCtx.lineWidth = 1.4; mmCtx.strokeRect(cam.x * sx - vw / 2, cam.y * sy - vh / 2, vw, vh);
@@ -2094,25 +2420,26 @@
         <div class="p-2 rounded-xl bg-[var(--parchment)] border border-[var(--edge)]"><div class="opacity-70">累計資金</div><div class="font-bold">${G.stats.gatheredG}🪙</div></div>
         <div class="p-2 rounded-xl bg-[var(--parchment)] border border-[var(--edge)]"><div class="opacity-70">稻米香料</div><div class="font-bold">${G.stats.gatheredS}🌾</div></div>
         <div class="p-2 rounded-xl bg-[var(--parchment)] border border-[var(--edge)]"><div class="opacity-70">訓練部隊</div><div class="font-bold">${G.stats.trained}名</div></div>
-        <div class="p-2 rounded-xl bg-[var(--parchment)] border border-[var(--edge)]"><div class="opacity-70">清剿/感化野營</div><div class="font-bold">${G.stats.campsCleared}座 / ${G.stats.wildDone}兵</div></div>
-        <div class="p-2 rounded-xl bg-[var(--parchment)] border border-[var(--edge)]"><div class="opacity-70">臺灣探索次數</div><div class="font-bold">${G.stats.twCleared}次</div></div>
-        <div class="p-2 rounded-xl bg-[var(--parchment)] border border-[var(--edge)]"><div class="opacity-70">問答 / 感化</div><div class="font-bold">${G.stats.quizOk}題 / ${G.stats.converted}名</div></div>`;
-      document.getElementById("end-lesson").innerHTML = `<b class="text-[#183b56]">📖 歷史連結：</b>${meta.textbook} 17 世紀臺灣的荷蘭大員與西班牙雞籠、明鄭黑水溝航線，與東南亞季風貿易緊密相連！`;
+        <div class="p-2 rounded-xl bg-[var(--parchment)] border border-[var(--edge)]"><div class="opacity-70">清剿野營</div><div class="font-bold">${G.stats.campsCleared}座 / ${G.stats.wildDone}兵</div></div>
+        <div class="p-2 rounded-xl bg-[var(--parchment)] border border-[var(--edge)]"><div class="opacity-70">宗教感化</div><div class="font-bold">${G.stats.converted}名</div></div>
+        <div class="p-2 rounded-xl bg-[var(--parchment)] border border-[var(--edge)]"><div class="opacity-70">問答正確</div><div class="font-bold">${G.stats.quizOk}題</div></div>`;
+      document.getElementById("end-lesson").innerHTML = `<b class="text-[#183b56]">📖 歷史反思（${meta.short}）：</b>${meta.textbook}`;
       document.getElementById("end-modal").classList.remove("hidden");
     }
 
     // =========================================================================
-    // 12. 事件綁定（雙指縮放、長按 350ms 下令、快速跳轉臺灣/暹羅）
+    // 12. 事件綁定
     // =========================================================================
     function renderFactionPicker() {
       const grid = document.getElementById("faction-grid");
       grid.innerHTML = Object.values(FACTIONS).map(f => {
         const active = f.id === G.playerFaction;
+        const isNew = f.id === "koxinga" || f.id === "india";
         return `<button data-fac="${f.id}" class="p-2.5 rounded-xl border-2 text-left transition-all ${active ? "border-[#c68d1e] bg-[#fff8e6] shadow" : "border-[var(--edge)] bg-white/80"}">
-          <div class="flex items-center justify-between mb-0.5"><span class="font-bold text-sm" style="color:${f.color}">${f.flag} ${f.name}</span><span class="w-3 h-3 rounded-full" style="background:${f.color}"></span></div>
-          <div class="text-[11px] font-bold text-[#183b56]">${f.hqName}</div>
-          <div class="text-[10.5px] text-[#266041] font-medium">★ ${f.perk}</div>
-          <div class="text-[10px] text-[#8a5700] font-bold bg-[#fff2cc] inline-block px-1.5 py-0.5 rounded mt-0.5">${f.uniqueSummary}</div>
+          <div class="flex items-center justify-between mb-0.5"><span class="font-bold text-xs sm:text-sm" style="color:${f.color}">${f.flag} ${f.name} ${isNew ? '<span class="text-[9px] px-1 rounded bg-[#b02a37] text-white">新</span>' : ""}</span><span class="w-3 h-3 rounded-full shrink-0" style="background:${f.color}"></span></div>
+          <div class="text-[10.5px] font-bold text-[#183b56]">${f.hqName}</div>
+          <div class="text-[10px] text-[#266041] font-medium mt-0.5">★ ${f.perk}</div>
+          <div class="text-[9.5px] text-[#8a5700] font-bold bg-[#fff2cc] inline-block px-1.5 py-0.5 rounded mt-1">${f.uniqueSummary}</div>
         </button>`;
       }).join("");
       grid.querySelectorAll("[data-fac]").forEach(btn => {
@@ -2160,7 +2487,7 @@
       document.getElementById("cam-fit-quick").onclick = () => { cam.zoom = Math.min(view.cw / WORLD_W, view.ch / WORLD_H); cam.x = WORLD_W / 2; cam.y = WORLD_H / 2; clampCamera(); };
 
       document.getElementById("drawer-jump-tw").onclick = () => { jumpCameraTo(TAIWAN_FOCUS.x, TAIWAN_FOCUS.y, 2.2); document.getElementById("tool-drawer").classList.add("hidden"); showToast("🇹🇼 已跳轉至臺灣（福爾摩沙）航道！", 2600); };
-      document.getElementById("drawer-jump-siam").onclick = () => { jumpCameraTo(S(376), S(386), 2.0); document.getElementById("tool-drawer").classList.add("hidden"); showToast("🇹🇭 已跳轉至曼谷王城（暹羅緩衝強國）", 2600); };
+      document.getElementById("drawer-jump-siam").onclick = () => { jumpCameraTo(532, 546, 2.0); document.getElementById("tool-drawer").classList.add("hidden"); showToast("🇹🇭 已跳轉至曼谷王城（暹羅緩衝強國）", 2600); };
       document.getElementById("drawer-jump-hq").onclick = () => { const hq = G.buildings.find(b => b.faction === G.playerFaction && b.type === "hq"); if (hq) jumpCameraTo(hq.x, hq.y, 1.8); document.getElementById("tool-drawer").classList.add("hidden"); };
 
       document.getElementById("drawer-atlas-btn").onclick = () => { document.getElementById("tool-drawer").classList.add("hidden"); G.paused = true; openAtlasModal(0); };
@@ -2205,7 +2532,7 @@
 
       document.getElementById("btn-sel-army").onclick = () => { G.selectedIds.clear(); G.entities.forEach(u => { if (u.faction === G.playerFaction && u.type !== "worker") G.selectedIds.add(u.id); }); SFX.select(); updateHUD(); };
       document.getElementById("btn-sel-work").onclick = () => { G.selectedIds.clear(); G.entities.forEach(u => { if (u.faction === G.playerFaction && u.type === "worker") G.selectedIds.add(u.id); }); SFX.select(); updateHUD(); };
-      document.getElementById("btn-sel-cleric").onclick = () => { G.selectedIds.clear(); G.entities.forEach(u => { if (u.faction === G.playerFaction && u.type === "cleric") G.selectedIds.add(u.id); }); SFX.select(); updateHUD(); };
+      document.getElementById("btn-sel-monk").onclick = () => { G.selectedIds.clear(); G.entities.forEach(u => { if (u.faction === G.playerFaction && u.type === "monk") G.selectedIds.add(u.id); }); SFX.select(); updateHUD(); };
       document.getElementById("btn-cam-home").onclick = () => { const hq = G.buildings.find(b => b.faction === G.playerFaction && b.type === "hq"); if (hq) { cam.x = hq.x; cam.y = hq.y; clampCamera(); } };
       document.getElementById("btn-attack-hq").onclick = () => {
         const ehq = G.buildings.find(b => b.faction !== G.playerFaction && b.faction !== "siam" && b.type === "hq"); if (!ehq) return;
@@ -2217,11 +2544,19 @@
       document.getElementById("replay-btn").onclick = () => { document.getElementById("end-modal").classList.add("hidden"); document.getElementById("title-overlay").classList.remove("hidden"); G.phase = "title"; };
       document.getElementById("copy-result-btn").onclick = () => {
         const m = FACTIONS[G.playerFaction];
-        const ta = document.createElement("textarea");
-        ta.value = `【季風霸權：東南亞殖民 RTS】\n勢力：${m.name}（${DIFF_CONFIG[G.diff].label}）\n累計資源：${G.stats.gatheredG}金 / ${G.stats.gatheredS}糧｜清剿野營：${G.stats.campsCleared}座｜臺灣探索：${G.stats.twCleared}次｜感化：${G.stats.converted}名`;
-        document.body.appendChild(ta); ta.select();
-        try { document.execCommand("copy"); showToast("📋 已複製戰績！", 2000); } catch (e) {}
-        document.body.removeChild(ta);
+        const text = `【季風霸權：東南亞殖民 RTS（雙棲完整版）】\n勢力：${m.name}（${DIFF_CONFIG[G.diff].label}）\n累計資源：${G.stats.gatheredG}金 / ${G.stats.gatheredS}糧｜清剿野營：${G.stats.campsCleared}座｜宗教感化：${G.stats.converted}名｜問答：${G.stats.quizOk}題`;
+        const fallbackCopy = () => {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); showToast("📋 已複製戰績！", 2000); } catch (e) {}
+          document.body.removeChild(ta);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast("📋 已複製戰績！", 2000)).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
       };
 
       let mmDrag = false;
@@ -2341,11 +2676,11 @@
         else if (k === "3") trainPlayerUnit("cavalry");
         else if (k === "4") trainPlayerUnit("cannon");
         else if (k === "5") trainPlayerUnit("medic");
-        else if (k === "6") trainPlayerUnit("cleric");
+        else if (k === "6") trainPlayerUnit("monk");
         else if (k === "7") trainPlayerUnit("unique");
         else if (k === "h") document.getElementById("btn-cam-home").click();
         else if (k === "t") { jumpCameraTo(TAIWAN_FOCUS.x, TAIWAN_FOCUS.y, 2.2); showToast("🇹🇼 跳轉至臺灣航道", 2000); }
-        else if (k === "s") { jumpCameraTo(S(376), S(386), 2.0); showToast("🇹🇭 跳轉至曼谷王城", 2000); }
+        else if (k === "s") { jumpCameraTo(532, 546, 2.0); showToast("🇹🇭 跳轉至曼谷王城", 2000); }
         else if (e.code === "Space") { e.preventDefault(); G.paused = !G.paused; document.getElementById("drawer-pause-btn").textContent = G.paused ? "▶️ 繼續戰局" : "⏸️ 暫停戰局"; }
       });
       window.addEventListener("keyup", e => keysDown.delete(e.code));
@@ -2366,7 +2701,7 @@
       requestAnimationFrame(gameLoop);
     }
 
-    window.onload = function () {
+    window.addEventListener("DOMContentLoaded", function () {
       canvas = document.getElementById("game-canvas");
       ctx = canvas.getContext("2d");
       mmCanvas = document.getElementById("minimap-canvas");
@@ -2375,7 +2710,7 @@
       bindAllEvents();
       computeViewport();
       requestAnimationFrame(gameLoop);
-    };
+    });
   })();
   </script>
 </body>
