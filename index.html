@@ -158,13 +158,13 @@
           <div class="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--edge)] pb-2.5">
             <div>
               <div class="inline-flex flex-wrap items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-[#183b56] text-[#f0ca6b] mb-1">
-                <span>🌫 古海圖迷霧・🏰 城牆駐紮・👑 君主英雄・👥 60 階梯人口・♻ 延長重生</span>
+                <span>🌫 古海圖迷霧・💎中立爪哇礦業王城・🏰 城牆駐紮・👑 君主英雄・👥 60 階梯人口・♻ 延長重生</span>
               </div>
               <h1 class="font-serif-tc text-xl sm:text-3xl font-black text-[#183b56] tracking-wide">
                 季風霸權：東南亞殖民 RTS（戰爭迷霧與防禦英雄擴充版）
               </h1>
               <p class="text-[11px] sm:text-xs text-[var(--ink-muted)] mt-0.5">
-                派斥候船與輕騎破除羊皮紙迷霧、修築木柵／石城牆與城門、善用駐紮與散陣抗砲；總人口 <b>60 人（1~5 階梯）</b>，資源重生 <b>95–130s</b>｜野營重生 <b>140–170s</b>。
+                派騎兵探索區域、指派步兵採集資源、修築木柵／石城牆與城門、善用駐紮與散陣抗砲；總人口 <b>60 人（1~5 階梯）</b>，資源重生 <b>95–130s</b>｜野營重生 <b>140–170s</b>。
               </p>
             </div>
             <div class="flex gap-1.5">
@@ -207,12 +207,12 @@
               <button id="toggle-fow-btn" class="w-full btn-cmd active py-2 rounded-lg font-bold min-h-[40px] flex items-center justify-center gap-1.5">
                 <span>🌫</span><span id="toggle-fow-label">戰爭迷霧：開啟（推薦）</span>
               </button>
-              <div class="text-[10px] text-[var(--ink-muted)] leading-snug">未知海域覆蓋羊皮紙雲霧與海獸插畫，需派斥候開圖！</div>
+              <div class="text-[10px] text-[var(--ink-muted)] leading-snug">未知海域覆蓋羊皮紙雲霧與海獸插畫，需派騎兵探索！</div>
             </div>
           </div>
 
           <div class="p-2 rounded-xl bg-[#eef4f8] border border-[#9ab3c7] text-[10.5px] sm:text-[11px] text-[#183b56] leading-relaxed">
-            <b>⚡ 快捷鍵：</b><b>1–8</b> 產兵｜<b>A</b> 全軍｜<b>W</b> 勞工｜<b>C</b> 騎/斥候｜<b>E</b> 君主｜<b>Q</b> 君主技能｜<b>G</b> 駐紮｜<b>U</b> 撤離｜<b>B</b> 急召｜<b>F</b> 陣型｜<b>V</b> 姿態｜<b>H</b> 主堡｜<b>T</b> 臺灣｜<b>S</b> 暹羅｜<b>Space</b> 暫停
+            <b>⚡ 快捷鍵：</b><b>1</b>步兵／<b>2</b>騎兵／<b>3</b>火砲／<b>4</b>特色兵／<b>5</b>宗教醫療兵｜<b>A</b> 全軍｜<b>W</b> 步兵｜<b>C</b> 騎兵｜<b>E</b> 君主｜<b>Q</b> 君主光環｜<b>R</b> Lv6範圍絕招｜<b>R</b> 六級範圍絕招｜<b>G</b> 駐紮｜<b>U</b> 撤離｜<b>B</b> 急召｜<b>F</b> 陣型｜<b>V</b> 姿態｜<b>H</b> 主堡｜<b>T</b> 臺灣｜<b>S</b> 暹羅｜<b>Space</b> 暫停
           </div>
         </div>
 
@@ -243,7 +243,7 @@
         <div class="flex items-center gap-1 shrink-0">
           <!-- 君主專屬狀態與技能快捷鍵 (Q) -->
           <button id="hud-hero-btn" class="hud-pill px-2 py-1.5 rounded-xl font-bold text-[11px] flex items-center gap-1 min-h-[36px] border-amber-300/80 text-amber-200" title="點選君主 (E) / 右鍵或點技能施放 (Q)">
-            <span>👑</span><span id="hud-hero-status" class="whitespace-nowrap">就緒(Q)</span>
+            <span>👑</span><span id="hud-hero-status" class="whitespace-nowrap">Lv.1 · 0/75 XP</span>
           </button>
           <button id="quiz-trigger-btn" class="hidden hud-pill px-2.5 py-1.5 rounded-xl font-bold text-[11px] text-[#f0ca6b] pulse-gold min-h-[36px]">❓問答</button>
           <button id="cam-fit-quick" class="hidden sm:inline-flex hud-pill px-2 py-1.5 rounded-xl font-bold text-[11px] min-h-[36px] min-w-[36px] items-center justify-center" title="全圖縮放重置">🔄</button>
@@ -287,7 +287,8 @@
         <div class="text-[11px] font-bold text-[var(--ink-muted)] mb-1">🎯 戰略座標跳轉：</div>
         <div class="grid grid-cols-3 gap-1">
           <button id="drawer-jump-tw" class="btn-cmd py-2 rounded-lg font-bold text-[11px] text-[#8a5700] bg-[#fff5d6]">🇹🇼 臺灣</button>
-          <button id="drawer-jump-siam" class="btn-cmd py-2 rounded-lg font-bold text-[11px] text-[#183b56]">🇹🇭 暹羅強軍</button>
+          <button id="drawer-jump-java" class="btn-cmd py-2 rounded-lg font-bold text-[11px] text-[#167e68]">💎 爪哇王城</button>
+            <button id="drawer-jump-siam" class="btn-cmd py-2 rounded-lg font-bold text-[11px] text-[#183b56]">🇹🇭 暹羅強軍</button>
           <button id="drawer-jump-hq" class="btn-cmd py-2 rounded-lg font-bold text-[11px]">🏰 主堡</button>
         </div>
       </div>
@@ -339,17 +340,17 @@
           <button id="close-counter-btn" class="font-bold px-2.5 py-1 rounded-lg hover:bg-black/10 min-h-[36px]">✕</button>
         </div>
         <div class="grid sm:grid-cols-2 gap-1.5 text-[11px] leading-snug">
-          <div class="p-2 rounded-xl bg-white/85"><b>👷 勞工（👥1）</b>：視野 140，採集／建造／可駐紮主堡與前哨。</div>
-          <div class="p-2 rounded-xl bg-white/85"><b>💂 步兵（👥1）</b>：視野 170，平衡主力，剋輕騎兵與宗教兵 +25%。</div>
-          <div class="p-2 rounded-xl bg-white/85"><b>⛵ 斥候船（👥1）</b>：視野 <b>330</b>、海上 +30% 速，破除戰爭迷霧主力。</div>
-          <div class="p-2 rounded-xl bg-white/85"><b>✚ 宣教醫（👥1）</b>：視野 190，持續治療周圍友軍。</div>
-          <div class="p-2 rounded-xl bg-white/85"><b>🐎 輕騎兵（👥2）</b>：視野 <b>290</b>，剋火砲 +50% 與勞工，畏懼長矛/錫克。</div>
-          <div class="p-2 rounded-xl bg-white/85"><b>🧘 宗教兵（👥2）</b>：視野 195，信仰光環減傷 + <b>感化</b>（冷卻 16s，無法感化君主與戰象）。</div>
+          <div class="p-2 rounded-xl bg-white/85"><b>💂 步兵（👥1）</b>：可採集金礦與香料、投入戰鬥及駐紮。</div>
+          <div class="p-2 rounded-xl bg-white/85"><b>💂 步兵功能</b>：短距離攻擊42px，附近有敵軍優先戰鬥，閒置時自動採礦並回堡交付。</div>
+          <div class="p-2 rounded-xl bg-white/85"><b>✚ 宗教醫療兵（👥1，最多5名）</b>：自動接近重傷士兵並優先治療，約每秒13 HP，主堡附近另有慢速回血。</div>
+          <div class="p-2 rounded-xl bg-white/85"><b>🐎 輕騎兵（👥2）</b>：視野 <b>330</b>，剋火砲 +50% 與勞工，畏懼長矛/錫克。</div>
           <div class="p-2 rounded-xl bg-white/85"><b>💣 火砲（👥3）</b>：攻城 ×2.2、<b>範圍濺射 52px</b>，被「散陣」減傷 55% 反制！</div>
           <div class="p-2 rounded-xl bg-white/85"><b>🐘 暹羅戰象（👥4）</b>：中立強軍專用，超高血量與踩踏濺射，畏懼錫克禁衛。</div>
-          <div class="p-2 rounded-xl bg-[#fff5d6] border border-[#d49617] sm:col-span-2"><b>👑 君主／英雄（👥5）</b>：每國開場坐鎮！高血量、金色王冠光環（+10% 傷 / +8% 移速）、視野 280，陣亡 <b>45 秒</b> 後於主堡自動復活。</div>
+          <div class="p-2 rounded-xl bg-[#fff5d6] border border-[#d49617] sm:col-span-2"><b>👑 君主／英雄（👥5）</b>：每國開場坐鎮！等級1–10，戰鬥累積經驗；Lv.3起在主堡旁維修主堡；Lv.6解鎖各國專屬範圍絕招（R），傷害約攻擊力1.6–3倍，冷卻20–40秒。陣亡45秒後於主堡復活。</div>
         </div>
         <div class="p-2.5 rounded-xl bg-[#eef4f8] border border-[#9ab3c7] text-[11px] leading-relaxed">
+          <b>🏰 主堡血量：原設定2倍（含各國加成），防守時較能承受圍攻。</b><br/>
+          <b>💎 中立王城（架空配置）：</b>爪哇帝國礦業王城設在加里曼丹北側，初始中立；玩家可自行宣戰，奪城獲+1100金、+850香料、英雄+850 XP。<br/>
           <b>📐 陣型與防禦微操：</b>
           <b>線陣</b>（間距 28px）｜<b>散陣</b>（間距 50px，<b>防火砲／戰象濺射傷害 -55%</b>）｜<b>楔陣</b>（行軍 +12% 速）。
           <b>駐紮：</b>主堡最多 10 人、前哨最多 6 人；每駐紮 1 人建築攻速 +22%，每 2 人額外多射 1 發箭／砲！
@@ -367,7 +368,7 @@
         <button id="minimap-collapse-btn" class="absolute -top-2 -left-2 w-6 h-6 rounded-full bg-[#183b56] border border-amber-300 text-amber-200 text-[10px] font-bold flex items-center justify-center shadow">−</button>
       </div>
       <div class="flex items-center justify-between text-[9px] text-amber-200/85 mt-0.5 px-1">
-        <span>★臺灣 🛡暹羅</span>
+        <span>★臺灣 🛡暹羅 💎爪哇</span>
         <span id="minimap-zoom-label">1.0×</span>
       </div>
     </div>
@@ -401,10 +402,11 @@
           <!-- 快捷編組 -->
           <div class="hud-pill rounded-xl p-1 flex items-center gap-1 shrink-0">
             <button id="btn-sel-army" class="px-2 py-1 rounded-lg bg-white/15 font-bold text-[11px] min-h-[34px]">全軍(A)</button>
-            <button id="btn-sel-work" class="px-2 py-1 rounded-lg bg-white/15 font-bold text-[11px] min-h-[34px]">勞工(W)</button>
-            <button id="btn-sel-scout" class="px-2 py-1 rounded-lg bg-white/15 font-bold text-[11px] min-h-[34px]">騎/斥(C)</button>
+            <button id="btn-sel-work" class="px-2 py-1 rounded-lg bg-white/15 font-bold text-[11px] min-h-[34px]">步兵(W)</button>
+            <button id="btn-sel-scout" class="px-2 py-1 rounded-lg bg-white/15 font-bold text-[11px] min-h-[34px]">騎兵(C)</button>
             <button id="btn-sel-hero" class="px-2 py-1 rounded-lg bg-amber-600/80 font-bold text-[11px] min-h-[34px]">👑君主(E)</button>
-            <button id="btn-hero-skill" class="px-2 py-1 rounded-lg bg-gradient-to-r from-amber-500 to-yellow-600 border border-yellow-200 text-white font-bold text-[11px] min-h-[34px]">✨技能(Q)</button>
+            <button id="btn-hero-skill" class="px-2 py-1 rounded-lg bg-gradient-to-r from-amber-500 to-yellow-600 border border-yellow-200 text-white font-bold text-[11px] min-h-[34px]">✨光環(Q)</button>
+              <button id="btn-hero-ultimate" class="px-2 py-1 rounded-lg bg-rose-700 border border-rose-300 text-white font-bold text-[11px] min-h-[34px]">💥絕招(R) Lv6</button>
             <button id="btn-cam-home" class="px-2 py-1 rounded-lg bg-white/15 font-bold text-[11px] min-h-[34px]">⌂(H)</button>
           </div>
           <div class="hidden md:flex hud-pill rounded-xl px-2.5 py-1 items-center text-[11px] shrink-0">
@@ -412,31 +414,19 @@
           </div>
         </div>
 
-        <!-- 下排：1–8 兵種生產列（清楚標示花費與 👥N 人口徽章） -->
+        <!-- 下排：1–5 兵種生產列（清楚標示花費與 👥N 人口徽章） -->
         <div class="hud-pill rounded-2xl p-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-          <button data-train="worker" class="train-btn btn-cmd px-2.5 py-1 rounded-xl text-[11px] font-bold whitespace-nowrap flex flex-col items-center justify-center min-w-[68px] min-h-[46px] shrink-0">
-            <span>👷 勞工 <span class="text-[9px] px-1 rounded bg-[#183b56] text-white">👥1</span></span>
-            <span class="text-[9.5px] text-[#266041]">50🌾 採/建</span>
-          </button>
           <button data-train="infantry" class="train-btn btn-cmd px-2.5 py-1 rounded-xl text-[11px] font-bold whitespace-nowrap flex flex-col items-center justify-center min-w-[74px] min-h-[46px] shrink-0">
             <span>💂 步兵 <span class="text-[9px] px-1 rounded bg-[#183b56] text-white">👥1</span></span>
-            <span class="text-[9.5px] text-[#a76e0d]">50🪙30🌾 克騎</span>
+            <span class="text-[9.5px] text-[#a76e0d]">50🪙30🌾 戰/採礦</span>
           </button>
-          <button data-train="scout" class="train-btn btn-cmd px-2.5 py-1 rounded-xl text-[11px] font-bold whitespace-nowrap flex flex-col items-center justify-center min-w-[76px] min-h-[46px] shrink-0">
-            <span>⛵ 斥候 <span class="text-[9px] px-1 rounded bg-[#1f4e79] text-white">👥1</span></span>
-            <span class="text-[9.5px] text-[#1f4e79]">40🪙25🌾 視野330</span>
-          </button>
-          <button data-train="medic" class="train-btn btn-cmd px-2.5 py-1 rounded-xl text-[11px] font-bold whitespace-nowrap flex flex-col items-center justify-center min-w-[72px] min-h-[46px] shrink-0">
-            <span>✚ 宣教醫 <span class="text-[9px] px-1 rounded bg-[#183b56] text-white">👥1</span></span>
-            <span class="text-[9.5px] text-[#183b56]">70🪙50🌾 補血</span>
+          <button data-train="medic" id="btn-train-healer" class="train-btn btn-cmd px-2.5 py-1 rounded-xl text-[11px] font-bold whitespace-nowrap flex flex-col items-center justify-center min-w-[82px] min-h-[46px] shrink-0">
+            <span>✚ 宗教醫療兵 <span class="text-[9px] px-1 rounded bg-[#266041] text-white">👥1</span></span>
+            <span class="text-[9.5px] text-[#266041]">70🪙50🌾 上限5</span>
           </button>
           <button data-train="cavalry" class="train-btn btn-cmd px-2.5 py-1 rounded-xl text-[11px] font-bold whitespace-nowrap flex flex-col items-center justify-center min-w-[78px] min-h-[46px] shrink-0">
             <span>🐎 輕騎 <span class="text-[9px] px-1 rounded bg-[#9e2a2b] text-white">👥2</span></span>
-            <span class="text-[9.5px] text-[#9e2a2b]">80🪙45🌾 視野290</span>
-          </button>
-          <button data-train="monk" id="btn-train-monk" class="train-btn btn-cmd px-2.5 py-1 rounded-xl text-[11px] font-bold whitespace-nowrap flex flex-col items-center justify-center min-w-[82px] min-h-[46px] shrink-0">
-            <span id="monk-btn-label">🧘 宗教 <span class="text-[9px] px-1 rounded bg-[#2b59c3] text-white">👥2</span></span>
-            <span class="text-[9.5px] text-[#2b59c3]">95🪙70🌾 感化</span>
+            <span class="text-[9.5px] text-[#9e2a2b]">80🪙45🌾 探索330</span>
           </button>
           <button data-train="cannon" class="train-btn btn-cmd px-2.5 py-1 rounded-xl text-[11px] font-bold whitespace-nowrap flex flex-col items-center justify-center min-w-[80px] min-h-[46px] shrink-0">
             <span>💣 火砲 <span class="text-[9px] px-1 rounded bg-[#a76e0d] text-white">👥3</span></span>
@@ -529,6 +519,82 @@
     const HERO_REVIVE_SEC = 45;
     const HERO_SKILL_CD = 28;
     const HERO_SKILL_DUR = 8;
+    const HERO_MAX_LEVEL = 10;
+    function heroXpRequired(level) { return 50 + level * 25; }
+    function heroAttack(hero) {
+      return (getFactionMeta(hero.faction).heroDmg || UNIT_SPECS.hero.dmg) * (1 + ((hero.level || 1) - 1) * 0.095);
+    }
+    function getUltimateCd(hero) { return Math.max(20, 40 - (hero.level - 6) * 4); }
+    function getUltimateMultiplier(hero) { return Math.min(3, 1.6 + (hero.level - 6) * 0.35); }
+    // Eight distinct combat and ultimate styles; dimensions are world pixels.
+    const HERO_COMBAT_PROFILES = {
+      uk:      { attackRange: 155, ultimateRadius: 230, ultimatePower: 1.80, label: '海峽砲擊' },
+      fr:      { attackRange: 145, ultimateRadius: 235, ultimatePower: 1.68, label: '遠征齊射' },
+      nl:      { attackRange: 175, ultimateRadius: 255, ultimatePower: 1.85, label: 'VOC火力覆蓋' },
+      es:      { attackRange: 95,  ultimateRadius: 172, ultimatePower: 2.40, label: '王城震擊' },
+      us:      { attackRange: 190, ultimateRadius: 245, ultimatePower: 2.00, label: '艦隊轟擊' },
+      pt:      { attackRange: 165, ultimateRadius: 208, ultimatePower: 2.05, label: '破浪突擊' },
+      koxinga: { attackRange: 78,  ultimateRadius: 182, ultimatePower: 2.75, label: '鐵人軍震懾' },
+      india:   { attackRange: 82,  ultimateRadius: 195, ultimatePower: 2.60, label: '獅心衝擊' },
+      siam:    { attackRange: 86,  ultimateRadius: 205, ultimatePower: 2.45, label: '暹羅王威' }
+    };
+    function heroProfile(fid) { return HERO_COMBAT_PROFILES[fid] || HERO_COMBAT_PROFILES.india; }
+    function unitAttackRange(unit) {
+      return unit.type === 'hero' ? heroProfile(unit.faction).attackRange : UNIT_SPECS[unit.type].range;
+    }
+    function factionHealerCount(fid) {
+      let count = G.entities.filter(u => u.faction === fid && u.type === 'medic' && u.hp > 0).length;
+      for (const b of G.buildings) if (b.faction === fid && b.garrison)
+        count += b.garrison.filter(u => u.type === 'medic' && u.hp > 0).length;
+      return count;
+    }
+    function grantHeroXp(fid, amount, sourceX, sourceY) {
+      const hero = G.entities.find(u => u.faction === fid && u.type === "hero" && u.hp > 0);
+      if (!hero || Math.hypot(hero.x - sourceX, hero.y - sourceY) > 600 || hero.level >= HERO_MAX_LEVEL) return;
+      hero.xp += amount;
+      while (hero.level < HERO_MAX_LEVEL && hero.xp >= heroXpRequired(hero.level)) {
+        hero.xp -= heroXpRequired(hero.level);
+        hero.level++;
+        const oldHp = hero.maxHp;
+        hero.maxHp = Math.round(hero.maxHp * 1.09);
+        hero.hp = Math.min(hero.maxHp, hero.hp + (hero.maxHp - oldHp) + 28);
+        addFloatText(hero.x, hero.y - 40, `Lv.${hero.level} ↑`, '#ffe291');
+        if (fid === G.playerFaction) {
+          SFX.good(); showToast(hero.level === 6 ? '👑 英雄等級6！解鎖大型範圍絕招 R！' : `👑 英雄升至 Lv.${hero.level}！攻擊與血量增加`, 3000);
+        }
+      }
+      if (G.factions[fid]) { G.factions[fid].heroLevel = hero.level; G.factions[fid].heroXp = hero.xp; }
+    }
+    function castHeroUltimate(fid = G.playerFaction) {
+      const hero = G.entities.find(u => u.faction === fid && u.type === 'hero' && u.hp > 0);
+      const player = fid === G.playerFaction;
+      if (!hero) { if (player) showToast('👑 英雄目前不在戰場', 2000); return; }
+      if (hero.level < 6) { if (player) showToast(`🔒 絕招需 Lv.6，目前 Lv.${hero.level}（可由戰鬥取得經驗）`, 2400); return; }
+      if (hero.ultimateCd > 0) { if (player) showToast(`⏳ 絕招還需冷卻 ${Math.ceil(hero.ultimateCd)} 秒`, 2000); return; }
+      const profile = heroProfile(fid);
+      const area = profile.ultimateRadius + (hero.level - 6) * 10;
+      const ultimateFactor = Math.min(3, profile.ultimatePower + (hero.level - 6) * 0.06);
+      const damage = Math.round(heroAttack(hero) * ultimateFactor);
+      hero.ultimateCd = getUltimateCd(hero);
+      G.splashWaves.push({ x: hero.x, y: hero.y, r: area, color: '#f43f5e', t: 0 });
+      G.auraRings.push({ x: hero.x, y: hero.y, r: area, color: '#ffcf60', t: 0 });
+      let hits = 0;
+      for (const target of G.entities) {
+        if (target.hp <= 0 || target.faction === fid) continue;
+        if ((target.faction === 'siam' && !G.siamHostileTo.has(fid)) || (target.faction === 'java' && !G.javaHostileTo.has(fid))) continue;
+        if (dist(hero, target) <= area) { applyDamageToUnit(target, damage, fid, UNIT_SPECS.hero, true); hits++; }
+      }
+      for (const b of G.buildings) {
+        if (b.hp <= 0 || b.faction === fid || (b.type === 'camp' && b.cleared)) continue;
+        if ((b.faction === 'siam' && !G.siamHostileTo.has(fid)) || (b.faction === 'java' && !G.javaHostileTo.has(fid))) continue;
+        if (dist(hero,b) <= area) {
+          damageBuilding(b,damage * 0.55,fid);
+          hits++;
+        }
+      }
+      if (player) { SFX.cannon(); haptic(30); showToast(`💥 【${profile.label}】Lv.${hero.level}！半徑${area}、傷害${damage}、命中${hits}、冷卻${hero.ultimateCd}s`, 3100); }
+      updateHUD();
+    }
 
     const FOG_CELL = 44; // 52 × 32 格離屏迷霧網格
     const FOG_COLS = Math.ceil(2263 / FOG_CELL);
@@ -765,6 +831,7 @@
 
     function getFactionMeta(fid) {
       if (FACTIONS[fid]) return FACTIONS[fid];
+      if (fid === "java") return { id: "java", name: "爪哇帝國（中立）", short: "爪哇", color: "#188a72", flag: "🏯", isEuro: false, heroName: "爪哇王侯", heroHp: 760, heroDmg: 35 };
       if (fid === "siam") return { id: "siam", name: "暹羅王國", short: "暹羅", color: "#c68d1e", flag: "🇹🇭", isEuro: false, heroName: "暹羅國王・拉瑪五世" };
       return { id: "wild", name: "野生守衛", short: "野生", color: "#6b3e2e", flag: "⚑", isEuro: false };
     }
@@ -773,10 +840,10 @@
     // 完整兵種規格（含 pop: 1~5, vision: 視野半徑, splashR: 濺射半徑）
     const UNIT_SPECS = {
       worker:   { name: "勞工",     pop: 1, vision: 140, costG: 0,   costS: 50, hp: 65,  speed: 90,  range: 26,  dmg: 4,  cd: 1.1,  radius: 9,  carry: 20, icon: "⛏", role: "worker" },
-      infantry: { name: "步兵",     pop: 1, vision: 170, costG: 50,  costS: 30, hp: 112, speed: 94,  range: 96,  dmg: 14, cd: 0.9,  radius: 10, icon: "⚔", role: "infantry" },
+      infantry: { name: "步兵",     pop: 1, vision: 170, carry: 20, costG: 50,  costS: 30, hp: 112, speed: 94,  range: 42,  dmg: 17, cd: 0.9,  radius: 10, icon: "⚔", role: "infantry" },
       scout:    { name: "斥候快船", pop: 1, vision: 330, costG: 40,  costS: 25, hp: 82,  speed: 142, range: 72,  dmg: 9,  cd: 0.95, radius: 10, icon: "⛵", role: "scout", extraSeaSpeed: 1.30 },
-      medic:    { name: "宣教醫",   pop: 1, vision: 190, costG: 70,  costS: 50, hp: 85,  speed: 90,  range: 105, dmg: 0,  cd: 1.0,  radius: 10, icon: "✚", heal: 16, role: "medic" },
-      cavalry:  { name: "輕騎兵",   pop: 2, vision: 290, costG: 80,  costS: 45, hp: 130, speed: 140, range: 44,  dmg: 22, cd: 0.78, radius: 11, icon: "🐎", role: "cavalry" },
+      medic:    { name: "宗教醫療兵",   pop: 1, vision: 190, costG: 70,  costS: 50, hp: 85,  speed: 90,  range: 145, dmg: 0,  cd: 1.0,  radius: 10, icon: "✚", heal: 13, role: "medic" },
+      cavalry:  { name: "輕騎兵",   pop: 2, vision: 330, costG: 80,  costS: 45, hp: 130, speed: 140, range: 44,  dmg: 22, cd: 0.78, radius: 11, icon: "🐎", role: "cavalry" },
       monk:     { name: "宗教兵",   pop: 2, vision: 195, costG: 95,  costS: 70, hp: 108, speed: 92,  range: 145, dmg: 8,  cd: 1.2,  radius: 11, icon: "🧘", role: "monk", auraR: 135, auraDef: 0.12, auraHeal: 2.2, convertTime: 3.4, convertCd: 16 },
       cannon:   { name: "火砲",     pop: 3, vision: 195, costG: 110, costS: 60, hp: 145, speed: 66,  range: 190, dmg: 40, cd: 2.05, radius: 13, icon: "●", siegeMult: 2.2, splashR: 52, role: "cannon" },
 
@@ -802,6 +869,8 @@
       tw_es_pike:     { name: "雞籠槍兵",   pop: 1, vision: 170, hp: 138, speed: 92, range: 96,  dmg: 15, cd: 0.88, radius: 11, icon: "🇪🇸", role: "infantry", isWildType: true, bountyG: 48, bountyS: 32 },
       tw_es_cav:      { name: "鐵甲騎兵",   pop: 2, vision: 200, hp: 175, speed: 128,range: 46,  dmg: 22, cd: 0.82, radius: 12, icon: "🏇", role: "cavalry",  isWildType: true, bountyG: 58, bountyS: 38 },
       tw_zheng_ship:  { name: "海商戰船",   pop: 2, vision: 220, hp: 195, speed: 96, range: 155, dmg: 22, cd: 1.15, radius: 13, icon: "⛵", role: "wild",     isWildType: true, bountyG: 70, bountyS: 45 },
+      java_guard: { name:'爪哇金礦禁衛',pop:2,vision:220,hp:240,speed:96,range:115,dmg:24,cd:0.82,radius:12,icon:'🛡',role:'infantry',armor:0.12 },
+      java_cavalry: { name:'爪哇寶庫騎兵',pop:2,vision:280,hp:265,speed:145,range:48,dmg:31,cd:0.82,radius:13,icon:'🐎',role:'cavalry',armor:0.12 },
       siam_guard:     { name: "暹羅禁衛",   pop: 2, vision: 200, hp: 165, speed: 98, range: 128, dmg: 20, cd: 0.82, radius: 12, icon: "⚔", role: "infantry", armor: 0.12 },
       siam_elephant:  { name: "暹羅戰象",   pop: 4, vision: 210, hp: 320, speed: 118,range: 52,  dmg: 26, cd: 0.85, radius: 14, icon: "🐘", role: "elephant", baseRole: "cavalry", armor: 0.20, splashR: 44 },
       siam_monk:      { name: "上座部高僧", pop: 2, vision: 200, hp: 195, speed: 92, range: 145, dmg: 10, cd: 1.1,  radius: 12, icon: "🧘", role: "monk", auraR: 165, auraDef: 0.18, auraHeal: 4.5, convertTime: 3.6 }
@@ -906,6 +975,7 @@
       minimapOpen: true, layers: { geo: true, plate: false, religion: false, colonial: false },
       monsoon: "jan", monsoonTimer: 0, activeHazard: null, hazardCooldown: 28, shakeTime: 0,
       factions: {}, siamHostileTo: new Set(), siamRespawnTimer: 65,
+      javaHostileTo: new Set(), javaRewardClaimed: false, javaWarned: false,
       stats: { gatheredG: 0, gatheredS: 0, trained: 0, hqKilled: 0, quizOk: 0, wildDone: 0, campsCleared: 0, converted: 0 },
       quizCooldown: 38, quizReady: false, usedQuizIdx: [], siamWarned: false,
       entities: [], buildings: [], resources: [], projectiles: [], splashWaves: [],
@@ -1218,6 +1288,70 @@
       king.maxHp = 700; king.hp = 700; king.homeX = mx; king.homeY = my + 24;
     }
 
+    // 遊戲架空設定：爪哇帝國在加里曼丹北側另設礦業王城（非史實地理疆界）。
+    const JAVA_SITE = { x: 1150, y: 795 };
+    function spawnJavaEmpire() {
+      const {x,y} = JAVA_SITE;
+      const forts = [
+        { type:'java', name:'🏯 爪哇帝國・北加里曼丹礦業王城', x, y, hp:3500, radius:34, range:230, dmg:32, fireCd:1.0 },
+        { type:'java_fort', name:'💎 金礦禁衛哨', x:x-105, y:y+52, hp:1400, radius:22, range:175, dmg:23, fireCd:1.2 },
+        { type:'java_fort', name:'🌿 香料庫哨塔', x:x+99, y:y+44, hp:1400, radius:22, range:175, dmg:23, fireCd:1.2 }
+      ];
+      forts.forEach(b => G.buildings.push({ id:G.nextId++, faction:'java', ...b, maxHp:b.hp, cd:0 }));
+      const guards = [
+        ['java_guard',-40,-38],['java_guard',40,-38],['java_guard',-55,47],
+        ['java_guard',55,47],['java_cavalry',-78,-5],['java_cavalry',78,-5],
+        ['java_guard',0,70]
+      ];
+      for (const [type,dx,dy] of guards) {
+        const u = createUnit(type,'java',x+dx,y+dy); u.homeX=u.x; u.homeY=u.y;
+      }
+      G.javaRewardClaimed = false;
+      // 王城外的富礦，玩家可派採礦步兵利用；750~1300量級，高額重生補給。
+      for (const [dx,dy,kind,label,amount] of [
+        [-125,-95,'gold','爪哇王城金礦',1750],
+        [130,-95,'gold','加里曼丹翡翠礦',1600],
+        [-35,135,'spice','爪哇香料寶庫',1550],
+        [95,130,'spice','婆羅洲橡膠貿易',1350]
+      ]) G.resources.push({id:G.nextId++,type:kind,label,x:x+dx,y:y+dy,
+          amount,max:amount,respawnDur:RESOURCE_RESPAWN_RICH,respawnTimer:0,rich:true,wreck:false,isTw:false});
+    }
+    function markNeutralHostility(fid, victimFaction) {
+      if (fid === victimFaction || fid === 'wild' || !fid) return;
+      if (victimFaction === 'java' && !G.javaHostileTo.has(fid)) {
+        G.javaHostileTo.add(fid);
+        if (fid === G.playerFaction && !G.javaWarned) {
+          G.javaWarned = true; SFX.warn();
+          showToast('⚔️ 你主動進攻爪哇帝國！王城禁衛開始反擊，勝利可取得豐富礦產與英雄經驗！',4500);
+        }
+      }
+      if (victimFaction === 'siam' && !G.siamHostileTo.has(fid)) {
+        G.siamHostileTo.add(fid);
+      }
+    }
+    function grantJavaConquestReward(fid) {
+      if (G.javaRewardClaimed) return;
+      G.javaRewardClaimed = true;
+      const fac = G.factions[fid];
+      if (fac) {
+        fac.gold += 1100; fac.spice += 850;
+        if (fid === G.playerFaction) { G.stats.gatheredG += 1100; G.stats.gatheredS += 850; }
+      }
+      // 英雄經驗必須能遠征取得；就算英雄站得稍遠亦可獲得王城賞金。
+      const hero = G.entities.find(u => u.type === 'hero' && u.faction === fid && u.hp > 0);
+      if (hero) grantHeroXp(fid, 850, hero.x, hero.y);
+      if (fid === G.playerFaction) {
+        SFX.fanfare(); showToast('🏆 攻下爪哇礦業王城！金幣+1100、香料+850、英雄經驗+850！',5200);
+      }
+    }
+    function damageBuilding(target, damage, fid) {
+      if (!target || target.hp <= 0) return;
+      markNeutralHostility(fid, target.faction);
+      target.hp -= damage;
+      if (target.type === 'java' && target.hp <= 0) grantJavaConquestReward(fid);
+      if (target.type === 'camp' && target.hp <= 0) onCampCleared(target,fid);
+    }
+
     function ensureSafeSpawnAndLayout(activeIds) {
       const hasKox = activeIds.includes("koxinga");
       const hqs = G.buildings.filter(b => b.type === "hq" || b.type === "siam" || b.type === "siam_fort");
@@ -1257,12 +1391,13 @@
       const fMeta = getFactionMeta(factionId);
       const isHero = type === "hero";
       const baseHp = (isHero && fMeta.heroHp) ? fMeta.heroHp : spec.hp;
-      const maxHp = Math.round(baseHp * (fMeta.hpMult || 1));
+      const maxHp = Math.round(baseHp * (fMeta.hpMult || 1) * (isHero ? Math.pow(1.09, Math.max(0, (G.factions[factionId]?.heroLevel || 1) - 1)) : 1));
       const u = {
         id: G.nextId++, type, faction: factionId, x, y, hp: maxHp, maxHp, radius: spec.radius,
         cd: 0, convertCd: 0, convertProgress: 0, convertTargetId: null, auraCd: 0, buffTimer: 0, buffDef: 0, buffAtk: 0, buffSpd: 0,
         task: "idle", tx: x, ty: y, targetId: null, resId: null, carryType: null, carryAmt: 0,
-        stance: "aggressive", homeX: x, homeY: y, campId: null, _deadHandled: false
+        stance: "aggressive", homeX: x, homeY: y, campId: null, _deadHandled: false,
+        level: isHero ? (G.factions[factionId]?.heroLevel || 1) : 1, xp: isHero ? (G.factions[factionId]?.heroXp || 0) : 0, ultimateCd: 0
       };
       G.entities.push(u);
       if (factionId === G.playerFaction && !type.startsWith("wild_") && !spec.isWildType && !isHero) G.stats.trained++;
@@ -1271,7 +1406,7 @@
 
     function updatePlayerFactionButtons() {
       const meta = FACTIONS[G.playerFaction];
-      document.getElementById("monk-btn-label").innerHTML = `${meta.monkIcon} 宗教 <span class="text-[9px] px-1 rounded bg-[#2b59c3] text-white">👥2</span>`;
+
       const us = UNIT_SPECS[meta.uniqueType];
       document.getElementById("unique-btn-label").innerHTML = `${us.icon} ${us.name.slice(0, 4)} <span class="text-[9px] px-1 rounded bg-[#7a4b00] text-white">👥${us.pop}</span>`;
       const g = Math.round(us.costG * (meta.costMult || 1)), s = Math.round(us.costS * (meta.costMult || 1));
@@ -1284,6 +1419,7 @@
       G.monsoon = "jan"; G.monsoonTimer = 0; G.activeHazard = null; G.hazardCooldown = 28; G.shakeTime = 0;
       G.entities = []; G.buildings = []; G.projectiles = []; G.splashWaves = []; G.floatTexts = []; G.orderMarkers = []; G.auraRings = [];
       G.selectedIds.clear(); G.siamHostileTo = new Set(); G.siamRespawnTimer = 65;
+      G.javaHostileTo = new Set(); G.javaRewardClaimed = false; G.javaWarned = false;
       G.stats = { gatheredG: 0, gatheredS: 0, trained: 0, hqKilled: 0, quizOk: 0, wildDone: 0, campsCleared: 0, converted: 0 };
       G.quizCooldown = 36; G.quizReady = false; G.usedQuizIdx = []; G.siamWarned = false;
       G.formation = "line"; G.stance = "aggressive";
@@ -1292,37 +1428,45 @@
       const pMeta = FACTIONS[G.playerFaction];
       const dc = DIFF_CONFIG[G.diff];
       const activeIds = [G.playerFaction];
-      for (const rId of pMeta.rivals) if (activeIds.length - 1 < G.rivalCount && !activeIds.includes(rId)) activeIds.push(rId);
+      // 分散開局：選擇距離所有已選主堡最遠的對手，不讓敵國緊貼玩家開局。
+      const rivals = Object.keys(FACTIONS).filter(id => id !== G.playerFaction);
+      while (activeIds.length - 1 < G.rivalCount && rivals.length) {
+        rivals.sort((a,b) => {
+          const spacing = id => Math.min(...activeIds.map(fid => Math.hypot(
+            FACTIONS[id].startX - FACTIONS[fid].startX, FACTIONS[id].startY - FACTIONS[fid].startY)));
+          return spacing(b) - spacing(a);
+        });
+        activeIds.push(rivals.shift());
+      }
 
       G.factions = {};
       for (const fid of activeIds) {
         const meta = FACTIONS[fid];
         const isP = fid === G.playerFaction;
-        const hqHp = Math.round(BLD_SPECS.hq.hp * (meta.hqHpMult || 1));
-        G.factions[fid] = { id: fid, gold: isP ? 260 : dc.startG, spice: isP ? 200 : dc.startS, isPlayer: isP, alive: true, aiTimer: 2.0, waveTimer: dc.waveStart, heroRevive: 0, heroSkillCd: 0 };
+        const hqHp = Math.round(BLD_SPECS.hq.hp * 2 * (meta.hqHpMult || 1));
+        G.factions[fid] = { id: fid, gold: isP ? 260 : dc.startG, spice: isP ? 200 : dc.startS, isPlayer: isP, alive: true, aiTimer: 2.0, waveTimer: dc.waveStart, heroRevive: 0, heroSkillCd: 0, heroLevel: 1, heroXp: 0 };
         G.buildings.push({ id: G.nextId++, type: "hq", faction: fid, name: meta.hqName, x: meta.startX, y: meta.startY, hp: hqHp, maxHp: hqHp, radius: 32, cd: 0, range: 190, dmg: 16, fireCd: 1.15, garrison: [], garrisonCap: 10 });
       }
 
       spawnResourceNodes();
       spawnSiamStronghold();
       ensureSafeSpawnAndLayout(activeIds);
+      spawnJavaEmpire();
 
       for (const fid of activeIds) {
         const hq = G.buildings.find(b => b.faction === fid && b.type === "hq");
         if (!hq) continue;
-        // 3 勞工 + 1 斥候船 + 3 步兵 + 1 君主英雄
-        for (let i = 0; i < 3; i++) {
-          const p = placeUnitSafe(hq, i, 3, 46);
-          const w = createUnit("worker", fid, p.x, p.y);
-          const nr = findNearestResource(w.x, w.y, i % 2 === 0 ? "gold" : "spice");
-          if (nr) { w.task = "gather"; w.resId = nr.id; }
-        }
-        const sp = placeUnitSafe(hq, 0.3, 4, 62);
-        createUnit("scout", fid, sp.x, sp.y);
-        for (let i = 0; i < 3; i++) {
-          const p = placeUnitSafe(hq, i + 1, 4, 58);
-          createUnit("infantry", fid, p.x, p.y);
-        }
+          // 4 步兵（兼採礦）+ 2 騎兵（兼偵察）+ 1 君主英雄
+          for (let i = 0; i < 4; i++) {
+            const p = placeUnitSafe(hq, i, 6, 54);
+            const u = createUnit('infantry', fid, p.x, p.y);
+            const nr = findNearestResource(u.x, u.y, i % 2 === 0 ? 'gold' : 'spice');
+            if (nr) { u.task = 'gather'; u.resId = nr.id; }
+          }
+          for (let i = 0; i < 2; i++) {
+            const p = placeUnitSafe(hq, i + 4, 6, 68);
+            createUnit('cavalry', fid, p.x, p.y);
+          }
         const hp = placeUnitSafe(hq, 2.5, 4, 52);
         createUnit("hero", fid, hp.x, hp.y);
       }
@@ -1347,7 +1491,7 @@
       updatePlayerFactionButtons();
       setTouchMode("select");
       updateHUD();
-      showToast(`🚩 <b>${pMeta.heroName}</b> 已就位！按 <b>Q</b> 施放主動技能、<b>C</b> 派斥候開迷霧！`, 4800);
+      showToast(`🚩 <b>${pMeta.heroName}</b> 已就位！按 <b>Q</b> 施放主動技能、<b>C</b> 用騎兵探索迷霧，步兵採礦！`, 4800);
     }
 
     function syncMinimapVisibility() {
@@ -1376,12 +1520,12 @@
     function findNearestEnemyTarget(fid, x, y, maxRange = Infinity) {
       let best = null, bestScore = Infinity;
       for (const u of G.entities) {
-        if (u.faction === fid || u.faction === "siam" || u.hp <= 0) continue;
+        if (u.faction === fid || (u.faction === "siam" && !G.siamHostileTo.has(fid)) || (u.faction === "java" && !G.javaHostileTo.has(fid)) || u.hp <= 0) continue;
         const d = Math.hypot(u.x - x, u.y - y);
         if (d < maxRange && d < bestScore) { bestScore = d; best = { kind: "unit", ref: u, d }; }
       }
       for (const b of G.buildings) {
-        if (b.faction === fid || b.faction === "siam" || b.hp <= 0 || (b.type === "camp" && b.cleared)) continue;
+        if (b.faction === fid || (b.faction === "siam" && !G.siamHostileTo.has(fid)) || (b.faction === "java" && !G.javaHostileTo.has(fid)) || b.hp <= 0 || (b.type === "camp" && b.cleared)) continue;
         const d = Math.hypot(b.x - x, b.y - y);
         if (d < maxRange && (!best || d * 0.9 < bestScore)) { bestScore = d * 0.9; best = { kind: "building", ref: b, d }; }
       }
@@ -1443,12 +1587,12 @@
       const blds = G.buildings.filter(b => b.faction === G.playerFaction && (b.type === "hq" || b.type === "outpost") && b.hp > 0);
       let called = 0;
       for (const u of G.entities) {
-        if (u.faction !== G.playerFaction || u.type !== "worker") continue;
+        if (u.faction !== G.playerFaction || u.type !== "infantry") continue;
         const near = blds.find(b => b.garrison.length < b.garrisonCap && dist(u, b) <= 360);
         if (near) { u.task = "garrison"; u.targetId = near.id; called++; }
       }
       SFX.bell(); haptic(22);
-      showToast(called > 0 ? `🔔 急召避難！${called} 名勞工衝向主堡／前哨！` : "🔔 360px 內沒有可避難的勞工", 2600);
+      showToast(called > 0 ? `🔔 急召避難！${called} 名步兵衝向主堡／前哨！` : "🔔 360px 內沒有可避難的步兵", 2600);
     }
 
     function ungarrisonBuilding(bld) {
@@ -1479,6 +1623,7 @@
     function onCampCleared(camp, killerFaction) {
       if (camp.cleared) return;
       camp.cleared = true; camp.hp = 0; camp.respawnTimer = camp.respawnDur;
+      if (killerFaction) grantHeroXp(killerFaction, 70, camp.x, camp.y);
       if (killerFaction && G.factions[killerFaction]) {
         let g = camp.bountyG, s = camp.bountyS;
         if (camp.easterEgg && camp.easterEgg === killerFaction) g += 40;
@@ -1495,6 +1640,7 @@
     function applyDamageToUnit(tu, dmg, attackerFaction, attackerSpec, isSplash = false) {
       if (!tu || tu.hp <= 0 || tu._deadHandled) return;
       const defSpec = UNIT_SPECS[tu.type];
+      markNeutralHostility(attackerFaction,tu.faction);
       if (tu.faction === "siam" && attackerFaction && attackerFaction !== "siam" && attackerFaction !== "wild") {
         if (!G.siamHostileTo.has(attackerFaction)) {
           G.siamHostileTo.add(attackerFaction);
@@ -1515,6 +1661,8 @@
         tu._deadHandled = true;
         if (tu.type === "hero" && G.factions[tu.faction]) {
           G.factions[tu.faction].heroRevive = HERO_REVIVE_SEC;
+            G.factions[tu.faction].heroLevel = tu.level || 1;
+            G.factions[tu.faction].heroXp = tu.xp || 0;
           if (tu.faction === G.playerFaction) { SFX.warn(); showToast(`💔 君主重傷撤離！將於 ${HERO_REVIVE_SEC} 秒後在總督府復活`, 4800); }
         }
         if (tu.faction === "wild" && attackerFaction && G.factions[attackerFaction]) {
@@ -1611,6 +1759,16 @@
         }
       }
 
+      // 主堡療養區：友軍每秒回復 1.4 HP；三級英雄可維修主堡。
+      for (const hq of G.buildings) {
+        if (hq.type !== 'hq' || hq.hp <= 0) continue;
+        for (const unit of G.entities) {
+          if (unit.hp <= 0 || unit.faction !== hq.faction) continue;
+          if (dist(hq, unit) <= 165) unit.hp = Math.min(unit.maxHp, unit.hp + 1.4 * dt);
+          if (unit.type === 'hero' && unit.level >= 3 && dist(hq, unit) <= 165 && hq.hp < hq.maxHp)
+            hq.hp = Math.min(hq.maxHp, hq.hp + (4 + (unit.level - 3) * 0.7) * dt);
+        }
+      }
       // 資源與野營延長重生
       for (const r of G.resources) {
         if (r.amount <= 0) {
@@ -1663,8 +1821,7 @@
               const bs = BLD_SPECS[tb.type];
               let dmg = pr.dmg;
               if (bs && bs.antiNonSiege && !(pr.attackerSpec && pr.attackerSpec.siegeMult)) dmg *= (1 - bs.antiNonSiege);
-              tb.hp -= dmg;
-              if (tb.type === "camp" && tb.hp <= 0) onCampCleared(tb, pr.faction);
+                damageBuilding(tb,dmg,pr.faction);
             }
           }
           G.projectiles.splice(i, 1);
@@ -1679,7 +1836,9 @@
         if (b.garrison) for (const gu of b.garrison) gu.hp = Math.min(gu.maxHp, gu.hp + 4 * dt);
         b.cd = Math.max(0, b.cd - dt);
         if (b.cd <= 0 && b.dmg > 0) {
-          const tgt = b.faction === "siam"
+          const tgt = b.faction === 'java'
+            ? G.entities.find(u => G.javaHostileTo.has(u.faction) && u.hp > 0 && dist(b,u) <= b.range)
+            : b.faction === "siam"
             ? G.entities.find(u => G.siamHostileTo.has(u.faction) && u.hp > 0 && dist(b, u) <= b.range)
             : (findNearestEnemyTarget(b.faction, b.x, b.y, b.range)?.ref || null);
           if (tgt) {
@@ -1702,6 +1861,7 @@
         const spec = UNIT_SPECS[u.type];
         const fMeta = getFactionMeta(u.faction);
         u.cd = Math.max(0, u.cd - dt);
+          if (u.type === 'hero') u.ultimateCd = Math.max(0, (u.ultimateCd || 0) - dt);
         if (u.convertCd > 0) u.convertCd = Math.max(0, u.convertCd - dt);
         if (u.auraCd > 0) u.auraCd = Math.max(0, u.auraCd - dt);
         if (u.buffTimer > 0) u.buffTimer = Math.max(0, u.buffTimer - dt);
@@ -1730,8 +1890,25 @@
           u.auraCd = 1.15;
           for (const ally of G.entities) if (ally.faction === u.faction && dist(u, ally) <= (spec.auraR || 135)) { ally.buffTimer = 2.0; ally.buffDef = Math.max(ally.buffDef || 0, spec.auraDef || 0.12); ally.hp = Math.min(ally.maxHp, ally.hp + 2); }
         }
+        // 宗教醫療兵自主救治：危急優先、其次血量比例最低；找不到重傷時維持原地守護。
+        if (u.type === "medic" && (u.task === "idle" || u.task === "heal")) {
+          const candidates = G.entities.filter(a => a.id !== u.id && a.faction === u.faction && a.hp > 0 && a.hp < a.maxHp && dist(u,a) <= 340);
+          candidates.sort((a,b) => {
+            const aCritical = a.hp / a.maxHp <= 0.35 ? 0 : 1;
+            const bCritical = b.hp / b.maxHp <= 0.35 ? 0 : 1;
+            return aCritical - bCritical || a.hp/a.maxHp - b.hp/b.maxHp || dist(u,a) - dist(u,b);
+          });
+          const patient = candidates[0];
+          if (patient && dist(u, patient) > 130) {
+            u.task = "heal";
+            moveToward(patient.x, patient.y);
+            continue;
+          }
+          if (!patient && u.task === "heal") u.task = "idle";
+        }
         if (u.type === "medic" && u.cd <= 0) {
-          const hurt = G.entities.find(a => a.faction === u.faction && a.hp < a.maxHp && dist(u, a) < 125);
+          const hurt = G.entities.filter(a => a.id !== u.id && a.faction === u.faction && a.hp > 0 && a.hp < a.maxHp && dist(u, a) <= 145)
+              .sort((a,b) => (a.hp/a.maxHp <= 0.35 ? 0 : 1) - (b.hp/b.maxHp <= 0.35 ? 0 : 1) || a.hp/a.maxHp - b.hp/b.maxHp)[0];
           if (hurt) { hurt.hp = Math.min(hurt.maxHp, hurt.hp + spec.heal); u.cd = 1.05; addFloatText(hurt.x, hurt.y - 12, `+${spec.heal}`, "#7dff9f"); }
         }
 
@@ -1753,18 +1930,40 @@
           else if (hd > 32) moveToward(u.homeX, u.homeY);
           continue;
         }
+        if (u.faction === "java") {
+          const foes = G.entities.filter(e => e.hp > 0 && G.javaHostileTo.has(e.faction)
+            && dist(u,e) <= 430);
+          const foe = foes.sort((a,b)=>dist(u,a)-dist(u,b))[0];
+          if (foe) {
+            if (dist(u,foe) > unitAttackRange(u)+foe.radius) moveToward(foe.x,foe.y);
+            else if (u.cd <= 0) {
+              u.cd = spec.cd;
+              G.projectiles.push({x:u.x,y:u.y,tx:foe.x,ty:foe.y,speed:335,dmg:spec.dmg,
+                faction:'java',attackerSpec:spec,targetKind:'unit',targetId:foe.id,color:'#6de7be'});
+            }
+          } else if (Math.hypot(u.x-u.homeX,u.y-u.homeY)>45) moveToward(u.homeX,u.homeY);
+          continue;
+        }
         if (u.faction === "siam") {
           const foe = G.siamHostileTo.size > 0 ? G.entities.find(e => G.siamHostileTo.has(e.faction) && dist(u, e) < 420) : null;
-          if (foe) { if (dist(u, foe) > spec.range + foe.radius) moveToward(foe.x, foe.y); else if (u.cd <= 0) { u.cd = spec.cd; G.projectiles.push({ x: u.x, y: u.y, tx: foe.x, ty: foe.y, speed: 320, dmg: spec.dmg, faction: "siam", attackerSpec: spec, targetKind: "unit", targetId: foe.id, color: "#ffe291", splashR: spec.splashR || 0 }); } }
+          if (foe) { if (dist(u, foe) > unitAttackRange(u) + foe.radius) moveToward(foe.x, foe.y); else if (u.cd <= 0) { u.cd = spec.cd; G.projectiles.push({ x: u.x, y: u.y, tx: foe.x, ty: foe.y, speed: 320, dmg: u.type === "hero" ? heroAttack(u) : spec.dmg, faction: "siam", attackerSpec: spec, targetKind: "unit", targetId: foe.id, color: "#ffe291", splashR: spec.splashR || 0 }); } }
           continue;
         }
 
-        if (u.type === "worker" && u.task === "gather") {
+        // 步兵戰鬥優先：附近有敵軍即停止採礦／待命／行軍攻擊，戰後繼續自行找礦。
+        if (u.type === "infantry" && u.stance !== "passive" && u.task !== "garrison") {
+          const nearEnemy = findNearestEnemyTarget(u.faction, u.x, u.y, 155);
+          if (nearEnemy && (u.task !== "attack" || u.targetId == null)) {
+            u.task = "attack";
+            u.targetId = nearEnemy.ref.id;
+          }
+        }
+        if (u.type === "infantry" && u.task === "gather") {
           const res = G.resources.find(r => r.id === u.resId && r.amount > 0);
           if (!res) { const alt = findNearestResource(u.x, u.y, u.carryType); if (alt) u.resId = alt.id; else u.task = "idle"; }
           else if (dist(u, res) > 28) moveToward(res.x, res.y);
           else if (u.cd <= 0) { u.cd = 0.7; const amt = Math.min(res.amount, 14); res.amount -= amt; u.carryType = res.type; u.carryAmt += amt; if (u.carryAmt >= spec.carry || res.amount <= 0) u.task = "return"; }
-        } else if (u.type === "worker" && u.task === "return") {
+        } else if (u.type === "infantry" && u.task === "return") {
           const drop = findNearestDropoff(u.faction, u.x, u.y);
           if (!drop) u.task = "idle";
           else if (dist(u, drop) > drop.radius + 18) moveToward(drop.x, drop.y);
@@ -1779,9 +1978,12 @@
           let tgt = G.entities.find(e => e.id === u.targetId && e.hp > 0);
           let isBld = false;
           if (!tgt) { tgt = G.buildings.find(b => b.id === u.targetId && b.hp > 0 && !(b.type === "camp" && b.cleared)); isBld = !!tgt; }
-          if (!tgt) { u.task = "idle"; u.targetId = null; }
+          if (!tgt) {
+              u.task = (u.type === 'infantry' && u.carryAmt > 0) ? 'return' : 'idle';
+              u.targetId = null;
+            }
           else {
-            const effR = spec.range + tgt.radius;
+            const effR = unitAttackRange(u) + tgt.radius;
             if (dist(u, tgt) > effR) {
               if (u.stance !== "stand") moveToward(tgt.x, tgt.y); else u.task = "idle";
             } else if (spec.role === "monk" && !isBld && tgt.faction !== "siam" && tgt.type !== "hero" && tgt.type !== "siam_elephant" && u.convertCd <= 0) {
@@ -1789,14 +1991,17 @@
               addFloatText(tgt.x, tgt.y - 16, "✨感化!", "#ffe291"); u.task = "idle";
             } else if (u.cd <= 0 && spec.dmg > 0) {
               u.cd = spec.cd;
-              let dmg = spec.dmg * (1 + (u.buffTimer > 0 ? (u.buffAtk || 0) : 0));
+              let dmg = (u.type === 'hero' ? heroAttack(u) : spec.dmg) * (1 + (u.buffTimer > 0 ? (u.buffAtk || 0) : 0));
               if (isBld) dmg *= getCounterMult(spec, null, true, tgt.faction);
               G.projectiles.push({ x: u.x, y: u.y - 4, tx: tgt.x, ty: tgt.y, speed: spec.splashR ? 250 : 350, dmg: Math.round(dmg), faction: u.faction, attackerSpec: spec, targetKind: isBld ? "building" : "unit", targetId: tgt.id, color: spec.splashR ? "#ff9f43" : "#fff2b2", big: !!spec.splashR, splashR: spec.splashR || 0 });
               if (u.faction === G.playerFaction && spec.splashR) SFX.cannon();
             }
           }
-        } else if (u.task === "idle" && u.stance !== "passive" && u.type !== "worker" && u.type !== "medic") {
-          const searchR = u.stance === "stand" ? spec.range : 190;
+        } else if (u.task === "idle" && u.type === "infantry") {
+          const res = findNearestResource(u.x, u.y);
+          if (res) { u.task = "gather"; u.resId = res.id; }
+        } else if (u.task === "idle" && u.stance !== "passive" && u.type !== "medic") {
+          const searchR = u.stance === "stand" ? unitAttackRange(u) : Math.max(190, unitAttackRange(u) + 60);
           const aggro = findNearestEnemyTarget(u.faction, u.x, u.y, searchR);
           if (aggro) { u.task = "attack"; u.targetId = aggro.ref.id; }
         }
@@ -1834,6 +2039,14 @@
         fac.aiTimer -= dt;
         if (fac.aiTimer <= 0) {
           fac.aiTimer = dc.aiInterval;
+            const aiHero = G.entities.find(u => u.type === 'hero' && u.faction === fac.id && u.hp > 0);
+            if (aiHero && aiHero.level >= 6 && aiHero.ultimateCd <= 0 && G.entities.some(u => u.faction === G.playerFaction && dist(u, aiHero) < 230)) castHeroUltimate(fac.id);
+          if (fac.gold >= 70 && fac.spice >= 50 && factionHealerCount(fac.id) < 5 &&
+              getFactionPopUsed(fac.id) + 1 <= dc.popLimit) {
+            fac.gold -= 70; fac.spice -= 50;
+            const hp = placeUnitSafe(hq, 0.5, 4, 58);
+            createUnit('medic', fac.id, hp.x, hp.y);
+          }
           if (getFactionPopUsed(fac.id) < dc.popLimit && fac.gold >= 50 && fac.spice >= 30) {
             fac.gold -= 50; fac.spice -= 30;
             const p = placeUnitSafe(hq, Math.random() * 6, 6, 52);
@@ -1846,7 +2059,7 @@
         fac.waveTimer -= dt;
         if (fac.waveTimer <= 0) {
           fac.waveTimer = dc.waveGap;
-          const army = G.entities.filter(u => u.faction === fac.id && u.type !== "worker");
+          const army = G.entities.filter(u => u.faction === fac.id && u.task !== "gather" && u.task !== "return");
           const pHq = G.buildings.find(b => b.faction === G.playerFaction && b.type === "hq");
           if (army.length >= dc.minWaveArmy && pHq) army.forEach(a => { a.task = "attack"; a.targetId = pHq.id; });
         }
@@ -1862,7 +2075,11 @@
       const fMeta = FACTIONS[G.playerFaction];
       const type = typeOrUnique === "unique" ? fMeta.uniqueType : typeOrUnique;
       const spec = UNIT_SPECS[type];
+      if (!['infantry','cavalry','cannon','medic',fMeta.uniqueType].includes(type)) return;
       const hq = G.buildings.find(b => b.faction === G.playerFaction && b.type === "hq"); if (!fac || !hq) return;
+      if (type === 'medic' && factionHealerCount(G.playerFaction) >= 5) {
+        showToast('✚ 每個勢力最多可擁有5名宗教醫療兵', 2100); return;
+      }
       const used = getFactionPopUsed(G.playerFaction);
       if (used + spec.pop > POP_CAP) { showToast(`⚠️ 人口不足（需 👥${spec.pop}，目前 ${used}/${POP_CAP}）`, 2200); return; }
       const g = Math.round(spec.costG * (fMeta.costMult || 1)), s = Math.round(spec.costS * (fMeta.costMult || 1));
@@ -1870,7 +2087,7 @@
       fac.gold -= g; fac.spice -= s;
       const p = placeUnitSafe(hq, Math.random() * 8, 8, 52);
       const u = createUnit(type, G.playerFaction, p.x, p.y);
-      if (type === "worker") { const nr = findNearestResource(u.x, u.y); if (nr) { u.task = "gather"; u.resId = nr.id; } }
+      if (type === "infantry") { const nr = findNearestResource(u.x, u.y); if (nr) { u.task = "gather"; u.resId = nr.id; } }
       SFX.build(); addFloatText(u.x, u.y - 16, `+${spec.name}`, "#ffe291"); updateHUD();
     }
 
@@ -1895,13 +2112,13 @@
       const myBld = G.buildings.find(b => b.faction === G.playerFaction && (b.type === "hq" || b.type === "outpost") && Math.hypot(b.x - wx, b.y - wy) <= b.radius + pad + 6);
       if (myBld) { garrisonSelectedUnits(myBld); return; }
       const hitBld = G.buildings.find(b => b.faction !== G.playerFaction && !(b.type === "camp" && b.cleared) && Math.hypot(b.x - wx, b.y - wy) <= b.radius + pad + 8);
-      if (hitBld) { G.orderMarkers.push({ x: hitBld.x, y: hitBld.y, color: "#ff6b6b", t: 0 }); G.selectedIds.forEach(id => { const u = G.entities.find(e => e.id === id); if (u) { u.task = "attack"; u.targetId = hitBld.id; } }); SFX.order(); return; }
+      if (hitBld) { markNeutralHostility(G.playerFaction, hitBld.faction); G.orderMarkers.push({ x: hitBld.x, y: hitBld.y, color: "#ff6b6b", t: 0 }); G.selectedIds.forEach(id => { const u = G.entities.find(e => e.id === id); if (u) { u.task = "attack"; u.targetId = hitBld.id; } }); SFX.order(); return; }
       const hitUnit = G.entities.find(e => e.faction !== G.playerFaction && Math.hypot(e.x - wx, e.y - wy) <= e.radius + pad + 6);
-      if (hitUnit) { G.orderMarkers.push({ x: hitUnit.x, y: hitUnit.y, color: "#ff6b6b", t: 0 }); G.selectedIds.forEach(id => { const u = G.entities.find(e => e.id === id); if (u) { u.task = "attack"; u.targetId = hitUnit.id; } }); SFX.order(); return; }
+      if (hitUnit) { markNeutralHostility(G.playerFaction, hitUnit.faction); G.orderMarkers.push({ x: hitUnit.x, y: hitUnit.y, color: "#ff6b6b", t: 0 }); G.selectedIds.forEach(id => { const u = G.entities.find(e => e.id === id); if (u) { u.task = "attack"; u.targetId = hitUnit.id; } }); SFX.order(); return; }
       const hitRes = G.resources.find(r => r.amount > 0 && Math.hypot(r.x - wx, r.y - wy) <= 22 + pad);
       if (hitRes) {
         G.orderMarkers.push({ x: hitRes.x, y: hitRes.y, color: "#f0ca6b", t: 0 });
-        G.selectedIds.forEach(id => { const u = G.entities.find(e => e.id === id); if (u && u.type === "worker") { u.task = "gather"; u.resId = hitRes.id; } else if (u) { u.task = "move"; u.tx = hitRes.x; u.ty = hitRes.y; } });
+        G.selectedIds.forEach(id => { const u = G.entities.find(e => e.id === id); if (u && u.type === "infantry") { u.task = "gather"; u.resId = hitRes.id; } else if (u) { u.task = "move"; u.tx = hitRes.x; u.ty = hitRes.y; } });
         SFX.order(); return;
       }
       // 依據當前陣型編排目的地間距
@@ -2002,7 +2219,7 @@
         ctx.fill(); ctx.stroke();
         ctx.font = b.type === "hq" || b.type === "siam" ? "24px sans-serif" : "15px sans-serif";
         ctx.textAlign = "center";
-        const icon = b.type === "hq" ? "🏰" : b.type === "siam" ? "🏯" : b.type === "outpost" ? "🗼" : b.type === "gate" ? (b.gateOpen !== false ? "🔓" : "🔒") : b.type === "wood_wall" ? "🪵" : b.type === "stone_wall" ? "🧱" : (b.type === "camp" ? "⛺" : "🗼");
+        const icon = b.type === "hq" ? "🏰" : (b.type === "siam" || b.type === "java") ? "🏯" : b.type === "outpost" ? "🗼" : b.type === "gate" ? (b.gateOpen !== false ? "🔓" : "🔒") : b.type === "wood_wall" ? "🪵" : b.type === "stone_wall" ? "🧱" : (b.type === "camp" ? "⛺" : "🗼");
         ctx.fillText(icon, b.x, b.y + 6);
         if (b.garrison && b.garrison.length > 0) {
           ctx.fillStyle = "#183b56"; ctx.fillRect(b.x - 19, b.y - b.radius - 19, 38, 13);
@@ -2112,7 +2329,16 @@
       const hs = document.getElementById("hud-hero-status");
       if (fac.heroRevive > 0) hs.textContent = `復活 ${Math.ceil(fac.heroRevive)}s`;
       else if (fac.heroSkillCd > 0) hs.textContent = `冷卻 ${Math.ceil(fac.heroSkillCd)}s`;
-      else hs.textContent = "就緒(Q)";
+      else hs.textContent = "光環可用(Q)";
+        const hero = G.entities.find(u => u.type === 'hero' && u.faction === G.playerFaction && u.hp > 0);
+        const levelText = hero ? `Lv.${hero.level} ${hero.level >= HERO_MAX_LEVEL ? 'MAX' : `${Math.floor(hero.xp)}/${heroXpRequired(hero.level)}XP`}` : `Lv.${fac.heroLevel || 1}`;
+        const ultimateText = hero ? (hero.level < 6 ? 'R未解鎖' : hero.ultimateCd > 0 ? `R:${Math.ceil(hero.ultimateCd)}s` : 'R就緒') : 'R等待復活';
+        hs.textContent = `${levelText}｜${hs.textContent}｜${ultimateText}`;
+        const healBtn = document.getElementById('btn-train-healer');
+        if (healBtn) { healBtn.disabled = factionHealerCount(G.playerFaction) >= 5;
+          healBtn.title = healBtn.disabled ? '宗教醫療兵已達5位上限，陣亡後可再招募' : '招募宗教醫療兵（最多5位），優先救治重傷友軍'; }
+        const ultBtn = document.getElementById('btn-hero-ultimate');
+        if (ultBtn) { ultBtn.disabled = !hero || hero.level < 6 || hero.ultimateCd > 0; ultBtn.textContent = hero ? `💥絕招(R) ${hero.level < 6 ? 'Lv6解鎖' : hero.ultimateCd > 0 ? Math.ceil(hero.ultimateCd)+'s' : '就緒'}` : '💥絕招(R)'; }
     }
 
     function openAtlasModal(tab = 0) {
@@ -2161,6 +2387,7 @@
           <div class="text-[10px] font-bold text-[#183b56]">${f.hqName}</div>
           <div class="text-[10px] text-[#8a5700] font-bold mt-0.5">👑 ${f.heroName}</div>
           <div class="text-[9.5px] text-[#266041]">✨ ${f.heroSkillName}：${f.heroSkillDesc}</div>
+          <div class="text-[9.5px] text-[#9e2a2b]">💥 Lv.6 ${heroProfile(f.id).label}｜普通射程${heroProfile(f.id).attackRange}｜絕招半徑${heroProfile(f.id).ultimateRadius}｜基礎傷害倍率${heroProfile(f.id).ultimatePower}×</div>
         </button>`;
       }).join("");
       grid.querySelectorAll("[data-fac]").forEach(btn => btn.onclick = () => { G.playerFaction = btn.dataset.fac; SFX.select(); renderFactionPicker(); });
@@ -2196,6 +2423,7 @@
       document.querySelectorAll(".atab-btn").forEach(b => b.onclick = () => openAtlasModal(Number(b.dataset.atab)));
       document.getElementById("close-rotate-hint").onclick = () => document.getElementById("rotate-hint").classList.remove("show-hint");
       document.getElementById("drawer-jump-tw").onclick = () => { jumpCameraTo(TAIWAN_FOCUS.x, TAIWAN_FOCUS.y, 2.2); document.getElementById("tool-drawer").classList.add("hidden"); };
+      document.getElementById('drawer-jump-java').onclick = () => { jumpCameraTo(JAVA_SITE.x,JAVA_SITE.y,2.0); document.getElementById('tool-drawer').classList.add('hidden'); };
       document.getElementById("drawer-jump-siam").onclick = () => { jumpCameraTo(532, 546, 2.0); document.getElementById("tool-drawer").classList.add("hidden"); };
       document.getElementById("drawer-jump-hq").onclick = () => { const hq = G.buildings.find(b => b.faction === G.playerFaction && b.type === "hq"); if (hq) jumpCameraTo(hq.x, hq.y, 1.8); document.getElementById("tool-drawer").classList.add("hidden"); };
       document.getElementById("drawer-pause-btn").onclick = (e) => { G.paused = !G.paused; e.currentTarget.textContent = G.paused ? "▶️ 繼續戰局" : "⏸️ 暫停戰局"; };
@@ -2230,13 +2458,14 @@
       document.getElementById("btn-formation").onclick = cycleForm;
       document.getElementById("btn-stance").onclick = cycleStance;
 
-      document.getElementById("btn-sel-army").onclick = () => { G.selectedIds.clear(); G.entities.forEach(u => { if (u.faction === G.playerFaction && u.type !== "worker") G.selectedIds.add(u.id); }); updateHUD(); };
-      document.getElementById("btn-sel-work").onclick = () => { G.selectedIds.clear(); G.entities.forEach(u => { if (u.faction === G.playerFaction && u.type === "worker") G.selectedIds.add(u.id); }); updateHUD(); };
-      document.getElementById("btn-sel-scout").onclick = () => { G.selectedIds.clear(); G.entities.forEach(u => { if (u.faction === G.playerFaction && (u.type === "scout" || u.type === "cavalry")) G.selectedIds.add(u.id); }); updateHUD(); };
+      document.getElementById("btn-sel-army").onclick = () => { G.selectedIds.clear(); G.entities.forEach(u => { if (u.faction === G.playerFaction && u.type !== "infantry") G.selectedIds.add(u.id); }); updateHUD(); };
+      document.getElementById("btn-sel-work").onclick = () => { G.selectedIds.clear(); G.entities.forEach(u => { if (u.faction === G.playerFaction && u.type === "infantry") G.selectedIds.add(u.id); }); updateHUD(); };
+      document.getElementById("btn-sel-scout").onclick = () => { G.selectedIds.clear(); G.entities.forEach(u => { if (u.faction === G.playerFaction && u.type === "cavalry") G.selectedIds.add(u.id); }); updateHUD(); };
       const selHero = () => { const h = G.entities.find(u => u.faction === G.playerFaction && u.type === "hero"); if (h) { G.selectedIds.clear(); G.selectedIds.add(h.id); jumpCameraTo(h.x, h.y, 1.8); updateHUD(); } };
       document.getElementById("btn-sel-hero").onclick = selHero;
       document.getElementById("hud-hero-btn").onclick = () => { const f = G.factions[G.playerFaction]; if (f && f.heroSkillCd <= 0 && f.heroRevive <= 0) castHeroSkill(); else selHero(); };
       document.getElementById("btn-hero-skill").onclick = () => castHeroSkill();
+      document.getElementById("btn-hero-ultimate").onclick = () => castHeroUltimate();
       document.getElementById("btn-cam-home").onclick = () => { const hq = G.buildings.find(b => b.faction === G.playerFaction && b.type === "hq"); if (hq) jumpCameraTo(hq.x, hq.y, 1.6); };
 
       document.querySelectorAll(".mode-btn").forEach(b => b.onclick = () => setTouchMode(b.dataset.mode));
@@ -2298,19 +2527,17 @@
         keysDown.add(e.code);
         if (G.phase !== "play") return;
         const k = e.key.toLowerCase();
-        if (k === "1") trainPlayerUnit("worker");
-        else if (k === "2") trainPlayerUnit("infantry");
-        else if (k === "3") trainPlayerUnit("scout");
-        else if (k === "4") trainPlayerUnit("medic");
-        else if (k === "5") trainPlayerUnit("cavalry");
-        else if (k === "6") trainPlayerUnit("monk");
-        else if (k === "7") trainPlayerUnit("cannon");
-        else if (k === "8") trainPlayerUnit("unique");
+        if (k === "1") trainPlayerUnit("infantry");
+        else if (k === "2") trainPlayerUnit("cavalry");
+        else if (k === "3") trainPlayerUnit("cannon");
+        else if (k === "4") trainPlayerUnit("unique");
+          else if (k === "5") trainPlayerUnit("medic");
         else if (k === "a") document.getElementById("btn-sel-army").click();
         else if (k === "w") document.getElementById("btn-sel-work").click();
         else if (k === "c") document.getElementById("btn-sel-scout").click();
         else if (k === "e") selHero();
         else if (k === "q") castHeroSkill();
+        else if (k === "r") castHeroUltimate();
         else if (k === "g") garrisonSelectedUnits();
         else if (k === "u") ungarrisonAllPlayer();
         else if (k === "b") triggerTownBell();
